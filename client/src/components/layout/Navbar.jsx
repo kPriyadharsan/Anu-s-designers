@@ -67,7 +67,7 @@ export function Navbar() {
         className={`fixed inset-x-0 top-0 z-50 h-[var(--nav-height)] transition-colors duration-300 ease-out ${
           useLightText
             ? 'bg-transparent border-b border-ivory/12'
-            : 'bg-ivory/96 border-b border-beige'
+            : 'bg-ivory border-b border-beige'
         }`}
       >
         <div className="editorial-container flex h-full items-center justify-between gap-6">
