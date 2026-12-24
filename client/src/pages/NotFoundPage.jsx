@@ -12,7 +12,7 @@ export function NotFoundPage() {
           This page could not be found.
         </h1>
         <p className="mt-6 max-w-[46ch] text-[1.05rem] leading-[1.7] text-charcoal/72">
-          The route you requested is not part of the Anu&apos;s Designers foundation.
+          The route you requested is not part of the Anu&apos;s Designers website.
         </p>
         <div className="mt-10">
           <HairlineLink to="/" tone="dark">
@@ -23,3 +23,5 @@ export function NotFoundPage() {
     </section>
   );
 }
+
+export default NotFoundPage;

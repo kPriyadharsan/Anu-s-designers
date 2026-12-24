@@ -1,16 +1,28 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { BrandMark } from '../common/BrandMark.jsx';
 import { PRIMARY_NAV_ITEMS } from '../../data/navigation.js';
-import { drawerBackdropVariants, drawerPanelVariants } from '../../lib/motion.js';
+import {
+  drawerBackdropVariants,
+  drawerPanelVariants,
+  filterUnderlineTransition,
+} from '../../lib/motion.js';
+
+const DARK_HERO_ROUTES = new Set(['/', '/craft']);
 
 export function Navbar() {
   const location = useLocation();
-  const isHome = location.pathname === '/';
+  const hasDarkHero = DARK_HERO_ROUTES.has(location.pathname);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 36,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -47,7 +59,7 @@ export function Navbar() {
     };
   }, [menuOpen]);
 
-  const useLightText = isHome && !scrolled && !menuOpen;
+  const useLightText = hasDarkHero && !scrolled && !menuOpen;
 
   return (
     <>
@@ -59,38 +71,56 @@ export function Navbar() {
         }`}
       >
         <div className="editorial-container flex h-full items-center justify-between gap-6">
-          <Link
-            to="/"
-            className="shrink-0"
-            aria-label="Anu's Designers — Home"
-          >
+          <Link to="/" className="shrink-0" aria-label="Anu's Designers — Home">
             <BrandMark tone={useLightText ? 'light' : 'dark'} />
           </Link>
 
           <nav
             aria-label="Primary navigation"
-            className="hidden items-center gap-9 md:flex"
+            className="hidden items-center gap-8 md:flex lg:gap-10"
           >
-            {PRIMARY_NAV_ITEMS.map((item) => (
-              <Link
-                key={item.label}
-                to={item.to}
-                className={`font-sans text-[0.74rem] font-medium tracking-[0.18em] uppercase transition-colors duration-200 ${
-                  useLightText
-                    ? 'text-ivory/82 hover:text-gold'
-                    : 'text-charcoal/76 hover:text-burgundy'
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {PRIMARY_NAV_ITEMS.map((item) => {
+              const isActive = location.pathname === item.to;
+
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`relative py-2 font-sans text-[0.74rem] font-medium tracking-[0.18em] uppercase transition-colors duration-200 ${
+                    useLightText
+                      ? isActive
+                        ? 'text-gold'
+                        : 'text-ivory/82 hover:text-gold'
+                      : isActive
+                        ? 'text-burgundy'
+                        : 'text-charcoal/74 hover:text-burgundy'
+                  }`}
+                >
+                  {item.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-rule"
+                      transition={filterUnderlineTransition}
+                      aria-hidden="true"
+                      className={`absolute inset-x-0 bottom-0 h-px ${
+                        useLightText ? 'bg-gold' : 'bg-burgundy'
+                      }`}
+                    />
+                  )}
+                </Link>
+              );
+            })}
 
             <Link
               to="/enquire"
+              aria-current={location.pathname === '/enquire' ? 'page' : undefined}
               className={`border px-5 py-2.5 font-sans text-[0.72rem] font-medium tracking-[0.2em] uppercase transition-colors duration-250 ${
-                useLightText
-                  ? 'border-gold/65 text-ivory hover:bg-gold hover:text-charcoal'
-                  : 'border-charcoal/85 text-charcoal hover:bg-charcoal hover:text-ivory'
+                location.pathname === '/enquire'
+                  ? 'border-burgundy bg-burgundy text-ivory'
+                  : useLightText
+                    ? 'border-gold/65 text-ivory hover:bg-gold hover:text-charcoal'
+                    : 'border-charcoal/85 text-charcoal hover:bg-charcoal hover:text-ivory'
               }`}
             >
               Enquire
@@ -116,6 +146,15 @@ export function Navbar() {
             )}
           </button>
         </div>
+
+        {/* Whisper-thin scroll progress indicator */}
+        {!useLightText && (
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleX: smoothProgress, transformOrigin: 'left center' }}
+            className="pointer-events-none absolute inset-x-0 -bottom-px h-px bg-gold"
+          />
+        )}
       </header>
 
       <AnimatePresence>
@@ -126,7 +165,7 @@ export function Navbar() {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="fixed inset-0 z-40 bg-charcoal/40 md:hidden"
+            className="fixed inset-0 z-40 bg-charcoal/45 md:hidden"
             onClick={() => setMenuOpen(false)}
           >
             <motion.nav
@@ -140,33 +179,41 @@ export function Navbar() {
               className="flex min-h-[100dvh] w-full flex-col justify-between bg-charcoal px-6 pt-28 pb-12 text-ivory"
             >
               <ul className="flex flex-col border-t border-ivory/15">
-                {PRIMARY_NAV_ITEMS.map((item, idx) => (
-                  <li key={item.label} className="border-b border-ivory/15">
-                    <Link
-                      to={item.to}
-                      onClick={() => setMenuOpen(false)}
-                      className="flex items-baseline justify-between py-5 transition-colors hover:text-gold"
-                    >
-                      <span className="font-display text-[2.2rem] font-light">
-                        {item.label}
-                      </span>
-                      <span className="font-sans text-[0.72rem] tracking-[0.2em] text-gold/80">
-                        0{idx + 1}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
+                {PRIMARY_NAV_ITEMS.map((item, idx) => {
+                  const isActive = location.pathname === item.to;
+
+                  return (
+                    <li key={item.to} className="border-b border-ivory/15">
+                      <Link
+                        to={item.to}
+                        onClick={() => setMenuOpen(false)}
+                        aria-current={isActive ? 'page' : undefined}
+                        className={`flex items-baseline justify-between py-5 transition-colors hover:text-gold ${
+                          isActive ? 'text-gold' : 'text-ivory'
+                        }`}
+                      >
+                        <span className="font-display text-[2.2rem] font-light">
+                          {item.label}
+                        </span>
+                        <span className="font-sans text-[0.72rem] tracking-[0.2em] text-gold/80">
+                          0{idx + 1}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
                 <li className="border-b border-ivory/15">
                   <Link
                     to="/enquire"
                     onClick={() => setMenuOpen(false)}
+                    aria-current={location.pathname === '/enquire' ? 'page' : undefined}
                     className="flex items-baseline justify-between py-5 text-gold transition-colors hover:text-ivory"
                   >
                     <span className="font-display text-[2.2rem] font-light">
                       Enquire
                     </span>
                     <span className="font-sans text-[0.72rem] tracking-[0.2em] uppercase">
-                      Preview
+                      05
                     </span>
                   </Link>
                 </li>

@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { motion } from 'motion/react';
 import { Navbar } from './Navbar.jsx';
 import { Footer } from './Footer.jsx';
 import { ScrollTrigger } from '../../lib/gsap.js';
+import { EASE_EDITORIAL } from '../../lib/motion.js';
 
 export function Layout({ children }) {
   const { pathname, hash } = useLocation();
@@ -15,14 +17,14 @@ export function Layout({ children }) {
         if (element) {
           element.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-      }, 60);
+      }, 80);
       return () => window.clearTimeout(timer);
     }
 
     window.scrollTo({ top: 0, behavior: 'auto' });
     const refreshTimer = window.setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 120);
+    }, 150);
 
     return () => window.clearTimeout(refreshTimer);
   }, [pathname, hash]);
@@ -33,9 +35,16 @@ export function Layout({ children }) {
         Skip to main content
       </a>
       <Navbar />
-      <main id="main-content" className="flex-1">
+      <motion.main
+        id="main-content"
+        key={pathname}
+        initial={{ opacity: 0.01 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.36, ease: EASE_EDITORIAL }}
+        className="flex-1"
+      >
         {children}
-      </main>
+      </motion.main>
       <Footer />
     </div>
   );

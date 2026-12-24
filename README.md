@@ -1,31 +1,39 @@
-# Anu's Designers — M01 Foundation
+# Anu's Designers — Boutique Website (M02 Frontend Complete)
 
-Digital boutique foundation for **Anu's Designers** (*Ladies Tailoring & Hand Embroidery Works*, Salem, Tamil Nadu, India).
+Editorial boutique website for **Anu's Designers** (*Ladies Tailoring & Hand Embroidery Works*, Salem, Tamil Nadu, India).
 
-This repository implements **M01 (Project Foundation, Architecture & Premium Design System)**: a maintainable React/Vite frontend paired with an Express/Mongoose backend skeleton, a bespoke editorial design system, a reusable GSAP + Motion animation architecture, and an honest placeholder-first homepage shell.
+**Current Milestone:** **M02 — Complete Premium Frontend Experience** built directly on top of the M01 foundation. All five customer-facing routes are implemented with reusable editorial components, GSAP + ScrollTrigger storytelling, Motion for React UI transitions, route-level lazy loading, and vendor code splitting.
 
-> **Milestone Scope:** M01 does not include the full multi-page website, authentication, admin dashboard, booking management, live enquiry submission, or AI features. All unverified business details and missing boutique photographs are explicitly labeled as placeholders.
+> **Milestone Scope:** Backend enquiry persistence, MongoDB models, authentication, admin dashboard, and booking management are intentionally deferred beyond M02. Unverified owner details and temporary concept visuals are explicitly identified as placeholders.
+
+---
+
+## Pages Implemented
+
+| Route | Page | Highlights |
+| --- | --- | --- |
+| `/` | Home | Full-screen hero, brand introduction, alternating craftsmanship showcase, featured services bands, asymmetric featured gallery with lightbox & design enquiry links, brand statement (`"Beauty lives in the details."` — proposed copy), burgundy enquiry CTA, footer |
+| `/craft` | Craft | Dark editorial hero, traditional craft preface, dedicated Hand Embroidery and Ladies Tailoring chapters, detail studies strip, image-led storytelling sequence |
+| `/services` | Services | Confirmed disciplines with imagery, enquiry topic lists, and deep links to `/enquire?service=...`, plus clearly labeled unconfirmed sub-service placeholders (zero fabricated pricing) |
+| `/gallery` | Gallery | Asymmetric portfolio grid, smooth category filtering (`All Plates`, `Hand Embroidery`, `Ladies Tailoring`, plus unpublished pending states for `Bridal Designs` and `Custom Designs`), full-screen lightbox with keyboard navigation (`ArrowLeft` / `ArrowRight` / `Escape`), direct design reference enquiry links |
+| `/enquire` | Enquire | React Hook Form + Zod v4 validation, service selection, optional occasion & required date, auto-linked gallery reference ID (`?ref=...`), loading/success/error states, honest **M02 Demo Preview** receipt (does not claim real submission), WhatsApp number placeholder |
 
 ---
 
 ## Technology Stack
 
 **Frontend (`client/`)**
-- React 19 (JavaScript / JSX) & Vite 8
+- React 19 (JavaScript / JSX) & Vite 8 (Rolldown bundler)
 - Tailwind CSS v4 (`@tailwindcss/vite`)
 - React Router v7
-- GSAP 3 + ScrollTrigger (scroll-driven storytelling)
-- Motion for React (`motion/react` for interface transitions)
-- Lucide React (minimal line icons)
-- React Hook Form & Zod v4 (validation foundation in `client/src/lib/schemas.js`)
+- GSAP 3 + ScrollTrigger (scroll-driven storytelling & parallax)
+- Motion for React (`motion/react` for drawer, filter underlines, lightbox & page transitions)
+- Lucide React icons
+- React Hook Form & Zod v4 (`@hookform/resolvers`)
 
-**Backend (`server/`)**
-- Node.js (ES Modules, requires Node >= 20)
-- Express 5
-- MongoDB & Mongoose 9
-- dotenv
-- Helmet
-- CORS
+**Backend (`server/` — preserved unchanged from M01)**
+- Node.js (ES Modules, >= 20), Express 5, MongoDB / Mongoose 9, dotenv, Helmet, CORS
+- `GET /api/health` (`200` connected / `503` degraded)
 
 ---
 
@@ -36,36 +44,26 @@ anus-designers/                 (workspace root)
 ├── client/
 │   ├── index.html
 │   ├── package.json
-│   ├── vite.config.js
+│   ├── vite.config.js          # Includes Rolldown vendor codeSplitting
 │   ├── public/
 │   │   ├── favicon.svg
 │   │   └── images/
-│   │       └── hero-atelier.jpg
+│   │       ├── hero-atelier.jpg       # Temporary concept visual
+│   │       ├── craft-zari-macro.jpg   # Temporary concept visual
+│   │       └── craft-tailoring.jpg    # Temporary concept visual
 │   └── src/
-│       ├── assets/
 │       ├── components/
-│       │   ├── common/         # BrandMark, EditorialMedia, HairlineLink, SectionHeader
+│       │   ├── common/         # BrandMark, EditorialMedia, GalleryLightbox, HairlineLink, PageHero, RouteFallback, SectionHeader
 │       │   ├── layout/         # Layout, Navbar, Footer
-│       │   └── sections/       # Hero, BrandIntro, Craftsmanship, Services, Gallery, EnquiryCTA
-│       ├── data/               # Centralized media, navigation & editorial content registries
-│       ├── hooks/              # Hero entrance, ScrollReveal, Parallax, ReducedMotion, Title
-│       ├── lib/                # GSAP setup, Motion presets, API helper, Zod schema
-│       ├── pages/              # HomePage, PlaceholderPage, NotFoundPage
+│       │   └── sections/       # Hero, BrandIntro, Craftsmanship, ServicesPreview, GalleryPreview, BrandStatement, EnquiryCta
+│       ├── data/               # media.js, navigation.js, siteContent.js
+│       ├── hooks/              # useDocumentTitle, useHeroEntrance, useParallax, usePrefersReducedMotion, useScrollReveal, useScrollScale
+│       ├── lib/                # api.js, gsap.js, motion.js, schemas.js
+│       ├── pages/              # HomePage, CraftPage, ServicesPage, GalleryPage, EnquirePage, NotFoundPage
 │       ├── styles/             # tokens.css, index.css
-│       ├── App.jsx
+│       ├── App.jsx             # React.lazy + Suspense route definitions
 │       └── main.jsx
-├── server/
-│   ├── .env.example
-│   ├── package.json
-│   └── src/
-│       ├── config/             # env.js, database.js
-│       ├── controllers/        # healthController.js
-│       ├── middleware/         # notFound.js, errorHandler.js
-│       ├── models/             # Reserved for future milestones
-│       ├── routes/             # index.js, healthRoutes.js
-│       ├── services/           # healthService.js
-│       ├── app.js
-│       └── server.js
+├── server/                     # Preserved M01 backend foundation
 ├── .gitignore
 ├── package.json
 └── README.md
@@ -73,98 +71,33 @@ anus-designers/                 (workspace root)
 
 ---
 
-## Design System
-
-| Token | Hex | Usage |
-| --- | --- | --- |
-| Warm ivory | `#F5F0E8` | Primary editorial canvas and light ink on dark sections |
-| Deep charcoal | `#211E1B` | Primary ink, hero ground, services index, footer |
-| Burgundy | `#6E2436` | Editorial accents, eyebrow markers, enquiry CTA plane |
-| Champagne gold | `#C5A46D` | Hairlines, indices, subtle focus states, dark-mode accents |
-| Muted beige | `#D9C8B5` | Tonal craft section surface, dividers, placeholder frames |
-
-**Typography**
-- Display / Editorial Headings: **Cormorant Garamond**
-- Body / UI / Metadata: **Plus Jakarta Sans**
-
-**Animation Principles**
-- GSAP ScrollTrigger drives hero entrance, section reveals, and desktop-only subtle parallax.
-- Motion for React drives UI transitions (mobile navigation drawer, gallery preview lightbox).
-- All animations clean up via `gsap.matchMedia()` / `revert()` and honor `prefers-reduced-motion` (`<MotionConfig reducedMotion="user">` + media queries).
-
----
-
-## Installation
-
-Install dependencies for both workspaces from the repository root:
+## Commands
 
 ```bash
+# Install dependencies (both workspaces)
 npm run install:all
-```
 
-Or install each workspace independently:
-
-```bash
-npm --prefix client install
-npm --prefix server install
-```
-
----
-
-## Environment Variables
-
-Copy `server/.env.example` to `server/.env` and update values for your environment (never commit real secrets or credentials):
-
-| Variable | Default | Description |
-| --- | --- | --- |
-| `PORT` | `5000` | Port for the Express API server |
-| `NODE_ENV` | `development` | Runtime mode (`development` or `production`) |
-| `CLIENT_ORIGIN` | `http://localhost:5173` | Allowed CORS origin(s), comma-separated |
-| `MONGODB_URI` | *(empty)* | MongoDB connection URI (required for healthy DB status) |
-| `MONGO_CONNECT_TIMEOUT_MS` | `3000` | Server selection / connect timeout in milliseconds |
-
-Optional frontend override (in `client/.env`):
-- `VITE_API_BASE_URL` — defaults to `/api` (proxied to `http://localhost:5000` by Vite during local development).
-
----
-
-## Development & Production Commands
-
-From the repository root:
-
-```bash
 # Start frontend dev server (http://localhost:5173)
 npm run dev:client
 
-# Start backend dev server with file watching (http://localhost:5000)
+# Start backend dev server (http://localhost:5000)
 npm run dev:server
 
-# Build production frontend bundle (outputs to client/dist)
+# Production frontend build (outputs to client/dist)
 npm run build
 
-# Preview production frontend build locally
+# Preview production build
 npm run preview
-
-# Start backend in standard mode
-npm run start
 ```
 
 ---
 
-## Health Endpoint
+## Replacing Placeholder Content & Photography
 
-`GET /api/health`
+- **Images:** Drop verified studio photographs into `client/public/images/` and update the matching `src` entries in [`client/src/data/media.js`](client/src/data/media.js) (setting `isPlaceholder: false`).
+- **Editorial copy, services, gallery items & contact info:** Update [`client/src/data/siteContent.js`](client/src/data/siteContent.js).
+- **WhatsApp link:** Once the verified business phone number is supplied, wire it into the WhatsApp controls on `EnquiryCtaSection.jsx` and `EnquirePage.jsx`.
 
-Reports server metadata and real MongoDB connectivity without exposing credentials:
-- **`200 OK`** when MongoDB is connected (`status: "ok"`).
-- **`503 Service Unavailable`** when MongoDB is unavailable or unconfigured (`status: "degraded"`), allowing the server to start gracefully in offline/foundation environments.
+## Environment Variables (`server/.env`)
 
----
-
-## Replacing Placeholder Media
-
-All image metadata lives in [`client/src/data/media.js`](client/src/data/media.js).
-
-1. Add verified boutique photography to `client/public/images/`.
-2. Update the matching `src` field in `client/src/data/media.js` and set `isPlaceholder: false`.
-3. Update editorial copy and contact details inside `client/src/data/siteContent.js`.
+Copy `server/.env.example` to `server/.env` (never commit secrets). See `server/.env.example` for `PORT`, `NODE_ENV`, `CLIENT_ORIGIN`, `MONGODB_URI`, and `MONGO_CONNECT_TIMEOUT_MS`.

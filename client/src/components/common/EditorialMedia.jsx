@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { useParallax } from '../../hooks/useParallax.js';
+import { useScrollScale } from '../../hooks/useScrollScale.js';
 
 const PLACEHOLDER_THEMES = {
   burgundy: {
@@ -8,6 +9,7 @@ const PLACEHOLDER_THEMES = {
     line: 'bg-gold/30',
     ink: 'text-ivory',
     sub: 'text-ivory/68',
+    corner: 'border-gold/55',
   },
   charcoal: {
     bg: 'bg-charcoal',
@@ -15,6 +17,7 @@ const PLACEHOLDER_THEMES = {
     line: 'bg-gold/30',
     ink: 'text-ivory',
     sub: 'text-ivory/68',
+    corner: 'border-gold/55',
   },
   beige: {
     bg: 'bg-beige/65',
@@ -22,105 +25,147 @@ const PLACEHOLDER_THEMES = {
     line: 'bg-burgundy/40',
     ink: 'text-charcoal',
     sub: 'text-charcoal/64',
+    corner: 'border-charcoal/25',
   },
 };
 
 /**
- * Editorial image frame with optional GSAP desktop parallax and graceful
- * architectural fallback plate whenever temporary photography is absent.
+ * Editorial image frame with smooth loading fade, optional GSAP desktop parallax
+ * or scroll-linked scale settle, and refined architectural fallback plates.
  */
 export function EditorialMedia({
   asset,
   aspectClass = 'aspect-[3/4]',
   parallax = false,
   parallaxDistance = 24,
-  placeholderTone = 'beige',
-  placeholderLabel = 'Photography Pending',
+  scrollScale = false,
+  placeholderTone,
+  placeholderLabel,
   placeholderSublabel,
   showCaption = true,
   reveal = true,
   imageClassName = '',
   className = '',
   priority = false,
+  showPlaceholderBadge = true,
 }) {
   const mediaRef = useRef(null);
   const [hasError, setHasError] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   useParallax(parallax ? mediaRef : { current: null }, parallaxDistance);
+  useScrollScale(scrollScale && !parallax ? mediaRef : { current: null });
+
+  const resolvedTone = placeholderTone || asset?.placeholderTone || 'beige';
+  const resolvedLabel = placeholderLabel || asset?.placeholderLabel || 'Photography Pending';
+  const resolvedSublabel = placeholderSublabel || asset?.placeholderSublabel;
 
   const shouldRenderFallback = !asset?.src || hasError;
-  const theme = PLACEHOLDER_THEMES[placeholderTone] || PLACEHOLDER_THEMES.beige;
-  const cornerAccent =
-    placeholderTone === 'beige' ? 'border-charcoal/25' : 'border-gold/55';
+  const theme = PLACEHOLDER_THEMES[resolvedTone] || PLACEHOLDER_THEMES.beige;
 
   return (
     <figure className={`m-0 ${className}`}>
       <div
         data-reveal-image={reveal ? '' : undefined}
         className={`relative w-full overflow-hidden ${aspectClass} ${
-          shouldRenderFallback ? theme.bg : 'bg-charcoal/8'
+          shouldRenderFallback ? theme.bg : 'bg-beige/40'
         }`}
       >
         {!shouldRenderFallback ? (
-          <img
-            ref={mediaRef}
-            src={asset.src}
-            alt={asset.alt}
-            loading={priority ? 'eager' : 'lazy'}
-            decoding={priority ? 'sync' : 'async'}
-            onError={() => setHasError(true)}
-            className={`h-full w-full object-cover transition-transform duration-700 ease-out ${
-              parallax ? 'scale-[1.09] will-change-transform' : 'group-hover:scale-[1.03]'
-            } ${imageClassName}`}
-          />
+          <>
+            {!isLoaded && (
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-beige/45 transition-opacity duration-500"
+              />
+            )}
+            <img
+              ref={mediaRef}
+              src={asset.src}
+              alt={asset.alt}
+              loading={priority ? 'eager' : 'lazy'}
+              decoding={priority ? 'sync' : 'async'}
+              onLoad={() => setIsLoaded(true)}
+              onError={() => setHasError(true)}
+              className={`h-full w-full object-cover transition-all duration-700 ease-out ${
+                isLoaded ? 'opacity-100' : 'opacity-0'
+              } ${
+                parallax
+                  ? 'scale-[1.09] will-change-transform'
+                  : scrollScale
+                    ? 'will-change-transform'
+                    : 'group-hover:scale-[1.03]'
+              } ${imageClassName}`}
+            />
+          </>
         ) : (
           <div
             ref={mediaRef}
             role="img"
-            aria-label={asset?.alt || placeholderLabel}
+            aria-label={asset?.alt || resolvedLabel}
             className="relative flex h-full w-full flex-col justify-between p-6 sm:p-8"
           >
-            {/* Subtle editorial crop corner marks */}
-            <span aria-hidden="true" className={`pointer-events-none absolute top-4 left-4 h-3 w-3 border-t border-l ${cornerAccent}`} />
-            <span aria-hidden="true" className={`pointer-events-none absolute top-4 right-4 h-3 w-3 border-t border-r ${cornerAccent}`} />
-            <span aria-hidden="true" className={`pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l ${cornerAccent}`} />
-            <span aria-hidden="true" className={`pointer-events-none absolute bottom-4 right-4 h-3 w-3 border-b border-r ${cornerAccent}`} />
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute top-4 left-4 h-3 w-3 border-t border-l ${theme.corner}`}
+            />
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute top-4 right-4 h-3 w-3 border-t border-r ${theme.corner}`}
+            />
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute bottom-4 left-4 h-3 w-3 border-b border-l ${theme.corner}`}
+            />
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute bottom-4 right-4 h-3 w-3 border-b border-r ${theme.corner}`}
+            />
+
             <div className="flex items-center justify-between gap-4">
-              <span className={`font-sans text-[0.68rem] tracking-[0.22em] uppercase ${theme.sub}`}>
-                Placeholder Frame
+              <span
+                className={`font-sans text-[0.65rem] tracking-[0.22em] uppercase ${theme.sub}`}
+              >
+                Reserved Frame
               </span>
               <span className={`h-px flex-1 ${theme.line}`} aria-hidden="true" />
-              <span className={`font-sans text-[0.68rem] tracking-[0.16em] uppercase ${theme.sub}`}>
+              <span
+                className={`font-sans text-[0.65rem] tracking-[0.16em] uppercase ${theme.sub}`}
+              >
                 {asset?.aspect || '3 / 4'}
               </span>
             </div>
 
-            <div className={`my-auto border-y py-8 ${theme.accent}`}>
-              <p className={`font-display text-[clamp(1.65rem,2.6vw,2.35rem)] leading-[1.12] ${theme.ink}`}>
-                {placeholderLabel}
+            <div className={`my-auto border-y py-7 sm:py-9 ${theme.accent}`}>
+              <p
+                className={`font-display text-[clamp(1.5rem,2.4vw,2.2rem)] leading-[1.12] ${theme.ink}`}
+              >
+                {resolvedLabel}
               </p>
-              {placeholderSublabel && (
-                <p className={`mt-3 max-w-[34ch] text-[0.88rem] leading-[1.55] ${theme.sub}`}>
-                  {placeholderSublabel}
+              {resolvedSublabel && (
+                <p
+                  className={`mt-3 max-w-[34ch] text-[0.86rem] leading-[1.58] ${theme.sub}`}
+                >
+                  {resolvedSublabel}
                 </p>
               )}
             </div>
 
-            <p className={`font-sans text-[0.68rem] tracking-[0.18em] uppercase ${theme.sub}`}>
-              {asset?.expectedPath
-                ? `Drop photo at client/public${asset.expectedPath}`
-                : 'Replace in client/public/images/'}
+            <p
+              className={`font-sans text-[0.64rem] tracking-[0.16em] uppercase ${theme.sub}`}
+            >
+              Image Unavailable
             </p>
           </div>
         )}
       </div>
 
       {showCaption && asset?.caption && (
-        <figcaption className="mt-3 flex items-center justify-between gap-4 text-[0.76rem] leading-[1.5] text-charcoal/56">
+        <figcaption className="mt-3 flex items-center justify-between gap-4 text-[0.75rem] leading-[1.5] text-charcoal/56">
           <span>{asset.caption}</span>
-          {asset.isPlaceholder && (
-            <span className="shrink-0 font-sans text-[0.65rem] tracking-[0.18em] uppercase text-burgundy/80">
-              Placeholder
+          {showPlaceholderBadge && asset.isPlaceholder && (
+            <span className="shrink-0 font-sans text-[0.62rem] tracking-[0.18em] uppercase text-burgundy/76">
+              Concept
             </span>
           )}
         </figcaption>

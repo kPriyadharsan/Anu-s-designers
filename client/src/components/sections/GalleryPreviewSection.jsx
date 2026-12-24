@@ -1,40 +1,44 @@
-import { useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { Expand, X } from 'lucide-react';
+import { useCallback, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Expand } from 'lucide-react';
 import { useScrollReveal } from '../../hooks/useScrollReveal.js';
 import { SectionHeader } from '../common/SectionHeader.jsx';
 import { EditorialMedia } from '../common/EditorialMedia.jsx';
 import { HairlineLink } from '../common/HairlineLink.jsx';
-import { GALLERY_PREVIEW_CONTENT } from '../../data/siteContent.js';
-import { modalBackdropVariants, modalContentVariants } from '../../lib/motion.js';
+import { GalleryLightbox } from '../common/GalleryLightbox.jsx';
+import { GALLERY_HOME_CONTENT, GALLERY_ITEMS } from '../../data/siteContent.js';
 
 export function GalleryPreviewSection() {
   const sectionRef = useRef(null);
-  const [selectedPlate, setSelectedPlate] = useState(null);
+  const [lightboxState, setLightboxState] = useState({ index: null, direction: 1 });
   useScrollReveal(sectionRef);
 
-  useEffect(() => {
-    if (!selectedPlate) {
-      return undefined;
-    }
+  const featuredItems = useMemo(
+    () =>
+      GALLERY_HOME_CONTENT.featuredIds
+        .map((id) => GALLERY_ITEMS.find((item) => item.id === id))
+        .filter(Boolean),
+    []
+  );
 
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+  const handleClose = useCallback(() => {
+    setLightboxState((prev) => ({ ...prev, index: null }));
+  }, []);
 
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        setSelectedPlate(null);
-      }
-    };
+  const handleNavigate = useCallback(
+    (step) => {
+      setLightboxState((prev) => {
+        if (prev.index === null) {
+          return prev;
+        }
+        const nextIndex = (prev.index + step + featuredItems.length) % featuredItems.length;
+        return { index: nextIndex, direction: step };
+      });
+    },
+    [featuredItems.length]
+  );
 
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [selectedPlate]);
-
-  const [plateOne, plateTwo, plateThree] = GALLERY_PREVIEW_CONTENT.plates;
+  const [plateOne, plateTwo, plateThree] = featuredItems;
 
   return (
     <section
@@ -46,156 +50,113 @@ export function GalleryPreviewSection() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <SectionHeader
-              eyebrow={GALLERY_PREVIEW_CONTENT.eyebrow}
-              heading={GALLERY_PREVIEW_CONTENT.heading}
-              summary={GALLERY_PREVIEW_CONTENT.summary}
+              eyebrow={GALLERY_HOME_CONTENT.eyebrow}
+              heading={GALLERY_HOME_CONTENT.heading}
+              summary={GALLERY_HOME_CONTENT.summary}
             />
           </div>
           <div data-reveal className="lg:col-span-4 lg:flex lg:justify-end">
-            <HairlineLink to={GALLERY_PREVIEW_CONTENT.cta.to} tone="dark">
-              {GALLERY_PREVIEW_CONTENT.cta.label}
+            <HairlineLink to={GALLERY_HOME_CONTENT.cta.to} tone="dark">
+              {GALLERY_HOME_CONTENT.cta.label}
             </HairlineLink>
           </div>
         </div>
 
-        {/* Asymmetric museum-style editorial plate grid */}
+        {/* Asymmetric museum-style editorial grid */}
         <div className="mt-16 grid gap-12 md:grid-cols-12 md:items-start lg:mt-20 lg:gap-10">
-          <div className="md:col-span-5">
-            <GalleryPlateButton
-              plate={plateOne}
-              aspectClass="aspect-[3/4]"
-              placeholderTone="burgundy"
-              onSelect={setSelectedPlate}
-            />
-          </div>
+          {plateOne && (
+            <div className="md:col-span-5">
+              <FeaturedGalleryPlate
+                item={plateOne}
+                aspectClass="aspect-[3/4]"
+                onOpen={() => setLightboxState({ index: 0, direction: 1 })}
+              />
+            </div>
+          )}
 
-          <div className="md:col-span-4 md:mt-16">
-            <GalleryPlateButton
-              plate={plateTwo}
-              aspectClass="aspect-[3/4]"
-              placeholderTone="beige"
-              onSelect={setSelectedPlate}
-            />
-          </div>
+          {plateTwo && (
+            <div className="md:col-span-4 md:mt-16">
+              <FeaturedGalleryPlate
+                item={plateTwo}
+                aspectClass="aspect-[3/4]"
+                onOpen={() => setLightboxState({ index: 1, direction: 1 })}
+              />
+            </div>
+          )}
 
-          <div className="md:col-span-3 md:mt-6">
-            <GalleryPlateButton
-              plate={plateThree}
-              aspectClass="aspect-square"
-              placeholderTone="charcoal"
-              onSelect={setSelectedPlate}
-            />
-          </div>
+          {plateThree && (
+            <div className="md:col-span-3 md:mt-6">
+              <FeaturedGalleryPlate
+                item={plateThree}
+                aspectClass="aspect-[4/5]"
+                onOpen={() => setLightboxState({ index: 2, direction: 1 })}
+              />
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Motion for React editorial plate lightbox */}
-      <AnimatePresence>
-        {selectedPlate && (
-          <motion.div
-            key="plate-lightbox"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="lightbox-plate-title"
-            variants={modalBackdropVariants}
-            initial="hidden"
-            animate="visible"
-            exit="exit"
-            onClick={() => setSelectedPlate(null)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/88 p-4 sm:p-8"
-          >
-            <motion.div
-              variants={modalContentVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              onClick={(event) => event.stopPropagation()}
-              className="relative grid w-full max-w-5xl gap-8 bg-ivory p-6 text-charcoal sm:p-10 md:grid-cols-12 md:items-center"
-            >
-              <button
-                type="button"
-                onClick={() => setSelectedPlate(null)}
-                aria-label="Close preview"
-                className="absolute top-4 right-4 inline-flex h-10 w-10 items-center justify-center border border-charcoal/20 text-charcoal transition-colors hover:border-charcoal hover:bg-charcoal hover:text-ivory sm:top-6 sm:right-6"
-              >
-                <X className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-              </button>
-
-              <div className="md:col-span-7">
-                <EditorialMedia
-                  asset={selectedPlate.media}
-                  aspectClass="aspect-[4/3]"
-                  placeholderTone="beige"
-                  placeholderLabel={selectedPlate.title}
-                  placeholderSublabel={selectedPlate.discipline}
-                  showCaption={false}
-                  reveal={false}
-                />
-              </div>
-
-              <div className="md:col-span-5 md:pr-6">
-                <p className="editorial-eyebrow text-burgundy">
-                  {selectedPlate.code} · Preview
-                </p>
-                <h3
-                  id="lightbox-plate-title"
-                  className="mt-4 font-display text-[2.2rem] leading-[1.1] text-charcoal"
-                >
-                  {selectedPlate.title}
-                </h3>
-                <p className="mt-2 font-sans text-[0.72rem] tracking-[0.18em] uppercase text-charcoal/54">
-                  {selectedPlate.discipline}
-                </p>
-                <p className="mt-6 border-t border-beige pt-6 text-[0.95rem] leading-[1.7] text-charcoal/76">
-                  {selectedPlate.note}
-                </p>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <GalleryLightbox
+        items={featuredItems}
+        activeIndex={lightboxState.index}
+        direction={lightboxState.direction}
+        onClose={handleClose}
+        onNavigate={handleNavigate}
+      />
     </section>
   );
 }
 
-function GalleryPlateButton({ plate, aspectClass, placeholderTone, onSelect }) {
+function FeaturedGalleryPlate({ item, aspectClass, onOpen }) {
   return (
-    <button
-      type="button"
-      onClick={() => onSelect(plate)}
-      className="group block w-full text-left focus-visible:outline-offset-8"
-      aria-label={`Inspect ${plate.title}`}
-    >
-      <div className="relative">
+    <article className="group flex flex-col">
+      <button
+        type="button"
+        onClick={onOpen}
+        className="relative block w-full text-left focus-visible:outline-offset-6"
+        aria-label={`Inspect ${item.title} (${item.id})`}
+      >
         <EditorialMedia
-          asset={plate.media}
+          asset={item.media}
           aspectClass={aspectClass}
-          placeholderTone={placeholderTone}
-          placeholderLabel={plate.title}
-          placeholderSublabel={plate.discipline}
           showCaption={false}
         />
         <span
           aria-hidden="true"
-          className="absolute right-4 bottom-4 inline-flex h-9 w-9 items-center justify-center bg-charcoal/75 text-ivory opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+          className="absolute right-4 bottom-4 inline-flex h-9 w-9 items-center justify-center bg-charcoal/80 text-ivory opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
         >
           <Expand className="h-3.5 w-3.5" strokeWidth={1.5} />
         </span>
-      </div>
+      </button>
 
-      <div className="mt-4 flex items-baseline justify-between gap-4 border-t border-charcoal/14 pt-3">
-        <div>
-          <p className="font-display text-[1.45rem] leading-[1.2] text-charcoal transition-colors group-hover:text-burgundy">
-            {plate.title}
-          </p>
-          <p className="mt-1 font-sans text-[0.72rem] tracking-[0.14em] uppercase text-charcoal/54">
-            {plate.discipline}
-          </p>
+      <div className="mt-4 border-t border-charcoal/14 pt-3.5">
+        <div className="flex items-baseline justify-between gap-3">
+          <button
+            type="button"
+            onClick={onOpen}
+            className="text-left font-display text-[1.45rem] leading-[1.2] text-charcoal transition-colors hover:text-burgundy"
+          >
+            {item.title}
+          </button>
+          <span className="shrink-0 font-sans text-[0.65rem] tracking-[0.18em] uppercase text-burgundy">
+            {item.id}
+          </span>
         </div>
-        <span className="shrink-0 font-sans text-[0.68rem] tracking-[0.18em] uppercase text-burgundy">
-          {plate.code}
-        </span>
+
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+          <span className="font-sans text-[0.68rem] tracking-[0.16em] uppercase text-charcoal/54">
+            {item.categoryLabel}
+          </span>
+
+          <Link
+            to={`/enquire?ref=${encodeURIComponent(item.id)}&service=${encodeURIComponent(item.serviceKey)}`}
+            className="inline-flex items-center gap-1 font-sans text-[0.68rem] font-medium tracking-[0.16em] uppercase text-charcoal/76 transition-colors hover:text-burgundy"
+          >
+            <span>Enquire</span>
+            <ArrowUpRight className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
+          </Link>
+        </div>
       </div>
-    </button>
+    </article>
   );
 }

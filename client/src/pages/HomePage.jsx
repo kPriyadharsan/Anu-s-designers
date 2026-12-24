@@ -4,6 +4,7 @@ import { BrandIntroSection } from '../components/sections/BrandIntroSection.jsx'
 import { CraftsmanshipSection } from '../components/sections/CraftsmanshipSection.jsx';
 import { ServicesPreviewSection } from '../components/sections/ServicesPreviewSection.jsx';
 import { GalleryPreviewSection } from '../components/sections/GalleryPreviewSection.jsx';
+import { BrandStatementSection } from '../components/sections/BrandStatementSection.jsx';
 import { EnquiryCtaSection } from '../components/sections/EnquiryCtaSection.jsx';
 
 export function HomePage() {
@@ -16,7 +17,10 @@ export function HomePage() {
       <CraftsmanshipSection />
       <ServicesPreviewSection />
       <GalleryPreviewSection />
+      <BrandStatementSection />
       <EnquiryCtaSection />
     </>
   );
 }
+
+export default HomePage;
