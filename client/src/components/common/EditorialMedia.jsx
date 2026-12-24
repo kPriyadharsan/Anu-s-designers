@@ -3,35 +3,35 @@ import { useParallax } from '../../hooks/useParallax.js';
 import { useScrollScale } from '../../hooks/useScrollScale.js';
 
 const PLACEHOLDER_THEMES = {
-  burgundy: {
-    bg: 'bg-burgundy',
-    accent: 'border-gold/40',
-    line: 'bg-gold/30',
+  wine: {
+    bg: 'bg-wine',
+    accent: 'border-gold-on-dark/45',
+    line: 'bg-gold-on-dark/35',
     ink: 'text-ivory',
-    sub: 'text-ivory/68',
-    corner: 'border-gold/55',
+    sub: 'text-sage/85',
+    corner: 'border-gold-on-dark/60',
   },
-  charcoal: {
-    bg: 'bg-charcoal',
-    accent: 'border-gold/35',
-    line: 'bg-gold/30',
+  peacock: {
+    bg: 'bg-peacock-deep',
+    accent: 'border-gold-on-dark/40',
+    line: 'bg-gold-on-dark/35',
     ink: 'text-ivory',
-    sub: 'text-ivory/68',
-    corner: 'border-gold/55',
+    sub: 'text-sage/85',
+    corner: 'border-gold-on-dark/60',
   },
-  beige: {
-    bg: 'bg-beige/65',
-    accent: 'border-charcoal/18',
-    line: 'bg-burgundy/40',
-    ink: 'text-charcoal',
-    sub: 'text-charcoal/64',
-    corner: 'border-charcoal/25',
+  sage: {
+    bg: 'bg-sage',
+    accent: 'border-border',
+    line: 'bg-peacock/45',
+    ink: 'text-ink',
+    sub: 'text-ink-secondary',
+    corner: 'border-peacock/35',
   },
 };
 
 /**
- * Editorial image frame with smooth loading fade, optional GSAP desktop parallax
- * or scroll-linked scale settle, and refined architectural fallback plates.
+ * Editorial image frame with smooth loading fade, zero colour filters or tints
+ * so original fabric and embroidery colours stay 100% faithful.
  */
 export function EditorialMedia({
   asset,
@@ -56,19 +56,19 @@ export function EditorialMedia({
   useParallax(parallax ? mediaRef : { current: null }, parallaxDistance);
   useScrollScale(scrollScale && !parallax ? mediaRef : { current: null });
 
-  const resolvedTone = placeholderTone || asset?.placeholderTone || 'beige';
+  const resolvedTone = placeholderTone || asset?.placeholderTone || 'sage';
   const resolvedLabel = placeholderLabel || asset?.placeholderLabel || 'Photography Pending';
   const resolvedSublabel = placeholderSublabel || asset?.placeholderSublabel;
 
   const shouldRenderFallback = !asset?.src || hasError;
-  const theme = PLACEHOLDER_THEMES[resolvedTone] || PLACEHOLDER_THEMES.beige;
+  const theme = PLACEHOLDER_THEMES[resolvedTone] || PLACEHOLDER_THEMES.sage;
 
   return (
     <figure className={`m-0 ${className}`}>
       <div
         data-reveal-image={reveal ? '' : undefined}
-        className={`relative w-full overflow-hidden ${aspectClass} ${
-          shouldRenderFallback ? theme.bg : 'bg-beige/40'
+        className={`relative w-full overflow-hidden border border-border/70 ${aspectClass} ${
+          shouldRenderFallback ? theme.bg : 'bg-white'
         }`}
       >
         {!shouldRenderFallback ? (
@@ -76,7 +76,7 @@ export function EditorialMedia({
             {!isLoaded && (
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-beige/45 transition-opacity duration-500"
+                className="absolute inset-0 bg-sage/60 transition-opacity duration-500"
               />
             )}
             <img
@@ -87,7 +87,7 @@ export function EditorialMedia({
               decoding={priority ? 'sync' : 'async'}
               onLoad={() => setIsLoaded(true)}
               onError={() => setHasError(true)}
-              className={`h-full w-full object-cover transition-all duration-700 ease-out ${
+              className={`h-full w-full object-cover ${asset.objectPosition || 'object-center'} transition-all duration-700 ease-out ${
                 isLoaded ? 'opacity-100' : 'opacity-0'
               } ${
                 parallax
@@ -124,13 +124,13 @@ export function EditorialMedia({
 
             <div className="flex items-center justify-between gap-4">
               <span
-                className={`font-sans text-[0.65rem] tracking-[0.22em] uppercase ${theme.sub}`}
+                className={`font-sans text-[0.75rem] tracking-[0.14em] uppercase ${theme.sub}`}
               >
                 Reserved Frame
               </span>
               <span className={`h-px flex-1 ${theme.line}`} aria-hidden="true" />
               <span
-                className={`font-sans text-[0.65rem] tracking-[0.16em] uppercase ${theme.sub}`}
+                className={`font-sans text-[0.75rem] tracking-[0.12em] uppercase ${theme.sub}`}
               >
                 {asset?.aspect || '3 / 4'}
               </span>
@@ -144,7 +144,7 @@ export function EditorialMedia({
               </p>
               {resolvedSublabel && (
                 <p
-                  className={`mt-3 max-w-[34ch] text-[0.86rem] leading-[1.58] ${theme.sub}`}
+                  className={`mt-3 max-w-[34ch] text-[0.875rem] leading-[1.58] ${theme.sub}`}
                 >
                   {resolvedSublabel}
                 </p>
@@ -152,7 +152,7 @@ export function EditorialMedia({
             </div>
 
             <p
-              className={`font-sans text-[0.64rem] tracking-[0.16em] uppercase ${theme.sub}`}
+              className={`font-sans text-[0.75rem] tracking-[0.12em] uppercase ${theme.sub}`}
             >
               Image Unavailable
             </p>
@@ -161,10 +161,10 @@ export function EditorialMedia({
       </div>
 
       {showCaption && asset?.caption && (
-        <figcaption className="type-caption mt-[var(--gap-media-caption)] flex items-baseline justify-between gap-4 text-charcoal/70">
+        <figcaption className="type-caption mt-[var(--gap-media-caption)] flex items-baseline justify-between gap-4 text-ink-secondary">
           <span>{asset.caption}</span>
           {showPlaceholderBadge && asset.isPlaceholder && (
-            <span className="shrink-0 font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase text-burgundy">
+            <span className="shrink-0 font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase text-wine">
               Concept
             </span>
           )}

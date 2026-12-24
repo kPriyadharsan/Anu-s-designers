@@ -5,6 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   AlertCircle,
+  Check,
   CheckCircle2,
   Loader2,
   MessageCircle,
@@ -21,16 +22,16 @@ import { ENQUIRY_SERVICE_VALUES, enquirySchema } from '../lib/schemas.js';
 import { EASE_EDITORIAL } from '../lib/motion.js';
 
 const inputBaseClasses =
-  'w-full min-h-[46px] border-b border-charcoal/28 bg-transparent py-2.5 text-[1rem] leading-[1.5] text-charcoal placeholder:text-charcoal/50 transition-colors focus:border-burgundy focus:outline-none';
+  'w-full min-h-[46px] border border-border bg-white px-4 py-2.5 text-[1rem] leading-[1.5] text-ink placeholder:text-ink-secondary/75 transition-colors focus:border-peacock focus:outline-none focus:ring-2 focus:ring-peacock/20 aria-[invalid=true]:border-wine aria-[invalid=true]:focus:ring-wine/20';
 
 const labelBaseClasses =
-  'block font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase text-charcoal/80';
+  'mb-2 block font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase text-ink';
 
 export function EnquirePage() {
   useDocumentTitle("Enquire — Anu's Designers | Salem");
   const [searchParams, setSearchParams] = useSearchParams();
   const [submitState, setSubmitState] = useState({
-    status: 'idle', // idle | submitting | success | error
+    status: 'idle',
     submission: null,
     errorMessage: '',
   });
@@ -90,8 +91,6 @@ export function EnquirePage() {
     setSubmitState({ status: 'submitting', submission: null, errorMessage: '' });
 
     try {
-      // M02 frontend-only boundary: simulate network latency and produce a clear
-      // local demo confirmation without falsely claiming delivery to the business.
       await new Promise((resolve) => window.setTimeout(resolve, 650));
 
       const demoReceiptId = `DEMO-${Date.now().toString().slice(-6)}`;
@@ -132,6 +131,14 @@ export function EnquirePage() {
     });
   };
 
+  const renderError = (error) =>
+    error ? (
+      <p role="alert" className="mt-2 flex items-start gap-1.5 text-[0.82rem] font-medium text-wine">
+        <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" strokeWidth={1.8} aria-hidden="true" />
+        <span>{error.message}</span>
+      </p>
+    ) : null;
+
   return (
     <>
       <PageHero
@@ -140,15 +147,15 @@ export function EnquirePage() {
         subtitle={ENQUIRY_PAGE_CONTENT.hero.subtitle}
       />
 
-      <section className="editorial-section bg-ivory text-charcoal">
-        <div className="editorial-container grid gap-14 lg:grid-cols-12 lg:gap-16">
+      <section className="editorial-section bg-ivory text-ink">
+        <div className="editorial-container grid gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Form Column */}
           <div className="lg:col-span-7">
-            <div className="mb-10 border-t border-gold/75 bg-beige/22 px-6 py-4">
-              <p className="editorial-eyebrow text-burgundy">
+            <div className="mb-8 border-t-2 border-gold bg-sage px-6 py-4">
+              <p className="editorial-eyebrow text-peacock">
                 {ENQUIRY_PAGE_CONTENT.demoBanner.title}
               </p>
-              <p className="type-body mt-1.5 text-[0.94rem] text-charcoal/78">
+              <p className="type-body mt-1.5 text-[0.94rem] text-ink-secondary">
                 {ENQUIRY_PAGE_CONTENT.demoBanner.body}
               </p>
             </div>
@@ -163,47 +170,45 @@ export function EnquirePage() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.4, ease: EASE_EDITORIAL }}
-                  className="border border-gold/70 bg-beige/22 p-7 sm:p-10"
+                  className="border border-peacock/35 bg-sage p-7 sm:p-10"
                 >
                   <div className="flex items-start gap-4">
                     <CheckCircle2
-                      className="mt-0.5 h-6 w-6 shrink-0 text-burgundy"
-                      strokeWidth={1.5}
+                      className="mt-0.5 h-6 w-6 shrink-0 text-peacock"
+                      strokeWidth={1.7}
                       aria-hidden="true"
                     />
                     <div>
-                      <p className="editorial-eyebrow text-burgundy">
-                        Preview Receipt · Not Transmitted to Studio
+                      <p className="editorial-eyebrow text-peacock">
+                        Preview Only — Not Sent Yet
                       </p>
-                      <h2 className="type-subheading mt-3 text-[clamp(1.75rem,3vw,2.35rem)] text-charcoal">
+                      <h2 className="type-subheading mt-3 text-[clamp(1.75rem,3vw,2.35rem)] text-ink">
                         Thank you, {submitState.submission.fullName}.
                       </h2>
-                      <p className="mt-3 text-[0.95rem] leading-[1.7] text-charcoal/76">
-                        Your details passed validation in preview mode. This
-                        demonstration does not send enquiries to Anu&apos;s
-                        Designers yet — direct studio delivery will be connected
-                        in the backend phase.
+                      <p className="mt-3 text-[0.95rem] leading-[1.7] text-ink-secondary">
+                        Your details look good. This is a preview form, so your
+                        message has not been sent to Anu&apos;s Designers yet.
                       </p>
                     </div>
                   </div>
 
-                  <dl className="mt-8 grid gap-4 border-t border-beige pt-6 text-[0.9rem] sm:grid-cols-2">
+                  <dl className="mt-8 grid gap-4 border-t border-border pt-6 text-[0.9rem] sm:grid-cols-2">
                     <div>
-                      <dt className={labelBaseClasses}>Demo Reference</dt>
-                      <dd className="mt-1 font-medium text-burgundy">
+                      <dt className={labelBaseClasses}>Preview Number</dt>
+                      <dd className="mt-1 font-semibold text-wine">
                         {submitState.submission.receiptId}
                       </dd>
                     </div>
                     <div>
                       <dt className={labelBaseClasses}>Category</dt>
-                      <dd className="mt-1 capitalize text-charcoal">
+                      <dd className="mt-1 capitalize text-ink">
                         {submitState.submission.serviceCategory.replace('-', ' ')}
                       </dd>
                     </div>
                     {submitState.submission.designReference && (
                       <div>
-                        <dt className={labelBaseClasses}>Design Reference ID</dt>
-                        <dd className="mt-1 text-charcoal">
+                        <dt className={labelBaseClasses}>Photo Code</dt>
+                        <dd className="mt-1 text-ink">
                           {submitState.submission.designReference}
                         </dd>
                       </div>
@@ -211,7 +216,7 @@ export function EnquirePage() {
                     {submitState.submission.occasion && (
                       <div>
                         <dt className={labelBaseClasses}>Occasion</dt>
-                        <dd className="mt-1 text-charcoal">
+                        <dd className="mt-1 text-ink">
                           {submitState.submission.occasion}
                         </dd>
                       </div>
@@ -219,14 +224,14 @@ export function EnquirePage() {
                     {submitState.submission.requiredDate && (
                       <div>
                         <dt className={labelBaseClasses}>Required Date</dt>
-                        <dd className="mt-1 text-charcoal">
+                        <dd className="mt-1 text-ink">
                           {submitState.submission.requiredDate}
                         </dd>
                       </div>
                     )}
                     <div>
                       <dt className={labelBaseClasses}>Preview Timestamp</dt>
-                      <dd className="mt-1 text-charcoal">
+                      <dd className="mt-1 text-ink">
                         {submitState.submission.submittedAt}
                       </dd>
                     </div>
@@ -242,7 +247,7 @@ export function EnquirePage() {
                     </button>
                     <Link
                       to="/gallery"
-                      className="inline-flex min-h-[44px] items-center font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase text-charcoal/82 hover:text-burgundy"
+                      className="inline-flex min-h-[44px] items-center font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase text-peacock hover:text-peacock-deep"
                     >
                       Back to Gallery
                     </Link>
@@ -256,12 +261,12 @@ export function EnquirePage() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="flex flex-col gap-9"
+                  className="flex flex-col gap-7 border border-border bg-white p-6 sm:p-9"
                 >
                   {submitState.status === 'error' && (
                     <div
                       role="alert"
-                      className="flex items-start gap-3 border border-burgundy/50 bg-burgundy/6 px-5 py-4 text-[0.9rem] text-burgundy"
+                      className="flex items-start gap-3 border border-wine bg-wine/8 px-5 py-4 text-[0.9rem] font-medium text-wine"
                     >
                       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>{submitState.errorMessage}</span>
@@ -270,12 +275,12 @@ export function EnquirePage() {
 
                   {/* Design reference link pill when coming from gallery */}
                   {currentReference && (
-                    <div className="flex items-center justify-between gap-4 border border-gold/65 bg-beige/28 px-5 py-3.5">
+                    <div className="flex items-center justify-between gap-4 border border-gold bg-sage px-5 py-3.5">
                       <div>
-                        <p className="editorial-eyebrow text-burgundy">
-                          Linked Gallery Reference
+                        <p className="editorial-eyebrow text-wine">
+                          Selected Gallery Photo
                         </p>
-                        <p className="mt-0.5 text-[0.94rem] text-charcoal">
+                        <p className="mt-0.5 text-[0.94rem] text-ink">
                           {currentReference}
                           {matchedPlate ? ` — ${matchedPlate.title}` : ''}
                         </p>
@@ -284,9 +289,9 @@ export function EnquirePage() {
                         type="button"
                         onClick={handleClearReference}
                         aria-label="Remove linked design reference"
-                        className="inline-flex h-8 w-8 shrink-0 items-center justify-center border border-charcoal/20 text-charcoal/70 transition-colors hover:border-charcoal hover:text-charcoal"
+                        className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-border bg-white text-ink transition-colors hover:border-peacock hover:text-peacock"
                       >
-                        <X className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                        <X className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
                       </button>
                     </div>
                   )}
@@ -308,15 +313,11 @@ export function EnquirePage() {
                         </option>
                       ))}
                     </select>
-                    {errors.serviceCategory && (
-                      <p role="alert" className="mt-2 text-[0.82rem] text-burgundy">
-                        {errors.serviceCategory.message}
-                      </p>
-                    )}
+                    {renderError(errors.serviceCategory)}
                   </div>
 
                   {/* Name & Phone */}
-                  <div className="grid gap-9 sm:grid-cols-2">
+                  <div className="grid gap-7 sm:grid-cols-2">
                     <div>
                       <label htmlFor="fullName" className={labelBaseClasses}>
                         Full Name *
@@ -330,11 +331,7 @@ export function EnquirePage() {
                         aria-invalid={Boolean(errors.fullName)}
                         className={inputBaseClasses}
                       />
-                      {errors.fullName && (
-                        <p role="alert" className="mt-2 text-[0.82rem] text-burgundy">
-                          {errors.fullName.message}
-                        </p>
-                      )}
+                      {renderError(errors.fullName)}
                     </div>
 
                     <div>
@@ -350,16 +347,12 @@ export function EnquirePage() {
                         aria-invalid={Boolean(errors.phone)}
                         className={inputBaseClasses}
                       />
-                      {errors.phone && (
-                        <p role="alert" className="mt-2 text-[0.82rem] text-burgundy">
-                          {errors.phone.message}
-                        </p>
-                      )}
+                      {renderError(errors.phone)}
                     </div>
                   </div>
 
                   {/* Email & Reference ID */}
-                  <div className="grid gap-9 sm:grid-cols-2">
+                  <div className="grid gap-7 sm:grid-cols-2">
                     <div>
                       <label htmlFor="email" className={labelBaseClasses}>
                         Email (Optional)
@@ -373,16 +366,12 @@ export function EnquirePage() {
                         aria-invalid={Boolean(errors.email)}
                         className={inputBaseClasses}
                       />
-                      {errors.email && (
-                        <p role="alert" className="mt-2 text-[0.82rem] text-burgundy">
-                          {errors.email.message}
-                        </p>
-                      )}
+                      {renderError(errors.email)}
                     </div>
 
                     <div>
                       <label htmlFor="designReference" className={labelBaseClasses}>
-                        Gallery Reference ID (Optional)
+                        Photo Code (Optional)
                       </label>
                       <input
                         id="designReference"
@@ -392,16 +381,12 @@ export function EnquirePage() {
                         aria-invalid={Boolean(errors.designReference)}
                         className={inputBaseClasses}
                       />
-                      {errors.designReference && (
-                        <p role="alert" className="mt-2 text-[0.82rem] text-burgundy">
-                          {errors.designReference.message}
-                        </p>
-                      )}
+                      {renderError(errors.designReference)}
                     </div>
                   </div>
 
                   {/* Occasion & Date */}
-                  <div className="grid gap-9 sm:grid-cols-2">
+                  <div className="grid gap-7 sm:grid-cols-2">
                     <div>
                       <label htmlFor="occasion" className={labelBaseClasses}>
                         Occasion (Optional)
@@ -415,26 +400,27 @@ export function EnquirePage() {
                         className={inputBaseClasses}
                       />
                       <div className="mt-3 flex flex-wrap gap-2">
-                        {ENQUIRY_PAGE_CONTENT.occasionSuggestions.map((tag) => (
-                          <button
-                            key={tag}
-                            type="button"
-                            onClick={() => setValue('occasion', tag, { shouldValidate: true })}
-                            className={`min-h-[34px] border px-3 py-1 font-sans text-[0.75rem] font-medium tracking-[0.03em] transition-colors ${
-                              currentOccasion === tag
-                                ? 'border-burgundy bg-burgundy text-ivory'
-                                : 'border-charcoal/24 text-charcoal/76 hover:border-charcoal'
-                            }`}
-                          >
-                            {tag}
-                          </button>
-                        ))}
+                        {ENQUIRY_PAGE_CONTENT.occasionSuggestions.map((tag) => {
+                          const selected = currentOccasion === tag;
+                          return (
+                            <button
+                              key={tag}
+                              type="button"
+                              aria-pressed={selected}
+                              onClick={() => setValue('occasion', tag, { shouldValidate: true })}
+                              className={`inline-flex min-h-[34px] items-center gap-1.5 border px-3 py-1 font-sans text-[0.75rem] font-medium tracking-[0.03em] transition-colors ${
+                                selected
+                                  ? 'border-peacock bg-peacock text-white'
+                                  : 'border-border bg-ivory text-ink-secondary hover:border-peacock hover:text-peacock'
+                              }`}
+                            >
+                              {selected && <Check className="h-3 w-3 shrink-0" strokeWidth={2.2} aria-hidden="true" />}
+                              <span>{tag}</span>
+                            </button>
+                          );
+                        })}
                       </div>
-                      {errors.occasion && (
-                        <p role="alert" className="mt-2 text-[0.82rem] text-burgundy">
-                          {errors.occasion.message}
-                        </p>
-                      )}
+                      {renderError(errors.occasion)}
                     </div>
 
                     <div>
@@ -448,40 +434,32 @@ export function EnquirePage() {
                         aria-invalid={Boolean(errors.requiredDate)}
                         className={inputBaseClasses}
                       />
-                      {errors.requiredDate && (
-                        <p role="alert" className="mt-2 text-[0.82rem] text-burgundy">
-                          {errors.requiredDate.message}
-                        </p>
-                      )}
+                      {renderError(errors.requiredDate)}
                     </div>
                   </div>
 
                   {/* Message */}
                   <div>
                     <label htmlFor="message" className={labelBaseClasses}>
-                      Additional Requirements *
+                      What Do You Need? *
                     </label>
                     <textarea
                       id="message"
                       rows={4}
-                      placeholder="Share fabric notes, motif ideas, or any tailoring questions..."
+                      placeholder="Tell us about your saree, fabric, design idea, or any questions..."
                       {...register('message')}
                       aria-invalid={Boolean(errors.message)}
                       className={`${inputBaseClasses} resize-y`}
                     />
-                    {errors.message && (
-                      <p role="alert" className="mt-2 text-[0.82rem] text-burgundy">
-                        {errors.message.message}
-                      </p>
-                    )}
+                    {renderError(errors.message)}
                   </div>
 
                   {/* Submit row */}
-                  <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
                     <button
                       type="submit"
                       disabled={submitState.status === 'submitting'}
-                      className="btn-editorial-primary px-8 disabled:cursor-not-allowed disabled:opacity-65"
+                      className="btn-editorial-primary px-8"
                     >
                       {submitState.status === 'submitting' ? (
                         <>
@@ -493,11 +471,11 @@ export function EnquirePage() {
                           <span>Validating Preview...</span>
                         </>
                       ) : (
-                        <span>Complete Preview Enquiry</span>
+                        <span>Preview My Enquiry</span>
                       )}
                     </button>
 
-                    <p className="type-caption text-charcoal/70">
+                    <p className="type-caption text-ink-secondary">
                       Fields marked * are required.
                     </p>
                   </div>
@@ -507,16 +485,16 @@ export function EnquirePage() {
           </div>
 
           {/* Right Sidebar: Studio Details & WhatsApp Placeholder */}
-          <aside className="flex flex-col gap-10 lg:col-span-5 lg:border-l lg:border-beige lg:pl-12">
+          <aside className="flex flex-col gap-8 lg:col-span-5 lg:border-l lg:border-border lg:pl-12">
             <div>
-              <p className="editorial-eyebrow text-burgundy">Studio Contact</p>
+              <p className="editorial-eyebrow text-peacock">Studio Contact</p>
               <dl className="mt-6 flex flex-col gap-5">
                 {ENQUIRY_CTA_CONTENT.contactPlaceholders.map((item) => (
-                  <div key={item.label} className="border-b border-beige pb-4">
-                    <dt className="editorial-eyebrow text-charcoal/68">
+                  <div key={item.label} className="border-b border-border pb-4">
+                    <dt className="editorial-eyebrow text-ink-secondary">
                       {item.label}
                     </dt>
-                    <dd className="type-body mt-1.5 text-charcoal/82">
+                    <dd className="type-body mt-1.5 text-ink">
                       {item.value}
                     </dd>
                   </div>
@@ -524,35 +502,34 @@ export function EnquirePage() {
               </dl>
             </div>
 
-            <div className="border-t border-gold/70 bg-beige/20 p-6 sm:p-7">
-              <div className="flex items-center gap-2.5 text-burgundy">
-                <MessageCircle className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-                <p className="editorial-eyebrow">WhatsApp Enquiry</p>
+            <div className="border-t-2 border-gold bg-sage p-6 sm:p-7">
+              <div className="flex items-center gap-2.5 text-peacock">
+                <MessageCircle className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
+                <p className="editorial-eyebrow">WhatsApp</p>
               </div>
-              <p className="mt-3 text-[0.92rem] leading-[1.68] text-charcoal/74">
-                A direct WhatsApp consultation link with pre-filled design
-                references will activate once Anu&apos;s Designers confirms the
-                verified studio phone number.
+              <p className="mt-3 text-[0.94rem] leading-[1.68] text-ink-secondary">
+                A quick WhatsApp button will be added here once the owner
+                confirms the studio phone number.
               </p>
-              <p className="editorial-eyebrow mt-4 text-charcoal/68">
-                Status · Studio Number Pending Verification
+              <p className="editorial-eyebrow mt-4 text-wine">
+                Waiting for Studio Phone Number
               </p>
             </div>
 
-            <div className="type-body text-[0.94rem] text-charcoal/72">
-              <p className="editorial-eyebrow text-charcoal">
-                Want to reference a design?
+            <div className="type-body text-[0.94rem] text-ink-secondary">
+              <p className="editorial-eyebrow text-ink">
+                Saw a design you liked?
               </p>
               <p className="mt-2">
-                Open any frame in the{' '}
+                Open any photo in the{' '}
                 <Link
                   to="/gallery"
-                  className="underline decoration-gold underline-offset-4 transition-colors hover:text-burgundy"
+                  className="font-semibold text-peacock underline decoration-gold underline-offset-4 transition-colors hover:text-peacock-deep"
                 >
-                  Design Gallery
+                  Gallery
                 </Link>{' '}
-                and choose &ldquo;Enquire About This Design&rdquo; to pre-fill its
-                reference ID automatically.
+                and tap &ldquo;Ask About This Design&rdquo; to add its photo code
+                automatically.
               </p>
             </div>
           </aside>

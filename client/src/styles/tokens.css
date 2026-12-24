@@ -1,53 +1,64 @@
 /* ==========================================================================
-   Anu's Designers — Design System Tokens (M02.1.3)
-   Palette, spacing, width & AA inks preserved.
-   Typography upgraded to Space Grotesk + Manrope + selective Cormorant Garamond.
+   Anu's Designers — Modern Indian Heritage Design System Tokens (M02.1.7)
+   Peacock Green (#174B3F / #103A32) × Warm Ivory (#F7F3EC) × Antique Gold (#B58A4A)
+   with selective Wine (#702B3A) and Soft Sage (#E7ECE5) surfaces.
+   Typography system (Space Grotesk + Manrope + selective Cormorant Garamond) preserved.
    ========================================================================== */
 
 :root {
-  /* Brand Palette (unchanged) */
-  --color-ivory: #f5f0e8;
-  --color-charcoal: #211e1b;
-  --color-burgundy: #6e2436;
-  --color-gold: #c5a46d;
-  --color-beige: #d9c8b5;
+  /* Core Brand Palette */
+  --color-ivory: #f7f3ec;         /* Primary background (~70%) */
+  --color-peacock: #174b3f;       /* Primary brand (~10%) */
+  --color-peacock-deep: #103a32;  /* Hover & deep brand surfaces */
+  --color-ink: #24231f;           /* Primary text */
+  --color-ink-secondary: #625b52; /* Secondary text (6.05:1 on ivory) */
+  --color-wine: #702b3a;          /* Selective secondary accent (~4%) */
+  --color-sage: #e7ece5;          /* Soft alternate surface (~15% w/ white) */
+  --color-gold: #b58a4a;          /* Decorative antique gold (~1%, non-text) */
+  --color-border: #ddd5c8;        /* Dividers & subtle outlines */
+  --color-white: #ffffff;         /* Crisp card & form surfaces */
 
-  /* AA-Verified Semantic Ink & Surface Steps */
-  --ink-primary: var(--color-charcoal);               /* 14.62:1 on ivory */
-  --ink-secondary: rgba(33, 30, 27, 0.78);            /*  7.50:1 on ivory */
-  --ink-muted: rgba(33, 30, 27, 0.68);                /*  5.45:1 on ivory (AA >= 4.5) */
-  --ink-on-dark: var(--color-ivory);                  /* 14.62:1 on charcoal */
-  --ink-on-dark-secondary: rgba(245, 240, 232, 0.80); /*  9.80:1 on charcoal */
-  --ink-on-dark-muted: rgba(245, 240, 232, 0.66);     /*  7.00:1 on charcoal */
+  /* Derived Consistent Shades (strictly derived from base palette) */
+  --color-stage: #122621;         /* Deep heritage backdrop for 3D saree hero */
+  --color-gold-on-dark: #d6b57b;  /* Lightened antique gold (6.43:1 on deep peacock, 5.09:1 on peacock) */
+
+  /* Semantic Ink & Surface Steps (AA >= 4.5:1 verified) */
+  --ink-primary: var(--color-ink);                        /* 14.22:1 on ivory */
+  --ink-secondary: var(--color-ink-secondary);            /*  6.05:1 on ivory, 5.59:1 on sage */
+  --ink-muted: var(--color-ink-secondary);                /*  6.05:1 on ivory */
+  --ink-on-dark: var(--color-ivory);                      /* 11.35:1 on deep peacock */
+  --ink-on-dark-secondary: rgba(231, 236, 229, 0.88);     /*  ~9.0:1 on deep peacock */
+  --ink-on-dark-muted: rgba(231, 236, 229, 0.78);         /*  ~7.5:1 on deep peacock */
 
   /* Hairlines & Dividers */
-  --rule-light: rgba(33, 30, 27, 0.14);
-  --rule-beige: rgba(217, 200, 181, 0.92);
-  --rule-dark: rgba(245, 240, 232, 0.16);
-  --rule-gold: rgba(197, 164, 109, 0.5);
+  --rule-light: var(--color-border);
+  --rule-dark: rgba(221, 213, 200, 0.22);
+  --rule-gold: rgba(181, 138, 74, 0.55);
 
-  /* Subtle Tonal Planes */
+  /* Tonal Planes */
   --surface-ivory: var(--color-ivory);
-  --surface-ivory-tint: rgba(217, 200, 181, 0.28);
-  --surface-charcoal: var(--color-charcoal);
-  --surface-burgundy: var(--color-burgundy);
-  --surface-placeholder: rgba(217, 200, 181, 0.42);
+  --surface-sage: var(--color-sage);
+  --surface-white: var(--color-white);
+  --surface-peacock: var(--color-peacock);
+  --surface-peacock-deep: var(--color-peacock-deep);
+  --surface-stage: var(--color-stage);
+  --surface-placeholder: #eae4da;
 
-  /* Font Families */
+  /* Font Families (preserved) */
   --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-editorial: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
 
-  /* Modern Luxury Typography Scale (strict >= 12px floor) */
-  --text-hero: clamp(3.3rem, 7.2vw, 6.75rem);         /* 53px -> 108px */
-  --text-page: clamp(2.5rem, 5.5vw, 5.15rem);         /* 40px -> 82px */
-  --text-section: clamp(2rem, 4.1vw, 3.65rem);        /* 32px -> 58px */
-  --text-subheading: clamp(1.375rem, 2.2vw, 1.95rem); /* 22px -> 31px */
-  --text-body-lg: clamp(1.0625rem, 1.3vw, 1.1875rem); /* 17px -> 19px */
-  --text-body: 1rem;                                  /* 16px */
-  --text-ui: 0.8125rem;                               /* 13px */
-  --text-eyebrow: 0.75rem;                            /* 12px */
-  --text-caption: 0.78125rem;                         /* 12.5px */
+  /* Modern Luxury Typography Scale (strict >= 12px floor, preserved) */
+  --text-hero: clamp(3.3rem, 7.2vw, 6.75rem);
+  --text-page: clamp(2.5rem, 5.5vw, 5.15rem);
+  --text-section: clamp(2rem, 4.1vw, 3.65rem);
+  --text-subheading: clamp(1.375rem, 2.2vw, 1.95rem);
+  --text-body-lg: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  --text-body: 1rem;
+  --text-ui: 0.8125rem;
+  --text-eyebrow: 0.75rem;
+  --text-caption: 0.78125rem;
 
   /* Line Heights */
   --leading-hero: 0.98;
@@ -59,7 +70,7 @@
   --leading-ui: 1.35;
   --leading-caption: 1.5;
 
-  /* Controlled Letter Spacing (modern geometric sans) */
+  /* Controlled Letter Spacing */
   --tracking-hero: -0.032em;
   --tracking-page: -0.028em;
   --tracking-heading: -0.022em;

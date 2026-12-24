@@ -25,12 +25,12 @@ const ASPECT_BY_SPAN = {
 };
 
 const COL_SPAN_CLASSES = [
-  'md:col-span-5',
-  'md:col-span-7',
-  'md:col-span-7',
-  'md:col-span-5',
-  'md:col-span-6',
-  'md:col-span-6',
+  'md:col-span-6 lg:col-span-4',
+  'md:col-span-6 lg:col-span-4',
+  'md:col-span-6 lg:col-span-4',
+  'md:col-span-6 lg:col-span-4',
+  'md:col-span-6 lg:col-span-4',
+  'md:col-span-6 lg:col-span-4',
 ];
 
 export function GalleryPage() {
@@ -86,13 +86,13 @@ export function GalleryPage() {
         note={GALLERY_PAGE_CONTENT.disclosure}
       />
 
-      {/* Category Filter Bar */}
-      <section className="editorial-section-tight bg-ivory text-charcoal">
+      {/* Category Filter Bar & Neutral Portfolio Grid */}
+      <section className="editorial-section-tight bg-ivory text-ink">
         <div className="editorial-container">
           <div
             role="tablist"
             aria-label="Gallery categories"
-            className="flex flex-wrap items-center gap-x-7 gap-y-4 border-b border-beige pb-5"
+            className="flex flex-wrap items-center gap-x-7 gap-y-4 border-b border-border pb-5"
           >
             {GALLERY_CATEGORIES.map((category) => {
               const isSelected = category.id === activeCategoryId;
@@ -103,17 +103,21 @@ export function GalleryPage() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleCategoryChange(category.id)}
-                  className={`relative min-h-[42px] py-2 font-display text-[0.8125rem] font-semibold tracking-[0.08em] uppercase transition-colors ${
+                  className={`relative inline-flex min-h-[42px] items-center gap-2 py-2 font-display text-[0.8125rem] font-semibold tracking-[0.08em] uppercase transition-colors ${
                     isSelected
-                      ? 'text-burgundy'
-                      : category.published
-                        ? 'text-charcoal/76 hover:text-charcoal'
-                        : 'text-charcoal/66 hover:text-charcoal'
+                      ? 'text-peacock'
+                      : 'text-ink-secondary hover:text-peacock'
                   }`}
                 >
+                  {isSelected && (
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 rotate-45 bg-peacock"
+                    />
+                  )}
                   <span>{category.label}</span>
                   {!category.published && (
-                    <span className="type-editorial-accent ml-1.5 text-[1rem] normal-case tracking-normal text-burgundy">
+                    <span className="type-editorial-accent text-[1rem] normal-case tracking-normal text-wine">
                       (soon)
                     </span>
                   )}
@@ -122,7 +126,7 @@ export function GalleryPage() {
                       layoutId="gallery-filter-underline"
                       transition={filterUnderlineTransition}
                       aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-[1.5px] bg-burgundy"
+                      className="absolute inset-x-0 bottom-0 h-[2px] bg-peacock"
                     />
                   )}
                 </button>
@@ -139,18 +143,18 @@ export function GalleryPage() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.35, ease: EASE_EDITORIAL }}
-                className="my-16 flex flex-col items-start gap-6 border border-beige bg-beige/22 px-7 py-14 sm:my-20 sm:px-12 sm:py-20"
+                className="my-16 flex flex-col items-start gap-6 border border-border bg-sage px-7 py-14 sm:my-20 sm:px-12 sm:py-20"
               >
-                <span className="inline-flex h-11 w-11 items-center justify-center border border-gold/60 text-burgundy">
-                  <ImageOff className="h-5 w-5" strokeWidth={1.3} aria-hidden="true" />
+                <span className="inline-flex h-11 w-11 items-center justify-center border border-gold bg-white text-wine">
+                  <ImageOff className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
                 </span>
-                <p className="editorial-eyebrow text-burgundy">
-                  Unpublished Category · Owner Photography Required
+                <p className="editorial-eyebrow text-wine">
+                  Category Not Open Yet
                 </p>
-                <h2 className="max-w-[20ch] font-display text-[clamp(2rem,4vw,3.4rem)] font-normal leading-[1.08] text-charcoal">
+                <h2 className="max-w-[20ch] font-display text-[clamp(2rem,4vw,3.4rem)] font-semibold leading-[1.08] text-ink">
                   {activeCategory.pendingTitle}
                 </h2>
-                <p className="max-w-[54ch] text-[1rem] leading-[1.75] text-charcoal/74">
+                <p className="max-w-[54ch] text-[1rem] leading-[1.75] text-ink-secondary">
                   {activeCategory.pendingDescription}
                 </p>
                 <div className="mt-2 flex flex-wrap items-center gap-6">
@@ -159,14 +163,14 @@ export function GalleryPage() {
                     onClick={() => handleCategoryChange('all')}
                     className="btn-editorial-secondary"
                   >
-                    View Available Studies
+                    See All Work
                   </button>
                   <Link
                     to="/enquire?service=general"
-                    className="inline-flex min-h-[42px] items-center gap-1.5 font-sans text-[0.75rem] font-medium tracking-[0.12em] uppercase text-burgundy hover:text-charcoal"
+                    className="inline-flex min-h-[42px] items-center gap-1.5 font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase text-peacock hover:text-peacock-deep"
                   >
-                    <span>General Enquiry</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                    <span>Ask a Question</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
                   </Link>
                 </div>
               </motion.div>
@@ -214,36 +218,36 @@ export function GalleryPage() {
                           />
                           <span
                             aria-hidden="true"
-                            className="absolute right-4 bottom-4 inline-flex h-10 w-10 items-center justify-center bg-charcoal/82 text-ivory opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
+                            className="absolute right-4 bottom-4 inline-flex h-10 w-10 items-center justify-center bg-peacock-deep/88 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100"
                           >
-                            <Expand className="h-4 w-4" strokeWidth={1.5} />
+                            <Expand className="h-4 w-4" strokeWidth={1.6} />
                           </span>
                         </button>
 
-                        <div className="mt-4 border-t border-charcoal/14 pt-3.5">
+                        <div className="mt-4 border-t border-border pt-3.5">
                           <div className="flex items-baseline justify-between gap-4">
                             <button
                               type="button"
                               onClick={() => setLightboxState({ index: idx, direction: 1 })}
-                              className="text-left font-display text-[1.45rem] font-semibold leading-[1.22] tracking-[-0.015em] text-charcoal transition-colors hover:text-burgundy"
+                              className="text-left font-display text-[1.35rem] font-semibold leading-[1.24] tracking-[-0.015em] text-ink transition-colors hover:text-peacock"
                             >
                               {item.title}
                             </button>
-                            <span className="shrink-0 font-display text-[0.75rem] font-semibold tracking-[0.08em] uppercase text-burgundy">
+                            <span className="shrink-0 whitespace-nowrap font-display text-[0.75rem] font-semibold tracking-[0.08em] uppercase text-wine">
                               {item.id}
                             </span>
                           </div>
 
                           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3">
-                            <span className="type-caption text-charcoal/68">
-                              {item.categoryLabel} · Concept Study
+                            <span className="type-caption text-ink-secondary">
+                              {item.categoryLabel}
                             </span>
                             <Link
                               to={`/enquire?ref=${encodeURIComponent(item.id)}&service=${encodeURIComponent(item.serviceKey)}`}
-                              className="inline-flex min-h-[34px] items-center gap-1 font-display text-[0.75rem] font-semibold tracking-[0.08em] uppercase text-charcoal/84 transition-colors hover:text-burgundy"
+                              className="inline-flex min-h-[34px] items-center gap-1 font-display text-[0.75rem] font-semibold tracking-[0.08em] uppercase text-peacock transition-colors hover:text-peacock-deep"
                             >
-                              <span>Enquire · {item.id}</span>
-                              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+                              <span>Ask About This</span>
+                              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
                             </Link>
                           </div>
                         </div>

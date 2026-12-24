@@ -43,9 +43,37 @@ export const drawerBackdropVariants = {
 };
 
 export const drawerPanelVariants = {
-  hidden: { opacity: 0, y: -12 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.42, ease: EASE_EDITORIAL } },
-  exit: { opacity: 0, y: -10, transition: { duration: 0.24, ease: EASE_EDITORIAL } },
+  hidden: { opacity: 0, y: -10 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.36,
+      ease: EASE_EDITORIAL,
+      when: 'beforeChildren',
+      staggerChildren: 0.045,
+      delayChildren: 0.04,
+    },
+  },
+  exit: {
+    opacity: 0,
+    y: -8,
+    transition: { duration: 0.22, ease: EASE_EDITORIAL },
+  },
+};
+
+export const drawerItemVariants = {
+  hidden: { opacity: 0, y: 12 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.32, ease: EASE_EDITORIAL },
+  },
+  exit: {
+    opacity: 0,
+    y: 6,
+    transition: { duration: 0.14, ease: EASE_EDITORIAL },
+  },
 };
 
 export const modalBackdropVariants = {

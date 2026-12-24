@@ -11,10 +11,12 @@ export function HairlineLink({
 }) {
   const colorClasses =
     tone === 'light'
-      ? 'text-ivory hover:text-gold'
-      : tone === 'burgundy'
-        ? 'text-burgundy hover:text-charcoal'
-        : 'text-charcoal hover:text-burgundy';
+      ? 'text-ivory hover:text-gold-on-dark'
+      : tone === 'wine'
+        ? 'text-wine hover:text-ink'
+        : tone === 'peacock'
+          ? 'text-peacock hover:text-peacock-deep'
+          : 'text-ink hover:text-peacock';
 
   return (
     <Link
@@ -26,7 +28,7 @@ export function HairlineLink({
       {showArrow && (
         <ArrowRight
           className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
-          strokeWidth={1.5}
+          strokeWidth={1.6}
           aria-hidden="true"
         />
       )}

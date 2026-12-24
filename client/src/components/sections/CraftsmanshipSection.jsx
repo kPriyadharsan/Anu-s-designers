@@ -12,7 +12,7 @@ function HandEmbroideryBand({ item }) {
   return (
     <article
       ref={rowRef}
-      className="grid items-center gap-10 border-t border-charcoal/12 pt-12 lg:grid-cols-12 lg:gap-14 lg:pt-16"
+      className="grid items-center gap-10 border-t border-border pt-12 lg:grid-cols-12 lg:gap-14 lg:pt-16"
     >
       <div className="lg:col-span-7">
         <EditorialMedia
@@ -25,36 +25,36 @@ function HandEmbroideryBand({ item }) {
 
       <div className="flex flex-col lg:col-span-5 lg:pl-6">
         <div data-reveal className="flex items-center gap-4">
-          <span className="type-editorial-accent text-[1.85rem] leading-none text-burgundy">
+          <span className="type-editorial-accent text-[1.85rem] leading-none text-wine">
             {item.roman}
           </span>
           <span className="h-px w-8 shrink-0 bg-gold" aria-hidden="true" />
-          <span className="editorial-eyebrow text-charcoal/70">{item.label}</span>
+          <span className="editorial-eyebrow text-peacock">{item.label}</span>
         </div>
 
         <h3
           data-reveal
-          className="type-section mt-5 max-w-[14ch] text-charcoal"
+          className="type-section mt-5 max-w-[14ch] text-ink"
         >
           {item.title}
         </h3>
 
         <p
           data-reveal
-          className="type-body-lg mt-[var(--gap-heading-body)] max-w-[44ch] text-charcoal/78"
+          className="type-body-lg mt-[var(--gap-heading-body)] max-w-[44ch] text-ink-secondary"
         >
           {item.description}
         </p>
 
         <p
           data-reveal
-          className="type-editorial-accent mt-5 border-l border-gold pl-4 text-[1.18rem] leading-[1.5] text-charcoal/70"
+          className="type-editorial-accent mt-5 border-l-2 border-gold pl-4 text-[1.18rem] leading-[1.5] text-ink-secondary"
         >
           {item.note}
         </p>
 
         <div data-reveal className="mt-[var(--gap-body-cta)]">
-          <HairlineLink to={item.cta.to} tone="dark">
+          <HairlineLink to={item.cta.to} tone="peacock">
             {item.cta.label}
           </HairlineLink>
         </div>
@@ -70,40 +70,40 @@ function LadiesTailoringBand({ item }) {
   return (
     <article
       ref={rowRef}
-      className="grid items-center gap-10 bg-ivory p-6 sm:p-10 lg:grid-cols-12 lg:gap-14 lg:p-14"
+      className="grid items-center gap-10 border border-border bg-white p-6 sm:p-10 lg:grid-cols-12 lg:gap-14 lg:p-14"
     >
       <div className="order-2 flex flex-col lg:order-1 lg:col-span-5 lg:pr-6">
         <div data-reveal className="flex items-center gap-4">
-          <span className="type-editorial-accent text-[1.85rem] leading-none text-burgundy">
+          <span className="type-editorial-accent text-[1.85rem] leading-none text-wine">
             {item.roman}
           </span>
           <span className="h-px w-8 shrink-0 bg-gold" aria-hidden="true" />
-          <span className="editorial-eyebrow text-charcoal/70">{item.label}</span>
+          <span className="editorial-eyebrow text-peacock">{item.label}</span>
         </div>
 
         <h3
           data-reveal
-          className="type-section mt-5 max-w-[14ch] text-charcoal"
+          className="type-section mt-5 max-w-[14ch] text-ink"
         >
           {item.title}
         </h3>
 
         <p
           data-reveal
-          className="type-body-lg mt-[var(--gap-heading-body)] max-w-[44ch] text-charcoal/78"
+          className="type-body-lg mt-[var(--gap-heading-body)] max-w-[44ch] text-ink-secondary"
         >
           {item.description}
         </p>
 
         <p
           data-reveal
-          className="type-editorial-accent mt-5 border-l border-gold pl-4 text-[1.18rem] leading-[1.5] text-charcoal/70"
+          className="type-editorial-accent mt-5 border-l-2 border-gold pl-4 text-[1.18rem] leading-[1.5] text-ink-secondary"
         >
           {item.note}
         </p>
 
         <div data-reveal className="mt-[var(--gap-body-cta)]">
-          <HairlineLink to={item.cta.to} tone="dark">
+          <HairlineLink to={item.cta.to} tone="peacock">
             {item.cta.label}
           </HairlineLink>
         </div>
@@ -112,7 +112,7 @@ function LadiesTailoringBand({ item }) {
       <div className="order-1 lg:order-2 lg:col-span-7">
         <EditorialMedia
           asset={item.media}
-          aspectClass="aspect-[4/3] sm:aspect-[5/4]"
+          aspectClass="aspect-square"
           scrollScale
         />
       </div>
@@ -129,7 +129,7 @@ export function CraftsmanshipSection() {
   return (
     <section
       id="craftsmanship"
-      className="editorial-section scroll-mt-[var(--nav-height)] bg-beige/32 text-charcoal"
+      className="editorial-section scroll-mt-[var(--nav-height)] bg-sage text-ink"
     >
       <div className="editorial-container">
         <div ref={headerRef} className="mb-12 sm:mb-16">

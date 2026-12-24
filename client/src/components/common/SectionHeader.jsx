@@ -16,7 +16,7 @@ export function SectionHeader({
         <p
           data-reveal
           className={`editorial-eyebrow mb-4 ${
-            isLight ? 'text-gold' : 'text-burgundy'
+            isLight ? 'text-gold-on-dark' : 'text-peacock'
           }`}
         >
           {eyebrow}
@@ -25,7 +25,7 @@ export function SectionHeader({
       <h2
         data-reveal
         className={`type-section max-w-[18ch] ${
-          isLight ? 'text-ivory' : 'text-charcoal'
+          isLight ? 'text-ivory' : 'text-ink'
         }`}
       >
         {heading}
@@ -34,7 +34,7 @@ export function SectionHeader({
         <p
           data-reveal
           className={`type-body-lg mt-[var(--gap-heading-body)] max-w-[58ch] ${
-            isLight ? 'text-ivory/80' : 'text-charcoal/76'
+            isLight ? 'text-sage/90' : 'text-ink-secondary'
           }`}
         >
           {summary}

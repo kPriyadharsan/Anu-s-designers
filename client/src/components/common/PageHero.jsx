@@ -23,8 +23,8 @@ export function PageHero({
       ref={heroRef}
       className={`relative overflow-hidden ${
         isDark
-          ? 'flex min-h-[64svh] flex-col justify-end bg-charcoal text-ivory'
-          : 'border-b border-beige bg-ivory pt-28 pb-14 text-charcoal sm:pt-36 sm:pb-20'
+          ? 'focus-light flex min-h-[64svh] flex-col justify-end bg-peacock-deep text-ivory'
+          : 'border-b border-border bg-ivory pt-28 pb-14 text-ink sm:pt-36 sm:pb-20'
       }`}
     >
       {isDark && media?.src && (
@@ -35,11 +35,12 @@ export function PageHero({
             alt={media.alt}
             loading="eager"
             decoding="sync"
-            className="h-full w-full object-cover object-center"
+            className={`h-full w-full object-cover ${media.objectPosition || 'object-center'}`}
           />
+          {/* Neutral dark scrim ensures AA text contrast without tinting the fabric colours green */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-charcoal/92 via-charcoal/66 to-charcoal/44"
+            className="absolute inset-0 bg-gradient-to-t from-ink/88 via-ink/50 to-ink/28"
           />
         </div>
       )}
@@ -54,11 +55,11 @@ export function PageHero({
             <span
               data-hero-rule
               aria-hidden="true"
-              className={`h-px w-10 shrink-0 ${isDark ? 'bg-gold' : 'bg-burgundy'}`}
+              className={`h-px w-10 shrink-0 ${isDark ? 'bg-gold-on-dark' : 'bg-gold'}`}
             />
             <p
               data-hero-item
-              className={`editorial-eyebrow ${isDark ? 'text-gold' : 'text-burgundy'}`}
+              className={`editorial-eyebrow ${isDark ? 'text-gold-on-dark' : 'text-peacock'}`}
             >
               {eyebrow}
             </p>
@@ -66,7 +67,7 @@ export function PageHero({
 
           <h1
             data-hero-item
-            className={`type-page ${isDark ? 'text-ivory' : 'text-charcoal'}`}
+            className={`type-page ${isDark ? 'text-ivory' : 'text-ink'}`}
           >
             {title}
           </h1>
@@ -75,7 +76,7 @@ export function PageHero({
             <p
               data-hero-item
               className={`type-body-lg mt-[var(--gap-heading-body)] max-w-[56ch] ${
-                isDark ? 'text-ivory/84' : 'text-charcoal/78'
+                isDark ? 'text-sage/92' : 'text-ink-secondary'
               }`}
             >
               {subtitle}
@@ -85,10 +86,10 @@ export function PageHero({
           {note && (
             <p
               data-hero-item
-              className={`type-caption mt-6 max-w-[60ch] border-l pl-4 ${
+              className={`type-caption mt-6 max-w-[60ch] border-l-2 pl-4 ${
                 isDark
-                  ? 'border-gold/70 text-ivory/74'
-                  : 'border-gold text-charcoal/70'
+                  ? 'border-gold-on-dark/80 text-ivory/82'
+                  : 'border-gold text-ink-secondary'
               }`}
             >
               {note}

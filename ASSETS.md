@@ -1,30 +1,40 @@
-# Visual Asset Inventory & Replacement Guide
+# Visual Asset Inventory — Real Business Photographs (M02.1.4)
 
-This document tracks every image stored in `client/public/images/` for the **Anu's Designers** M02.1 visual concept presentation.
+All 11 photographs supplied for **Anu's Designers** are stored locally under `client/public/images/portfolio/`, optimized as progressive JPEGs (`max 1200px`, quality `86`), with only plain white outer Instagram frame padding trimmed where present (no garment alterations).
 
-> **Image Integrity Disclosure:** None of the imagery below depicts completed customer garments, actual boutique interiors, or verified client commissions of Anu's Designers. All files are locally stored **illustrative concept visuals** and macro detail studies derived from those concept masters. They are presented strictly with unobtrusive visual-concept disclosures and are structured for effortless drop-in replacement once authentic boutique photography is supplied by the owner.
-
----
-
-## Local Asset Inventory (`client/public/images/`)
-
-| File | Source / Provenance | Purpose | Status |
-| --- | --- | --- | --- |
-| `hero-atelier.jpg` | AI-generated concept visual (`gemini-nano-banana-3`) | Homepage full-bleed hero backdrop | Illustrative Concept — Replace with owner hero shot |
-| `craft-zari-macro.jpg` | AI-generated concept visual (`gemini-nano-banana-3`) | Hand Embroidery editorial feature portrait (Home & Craft) | Illustrative Concept — Replace with real embroidery macro |
-| `craft-tailoring.jpg` | AI-generated concept visual (`gemini-nano-banana-3`) | Ladies Tailoring editorial feature portrait (Home & Craft) | Illustrative Concept — Replace with real tailoring studio photo |
-| `detail-zari-border.jpg` | Art-directed macro crop from `hero-atelier.jpg` (`1040×780`) | Home Featured Services I, Craft Detail Study I & Services I | Derived Concept Study — Replace with real border close-up |
-| `detail-burgundy-silk.jpg` | Art-directed macro crop from `hero-atelier.jpg` (`960×720`) | Craft page hero backdrop & Gallery plate `AD-HE-03` | Derived Concept Study — Replace with real silk drape photo |
-| `detail-zari-medallion.jpg` | Art-directed macro crop from `craft-zari-macro.jpg` (`900×1200`) | Home Gallery Plate 1 & Gallery plate `AD-HE-01` | Derived Concept Study — Replace with real motif close-up |
-| `detail-pearl-needle.jpg` | Art-directed macro crop from `craft-zari-macro.jpg` (`960×960`) | Home Gallery Plate 3 & Gallery plate `AD-HE-02` | Derived Concept Study — Replace with real needlework close-up |
-| `detail-silk-tape.jpg` | Art-directed macro crop from `craft-tailoring.jpg` (`1040×780`) | Home Featured Services II, Craft Detail Study II & Gallery `AD-LT-02` | Derived Concept Study — Replace with real tailoring detail photo |
-| `detail-shears-chalk.jpg` | Art-directed macro crop from `craft-tailoring.jpg` (`960×960`) | Home Gallery Plate 2, Services II & Gallery plate `AD-LT-03` | Derived Concept Study — Replace with real finished garment/worktable photo |
+> **Permission Note:** These 11 photographs were supplied directly in this project task as authentic business photographs. Publication permission has **not** been independently verified by the assistant. In particular, **`plum-scalloped-back.jpg`** and **`wine-beaded-gown.jpg`** show identifiable people — please confirm client/model permission before launching publicly.
 
 ---
 
-## Replacement Workflow
+## Active Portfolio Assets (`client/public/images/portfolio/`)
 
-1. Save verified, high-resolution photographs supplied by Anu's Designers into `client/public/images/` (recommended: progressive JPEG or WebP, width `1200–1920px` for hero/wide plates and `900–1200px` for portrait/square plates).
-2. Update the matching `src`, `alt`, `caption`, and set `isPlaceholder: false` in [`client/src/data/media.js`](client/src/data/media.js).
-3. Update `isConceptPlaceholder: false` on corresponding entries in [`client/src/data/siteContent.js`](client/src/data/siteContent.js).
-4. Once authentic **Bridal Designs** and **Custom Designs** photos are received, set `published: true` on those categories in `GALLERY_CATEGORIES` inside `client/src/data/siteContent.js` and add matching gallery items.
+| # | Original Uploaded File | New Local Filename | Visible Subject | Website Placement | Source & Permission Status |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `media_1798122044698_9e922533.webp` (`1080×1080`) | `pink-scalloped-sleeve.jpg` | Light pink brocade silk blouse with floral embroidery and scalloped beaded net sleeves | Scene 04 3D Orbit Panel, Gallery `AD-HE-01` | Supplied project photo — confirm publish permission |
+| 2 | `media_1798122044469_3f9de2d3.webp` (`1080×1350`) | `mauve-floral-sleeve.jpg` | Mauve silk blouse sleeve with teal flower knots, gold/silver leaves, and copper beads (white padding trimmed) | Home Our Work I, Craft Ch. 1, Gallery `AD-HE-02` | Supplied project photo — confirm publish permission |
+| 3 | `media_1798122044552_949e2e88.jpg` (`1440×1440`) | `blue-pleated-sleeve.jpg` | Powder blue blouse with pleated sheer sleeves, silver zari cuff, and beaded neckline (white padding trimmed) | Home Our Work II, Craft Ch. 2, Gallery `AD-LT-01` | Supplied project photo — confirm publish permission |
+| 4 | `media_1798122044490_95e039a4.webp` (`1440×1801`) | `magenta-neckline-detail.jpg` | Deep magenta silk neckline with antique gold leaf and stone hand embroidery (white padding trimmed) | Home Services I, Services I, Gallery `AD-HE-03` | Supplied project photo — confirm publish permission |
+| 5 | `media_1798122044575_9298df5e.jpg` (`1440×1440`) | `green-collar-blouse.jpg` | Deep green sleeveless high-neck silk blouse with gold beaded collar and armhole trim (white padding trimmed) | Home Services II, Services II, Gallery `AD-LT-02` | Supplied project photo — confirm publish permission |
+| 6 | `media_1798122044596_2d0a5c02.webp` (`1080×1080`) | `pink-back-vine-work.jpg` | Close-up of bright pink blouse back and sleeve with gold vine, flower knots, and beads (worn, no face) | Home Gallery #1, Craft Ch. 1 inset & Detail 01, Gallery `AD-HE-04` | Supplied project photo — confirm publish permission |
+| 7 | `media_1798122044656_91bb5b74.webp` (`1080×1440`) | `turquoise-gold-cuff.jpg` | Turquoise brocade silk blouse sleeve with layered gold beaded floral cuff border | Home Gallery #2, Craft Detail 02, Gallery `AD-HE-05` | Supplied project photo — confirm publish permission |
+| 8 | `media_1798122044482_bdc044f5.jpg` (`1440×1440`) | `teal-yellow-floral.jpg` | Teal silk blouse sleeve with yellow floral threadwork and copper beads (white padding trimmed) | Home Gallery #3, Gallery `AD-HE-06` | Supplied project photo — confirm publish permission |
+| 9 | `media_1798122044644_2bb0d529.jpg` (`1320×1760`) | `red-traditional-blouse.jpg` | Back view of red and orange silk saree with gold and stone embroidered blouse back and sleeves (no face) | Craft Page hero backdrop, Gallery `AD-HE-07` | Supplied project photo — confirm publish permission |
+| 10 | `media_1798122044614_090c25a9.webp` (`1080×1441`) | `plum-scalloped-back.jpg` | Side-back view of dark plum scalloped blouse with silver beadwork and sleeve tassels (identifiable person) | Craft Ch. 2 inset, Gallery `AD-LT-03` | Supplied project photo — **confirm person/model permission** |
+| 11 | `media_1798122044587_b687cf05.jpg` (`1350×1800`) | `wine-beaded-gown.jpg` | Deep wine floor-length gown with full white beadwork and rounded train (identifiable person) | Gallery `AD-LT-04` | Supplied project photo — **confirm person/model permission** |
+
+---
+
+## Homepage Real-Time 3D Silk Saree (`client/src/lib/saree3d/`)
+
+The homepage scroll-driven hero uses a **procedural WebGL Three.js 3D silk saree sculpture** (not a flat photo cutout):
+
+| Module | Purpose | Status |
+| --- | --- | --- |
+| `sareeTextures.js` | Procedural PBR Kanjeevaram burgundy silk & antique-gold zari (`colorMap`, `metalnessMap`, `roughnessMap`, `bumpMap`) + warm softbox `PMREMGenerator` studio environment | **Illustrative 3D concept** — labeled on Scene 01 |
+| `sareeGeometry.js` | Sculptural pleated 3D drape mesh, braided gold edge piping, and hanging 3D silk/gold tassels (`kuchus`) | **Illustrative 3D concept** |
+| `sareeParticles.js` | Cell-synchronized solid dissolve shader + GPU-instanced 3D voxel tile cloud (`4,480` desktop / `2,520` mobile tiles) for exact spread and re-merge, gold dust motes, and volumetric spotlight cone | **Illustrative 3D concept** |
+| `createSareeScene.js` | Lifecycle controller (`setProgress`, `setPointer`, `setSize`, `dispose`), orbiting Scene 04 panels using 5 flat-lay/no-face real studio photos, and `CUSTOM_GLB_PATH` drop-in hook for a future owner-supplied `.glb` model | Active |
+
+## Fallback & Superseded M02.1 Concept Files (`client/public/images/`)
+
+`saree-cutout.webp` (`770×756`, `136 KB` RGBA) is retained only as a static WebGL-unavailable fallback if a device cannot create a WebGL context. Earlier M02.1 concept files (`craft-zari-macro.jpg`, `craft-tailoring.jpg`, `detail-pearl-needle.jpg`, `detail-shears-chalk.jpg`, `detail-silk-tape.jpg`, `detail-zari-medallion.jpg`, `hero-atelier.jpg`, `detail-zari-border.jpg`, `detail-burgundy-silk.jpg`) remain untouched on disk and are no longer rendered in the homepage hero.

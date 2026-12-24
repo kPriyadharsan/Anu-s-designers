@@ -10,29 +10,29 @@ export function BrandStatementSection() {
     <section
       ref={sectionRef}
       aria-label="Editorial statement"
-      className="editorial-section border-t border-beige bg-ivory text-charcoal"
+      className="editorial-section border-t border-border bg-ivory text-ink"
     >
       <div className="editorial-container-standard flex flex-col items-center text-center">
-        <p data-reveal className="editorial-eyebrow text-burgundy">
+        <p data-reveal className="editorial-eyebrow text-peacock">
           {BRAND_STATEMENT_CONTENT.eyebrow}
         </p>
 
         <blockquote
           data-reveal
-          className="type-editorial-accent mt-7 max-w-[14ch] text-[clamp(2.9rem,6.8vw,5.75rem)] font-light leading-[1.03] text-charcoal"
+          className="type-editorial-accent mt-7 max-w-[14ch] text-[clamp(2.9rem,6.8vw,5.75rem)] font-light leading-[1.03] text-ink"
         >
           &ldquo;{BRAND_STATEMENT_CONTENT.quote}&rdquo;
         </blockquote>
 
         <div data-reveal className="mt-9 flex items-center gap-4" aria-hidden="true">
-          <span className="h-px w-12 bg-gold/80" />
-          <span className="h-1.5 w-1.5 rotate-45 border border-burgundy/75" />
-          <span className="h-px w-12 bg-gold/80" />
+          <span className="h-px w-12 bg-gold" />
+          <span className="h-1.5 w-1.5 rotate-45 border border-wine" />
+          <span className="h-px w-12 bg-gold" />
         </div>
 
         <p
           data-reveal
-          className="type-caption mt-5 max-w-[46ch] text-charcoal/70"
+          className="type-caption mt-5 max-w-[46ch] text-ink-secondary"
         >
           {BRAND_STATEMENT_CONTENT.attribution}
         </p>

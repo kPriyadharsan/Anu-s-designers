@@ -1,5 +1,5 @@
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
-import { HeroSection } from '../components/sections/HeroSection.jsx';
+import { SareeCinematicStory } from '../components/sections/SareeCinematicStory.jsx';
 import { BrandIntroSection } from '../components/sections/BrandIntroSection.jsx';
 import { CraftsmanshipSection } from '../components/sections/CraftsmanshipSection.jsx';
 import { ServicesPreviewSection } from '../components/sections/ServicesPreviewSection.jsx';
@@ -12,7 +12,7 @@ export function HomePage() {
 
   return (
     <>
-      <HeroSection />
+      <SareeCinematicStory />
       <BrandIntroSection />
       <CraftsmanshipSection />
       <ServicesPreviewSection />

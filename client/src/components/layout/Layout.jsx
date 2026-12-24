@@ -30,7 +30,7 @@ export function Layout({ children }) {
   }, [pathname, hash]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-ivory text-charcoal">
+    <div className="flex min-h-screen flex-col bg-ivory text-ink">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>

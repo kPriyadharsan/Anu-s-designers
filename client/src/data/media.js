@@ -1,91 +1,110 @@
 /**
- * Centralized media registry for Anu's Designers.
+ * Centralized media registry for Anu's Designers (M02.1.4).
  *
- * All imagery below is locally stored illustrative concept photography and
- * derived macro studies — NOT actual photographs of completed customer work
- * or Anu's Designers' boutique interior. See `ASSETS.md` for full provenance
- * and replacement instructions.
+ * Uses the 11 authentic photographs supplied for this project, stored locally
+ * under `client/public/images/portfolio/`. See `ASSETS.md` for original
+ * filenames, subjects, and publication-permission notes (in particular for
+ * photographs showing identifiable people).
  */
 
 export const MEDIA_ASSETS = {
-  heroAtelier: {
-    id: 'media-hero-atelier',
-    src: '/images/hero-atelier.jpg',
-    alt: 'Illustrative concept visual of deep burgundy silk with antique gold zari embroidery border resting on dark charcoal stone',
-    caption: 'Illustrative concept visual',
-    isPlaceholder: true,
-    aspect: '16 / 9',
-  },
-  craftHero: {
-    id: 'media-craft-hero',
-    src: '/images/detail-burgundy-silk.jpg',
-    alt: 'Illustrative macro concept visual of folded burgundy silk illuminated by directional studio light',
-    caption: 'Illustrative concept study — burgundy silk texture',
-    isPlaceholder: true,
-    aspect: '4 / 3',
-  },
-  craftZariMacro: {
-    id: 'media-craft-zari-macro',
-    src: '/images/craft-zari-macro.jpg',
-    alt: 'Illustrative concept study of antique gold zari embroidery, small ivory pearls, and a brass needle on burgundy silk',
-    caption: 'Illustrative concept study — hand embroidery detail',
-    isPlaceholder: true,
-    aspect: '3 / 4',
-  },
-  craftTailoring: {
-    id: 'media-craft-tailoring',
-    src: '/images/craft-tailoring.jpg',
-    alt: 'Illustrative concept still life with matte brass tailor shears, raw beige silk, ivory measuring tape, and chalk on linen',
-    caption: 'Illustrative concept study — tailoring table',
-    isPlaceholder: true,
-    aspect: '3 / 4',
-  },
-  detailZariBorder: {
-    id: 'media-detail-zari-border',
-    src: '/images/detail-zari-border.jpg',
-    alt: 'Illustrative close-up concept study of a scalloped antique gold embroidered border along deep burgundy silk',
-    caption: 'Illustrative concept study — border geometry',
-    isPlaceholder: true,
-    aspect: '4 / 3',
-  },
-  detailSilkTape: {
-    id: 'media-detail-silk-tape',
-    src: '/images/detail-silk-tape.jpg',
-    alt: 'Illustrative close-up concept study of draped warm beige silk selvedge alongside a curled ivory measuring tape',
-    caption: 'Illustrative concept study — drape & measure',
-    isPlaceholder: true,
-    aspect: '4 / 3',
-  },
-  detailZariMedallion: {
-    id: 'media-detail-zari-medallion',
-    src: '/images/detail-zari-medallion.jpg',
-    alt: 'Illustrative macro concept study of circular metallic threadwork motif with tiny pearls on crimson silk',
-    caption: 'Illustrative concept study — medallion motif',
-    isPlaceholder: true,
-    aspect: '3 / 4',
-  },
-  detailPearlNeedle: {
-    id: 'media-detail-pearl-needle',
-    src: '/images/detail-pearl-needle.jpg',
-    alt: 'Illustrative square macro concept study of a threaded brass needle passing beside ivory pearls and gold zari leaves',
-    caption: 'Illustrative concept study — pearl & needlework',
-    isPlaceholder: true,
+  heroBlouse: {
+    id: 'media-pink-scalloped',
+    src: '/images/portfolio/pink-scalloped-sleeve.jpg',
+    alt: 'Light pink silk blouse with detailed floral embroidery and scalloped beaded net sleeves',
+    caption: 'Light pink silk blouse with floral embroidery and beaded net sleeves',
+    isPlaceholder: false,
     aspect: '1 / 1',
+    objectPosition: 'object-center',
   },
-  detailShearsChalk: {
-    id: 'media-detail-shears-chalk',
-    src: '/images/detail-shears-chalk.jpg',
-    alt: 'Illustrative square concept study of antique brass tailor shears and white tailor chalk on warm ivory linen',
-    caption: 'Illustrative concept study — shears & chalk',
-    isPlaceholder: true,
+  mauveFloralSleeve: {
+    id: 'media-mauve-floral',
+    src: '/images/portfolio/mauve-floral-sleeve.jpg',
+    alt: 'Mauve pink silk blouse sleeve with teal flower knots, gold and silver leaves, and beadwork',
+    caption: 'Mauve silk sleeve with teal flower knots and leaf embroidery',
+    isPlaceholder: false,
+    aspect: '3 / 4',
+    objectPosition: 'object-center',
+  },
+  bluePleatedSleeve: {
+    id: 'media-blue-pleated',
+    src: '/images/portfolio/blue-pleated-sleeve.jpg',
+    alt: 'Powder blue blouse with pleated sheer sleeves, silver zari border, and neat beaded neckline trim',
+    caption: 'Powder blue blouse with pleated sheer sleeves and beaded neckline',
+    isPlaceholder: false,
     aspect: '1 / 1',
+    objectPosition: 'object-center',
   },
-  detailBurgundySilk: {
-    id: 'media-detail-burgundy-silk',
-    src: '/images/detail-burgundy-silk.jpg',
-    alt: 'Illustrative close-up concept study of rich burgundy silk folds edged with antique gold embroidery',
-    caption: 'Illustrative concept study — silk drape & edge',
-    isPlaceholder: true,
-    aspect: '4 / 3',
+  magentaNeckline: {
+    id: 'media-magenta-neckline',
+    src: '/images/portfolio/magenta-neckline-detail.jpg',
+    alt: 'Deep magenta pink silk blouse neckline finished with gold leaf and stone hand embroidery',
+    caption: 'Magenta silk neckline with gold leaf and stone embroidery',
+    isPlaceholder: false,
+    aspect: '3 / 4',
+    objectPosition: 'object-center',
+  },
+  greenCollarBlouse: {
+    id: 'media-green-collar',
+    src: '/images/portfolio/green-collar-blouse.jpg',
+    alt: 'Deep green high-neck sleeveless silk blouse with gold beaded collar and armhole trim',
+    caption: 'Deep green high-neck blouse with gold beaded collar',
+    isPlaceholder: false,
+    aspect: '1 / 1',
+    objectPosition: 'object-center',
+  },
+  pinkBackVine: {
+    id: 'media-pink-back-vine',
+    src: '/images/portfolio/pink-back-vine-work.jpg',
+    alt: 'Close-up of bright pink silk blouse back and sleeve with gold vine, pink flower knots, and beads',
+    caption: 'Bright pink silk blouse back with gold vine and flower work',
+    isPlaceholder: false,
+    aspect: '1 / 1',
+    objectPosition: 'object-top',
+  },
+  turquoiseGoldCuff: {
+    id: 'media-turquoise-cuff',
+    src: '/images/portfolio/turquoise-gold-cuff.jpg',
+    alt: 'Turquoise brocade silk blouse sleeve with layered gold floral and beaded cuff border',
+    caption: 'Turquoise brocade sleeve with layered gold cuff embroidery',
+    isPlaceholder: false,
+    aspect: '3 / 4',
+    objectPosition: 'object-center',
+  },
+  tealYellowFloral: {
+    id: 'media-teal-yellow-floral',
+    src: '/images/portfolio/teal-yellow-floral.jpg',
+    alt: 'Teal silk blouse sleeve with bright yellow floral and leaf threadwork and copper beads',
+    caption: 'Teal silk blouse with yellow floral threadwork and beads',
+    isPlaceholder: false,
+    aspect: '1 / 1',
+    objectPosition: 'object-center',
+  },
+  redTraditionalBlouse: {
+    id: 'media-red-traditional',
+    src: '/images/portfolio/red-traditional-blouse.jpg',
+    alt: 'Back view of red and orange silk saree with heavily embroidered gold and stone blouse back and sleeves',
+    caption: 'Red silk saree blouse back with gold and stone work',
+    isPlaceholder: false,
+    aspect: '3 / 4',
+    objectPosition: 'object-center',
+  },
+  plumScallopedBack: {
+    id: 'media-plum-scalloped',
+    src: '/images/portfolio/plum-scalloped-back.jpg',
+    alt: 'Side-back view of dark plum scalloped blouse with silver beaded neckline and hanging sleeve beads',
+    caption: 'Dark plum scalloped blouse with silver beadwork and sleeve tassels',
+    isPlaceholder: false,
+    aspect: '3 / 4',
+    objectPosition: 'object-top',
+  },
+  wineBeadedGown: {
+    id: 'media-wine-beaded-gown',
+    src: '/images/portfolio/wine-beaded-gown.jpg',
+    alt: 'Deep wine floor-length gown with full white beadwork patterns and rounded train',
+    caption: 'Deep wine floor-length gown with white beadwork',
+    isPlaceholder: false,
+    aspect: '3 / 4',
+    objectPosition: 'object-top',
   },
 };

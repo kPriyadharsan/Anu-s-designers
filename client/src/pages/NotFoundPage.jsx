@@ -5,18 +5,18 @@ export function NotFoundPage() {
   useDocumentTitle("Page Not Found — Anu's Designers");
 
   return (
-    <section className="editorial-section min-h-[72vh] bg-ivory pt-36 text-charcoal sm:pt-44">
+    <section className="editorial-section min-h-[72vh] bg-ivory pt-36 text-ink sm:pt-44">
       <div className="editorial-container">
-        <p className="editorial-eyebrow mb-5 text-burgundy">404</p>
-        <h1 className="font-display text-[clamp(2.8rem,6vw,5rem)] font-normal leading-[1.04]">
-          This page could not be found.
+        <p className="editorial-eyebrow mb-5 text-wine">404</p>
+        <h1 className="type-page text-ink">
+          We couldn&apos;t find this page.
         </h1>
-        <p className="mt-6 max-w-[46ch] text-[1.05rem] leading-[1.7] text-charcoal/72">
-          The route you requested is not part of the Anu&apos;s Designers website.
+        <p className="type-body-lg mt-6 max-w-[46ch] text-ink-secondary">
+          That link doesn&apos;t seem to exist. Head back home to see our work.
         </p>
         <div className="mt-10">
-          <HairlineLink to="/" tone="dark">
-            Return to Homepage
+          <HairlineLink to="/" tone="peacock">
+            Go Back Home
           </HairlineLink>
         </div>
       </div>

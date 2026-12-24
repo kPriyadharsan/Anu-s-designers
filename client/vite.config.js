@@ -36,6 +36,10 @@ export default defineConfig({
               name: 'form-vendor',
               test: /[\\/]node_modules[\\/](react-hook-form|@hookform|zod)[\\/]/,
             },
+            {
+              name: 'three-vendor',
+              test: /[\\/]node_modules[\\/]three[\\/]/,
+            },
           ],
         },
       },

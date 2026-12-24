@@ -2,11 +2,18 @@
 @import "./tokens.css";
 
 @theme {
-  --color-ivory: #f5f0e8;
-  --color-charcoal: #211e1b;
-  --color-burgundy: #6e2436;
-  --color-gold: #c5a46d;
-  --color-beige: #d9c8b5;
+  --color-ivory: #f7f3ec;
+  --color-peacock: #174b3f;
+  --color-peacock-deep: #103a32;
+  --color-ink: #24231f;
+  --color-ink-secondary: #625b52;
+  --color-wine: #702b3a;
+  --color-sage: #e7ece5;
+  --color-gold: #b58a4a;
+  --color-gold-on-dark: #d6b57b;
+  --color-border: #ddd5c8;
+  --color-white: #ffffff;
+  --color-stage: #122621;
 
   --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -55,13 +62,19 @@
   }
 
   ::selection {
-    background-color: var(--color-burgundy);
-    color: var(--color-ivory);
+    background-color: var(--color-peacock);
+    color: var(--color-white);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-peacock);
     outline-offset: 3px;
+  }
+
+  /* High-contrast focus ring inside deep peacock/stage bands */
+  .focus-light :focus-visible,
+  footer :focus-visible {
+    outline-color: var(--color-gold-on-dark);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -183,16 +196,16 @@
     letter-spacing: 0.01em;
   }
 
-  /* Consistent Editorial Buttons (Space Grotesk 600) */
+  /* Unified Peacock Green Button System */
   .btn-editorial-primary {
     display: inline-flex;
     min-height: 48px;
     align-items: center;
     justify-content: center;
     gap: 0.875rem;
-    border: 1px solid var(--color-charcoal);
-    background-color: var(--color-charcoal);
-    color: var(--color-ivory);
+    border: 1px solid var(--color-peacock);
+    background-color: var(--color-peacock);
+    color: var(--color-white);
     padding: 0.75rem 1.75rem;
     font-family: var(--font-display);
     font-size: var(--text-eyebrow);
@@ -205,9 +218,17 @@
       color var(--duration-fast) var(--ease-editorial);
   }
 
-  .btn-editorial-primary:hover {
-    background-color: var(--color-burgundy);
-    border-color: var(--color-burgundy);
+  .btn-editorial-primary:hover:not(:disabled) {
+    background-color: var(--color-peacock-deep);
+    border-color: var(--color-peacock-deep);
+  }
+
+  .btn-editorial-primary:disabled {
+    cursor: not-allowed;
+    border-style: dashed;
+    background-color: var(--color-sage);
+    border-color: var(--color-border);
+    color: var(--color-ink-secondary);
   }
 
   .btn-editorial-secondary {
@@ -216,9 +237,9 @@
     align-items: center;
     justify-content: center;
     gap: 0.875rem;
-    border: 1px solid rgba(33, 30, 27, 0.28);
+    border: 1px solid var(--color-peacock);
     background-color: transparent;
-    color: var(--color-charcoal);
+    color: var(--color-peacock);
     padding: 0.75rem 1.5rem;
     font-family: var(--font-display);
     font-size: var(--text-eyebrow);
@@ -231,10 +252,17 @@
       color var(--duration-fast) var(--ease-editorial);
   }
 
-  .btn-editorial-secondary:hover {
-    border-color: var(--color-charcoal);
-    background-color: var(--color-charcoal);
-    color: var(--color-ivory);
+  .btn-editorial-secondary:hover:not(:disabled) {
+    border-color: var(--color-peacock);
+    background-color: var(--color-peacock);
+    color: var(--color-white);
+  }
+
+  .btn-editorial-secondary:disabled {
+    cursor: not-allowed;
+    border-style: dashed;
+    border-color: var(--color-border);
+    color: var(--color-ink-secondary);
   }
 
   .editorial-section {
@@ -265,7 +293,7 @@
     background-color: currentColor;
     transform: scaleX(0.32);
     transform-origin: left center;
-    opacity: 0.6;
+    opacity: 0.65;
     transition:
       transform var(--duration-base) var(--ease-editorial),
       opacity var(--duration-fast) var(--ease-editorial);
@@ -282,8 +310,8 @@
     top: -100%;
     left: 1rem;
     z-index: 100;
-    background-color: var(--color-charcoal);
-    color: var(--color-ivory);
+    background-color: var(--color-peacock-deep);
+    color: var(--color-white);
     padding: 0.75rem 1.25rem;
     font-family: var(--font-display);
     font-size: var(--text-ui);

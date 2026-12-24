@@ -9,10 +9,6 @@ import {
   modalContentVariants,
 } from '../../lib/motion.js';
 
-/**
- * Full-screen accessible lightbox with keyboard navigation (Escape, ArrowLeft, ArrowRight),
- * previous/next controls, smooth direction-aware slide transitions, and design enquiry action.
- */
 export function GalleryLightbox({
   items,
   activeIndex,
@@ -62,7 +58,7 @@ export function GalleryLightbox({
           animate="visible"
           exit="exit"
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/92 p-4 sm:p-8"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-peacock-deep/92 p-4 sm:p-8"
         >
           <motion.div
             variants={modalContentVariants}
@@ -70,18 +66,18 @@ export function GalleryLightbox({
             animate="visible"
             exit="exit"
             onClick={(event) => event.stopPropagation()}
-            className="relative flex max-h-[92svh] w-full max-w-6xl flex-col overflow-y-auto bg-ivory text-charcoal"
+            className="relative flex max-h-[92svh] w-full max-w-6xl flex-col overflow-y-auto border border-border bg-white text-ink"
           >
             {/* Top bar */}
-            <div className="flex items-center justify-between gap-4 border-b border-beige px-5 py-4 sm:px-8">
+            <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4 sm:px-8">
               <div className="flex flex-wrap items-center gap-3 font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase">
-                <span className="text-burgundy">{activeItem.id}</span>
-                <span aria-hidden="true" className="text-charcoal/35">
+                <span className="text-wine">{activeItem.id}</span>
+                <span aria-hidden="true" className="text-border">
                   /
                 </span>
-                <span className="text-charcoal/76">{activeItem.categoryLabel}</span>
+                <span className="text-ink-secondary">{activeItem.categoryLabel}</span>
                 {canNavigate && (
-                  <span className="font-sans font-medium text-charcoal/68">
+                  <span className="font-sans font-medium text-ink-secondary">
                     ({activeIndex + 1} of {items.length})
                   </span>
                 )}
@@ -91,9 +87,9 @@ export function GalleryLightbox({
                 type="button"
                 onClick={onClose}
                 aria-label="Close lightbox"
-                className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-charcoal/24 text-charcoal transition-colors hover:border-charcoal hover:bg-charcoal hover:text-ivory"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-peacock text-peacock transition-colors hover:bg-peacock hover:text-white"
               >
-                <X className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+                <X className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
               </button>
             </div>
 
@@ -112,7 +108,11 @@ export function GalleryLightbox({
                   <div className="md:col-span-7">
                     <EditorialMedia
                       asset={activeItem.media}
-                      aspectClass="aspect-[4/3]"
+                      aspectClass={
+                        activeItem.layoutSpan === 'tall'
+                          ? 'aspect-[3/4] max-h-[68svh] mx-auto'
+                          : 'aspect-square max-h-[68svh] mx-auto'
+                      }
                       showCaption={false}
                       reveal={false}
                       priority
@@ -120,21 +120,21 @@ export function GalleryLightbox({
                   </div>
 
                   <div className="flex flex-col md:col-span-5">
-                    <p className="editorial-eyebrow text-burgundy">
-                      Ref · {activeItem.id}
+                    <p className="editorial-eyebrow text-wine">
+                      Photo Code · {activeItem.id}
                     </p>
                     <h2
                       id="gallery-lightbox-title"
-                      className="type-subheading mt-4 text-[clamp(1.85rem,3vw,2.6rem)] text-charcoal"
+                      className="type-subheading mt-4 text-[clamp(1.85rem,3vw,2.6rem)] text-ink"
                     >
                       {activeItem.title}
                     </h2>
-                    <p className="type-caption mt-2 uppercase tracking-[0.08em] text-charcoal/68">
+                    <p className="type-caption mt-2 uppercase tracking-[0.08em] text-ink-secondary">
                       {activeItem.categoryLabel}
-                      {activeItem.isConceptPlaceholder ? ' · Illustrative Concept' : ''}
+                      {activeItem.isConceptPlaceholder ? ' · Sample Visual' : ' · Real Work'}
                     </p>
 
-                    <p className="type-body mt-6 border-t border-beige pt-6 text-charcoal/78">
+                    <p className="type-body mt-6 border-t border-border pt-6 text-ink-secondary">
                       {activeItem.note}
                     </p>
 
@@ -144,10 +144,10 @@ export function GalleryLightbox({
                         onClick={onClose}
                         className="group btn-editorial-primary"
                       >
-                        <span>Enquire About This Design</span>
+                        <span>Ask About This Design</span>
                         <ArrowRight
                           className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
-                          strokeWidth={1.5}
+                          strokeWidth={1.6}
                           aria-hidden="true"
                         />
                       </Link>
@@ -159,24 +159,24 @@ export function GalleryLightbox({
 
             {/* Bottom navigation controls */}
             {canNavigate && (
-              <div className="flex items-center justify-between border-t border-beige px-5 py-4 sm:px-8">
+              <div className="flex items-center justify-between border-t border-border bg-ivory px-5 py-4 sm:px-8">
                 <button
                   type="button"
                   onClick={() => onNavigate(-1)}
-                  className="inline-flex min-h-[40px] items-center gap-2 py-1 font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase text-charcoal/82 transition-colors hover:text-burgundy"
+                  className="inline-flex min-h-[40px] items-center gap-2 py-1 font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase text-peacock transition-colors hover:text-peacock-deep"
                 >
                   <ChevronLeft className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
                   <span>Previous</span>
                 </button>
 
-                <span className="type-caption hidden text-charcoal/68 sm:inline">
+                <span className="type-caption hidden text-ink-secondary sm:inline">
                   Use arrow keys or Esc
                 </span>
 
                 <button
                   type="button"
                   onClick={() => onNavigate(1)}
-                  className="inline-flex min-h-[40px] items-center gap-2 py-1 font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase text-charcoal/82 transition-colors hover:text-burgundy"
+                  className="inline-flex min-h-[40px] items-center gap-2 py-1 font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase text-peacock transition-colors hover:text-peacock-deep"
                 >
                   <span>Next</span>
                   <ChevronRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
