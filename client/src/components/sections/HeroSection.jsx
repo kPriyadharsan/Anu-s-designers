@@ -24,64 +24,60 @@ export function HeroSection() {
           decoding="sync"
           className="h-full w-full object-cover object-[76%_center] md:object-center"
         />
-        {/* Extra veil on compact mobile viewports so light serif & CTAs keep strong contrast */}
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-charcoal/58 md:bg-transparent"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-charcoal/92 via-charcoal/64 to-charcoal/16"
+          className="absolute inset-0 bg-gradient-to-r from-charcoal/92 via-charcoal/66 to-charcoal/16"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-charcoal/78 via-transparent to-charcoal/44"
+          className="absolute inset-0 bg-gradient-to-t from-charcoal/82 via-transparent to-charcoal/44"
         />
       </div>
 
       <div className="h-[var(--nav-height)] shrink-0" aria-hidden="true" />
 
-      {/* Editorial headline stack */}
+      {/* Modern Luxury Hero Stack: bold Space Grotesk + selective italic Cormorant */}
       <div className="editorial-container relative z-10 py-14 sm:py-20 lg:py-24">
-        <div className="max-w-[44rem]">
-          <div className="mb-7 flex items-center gap-4">
+        <div className="max-w-[46rem]">
+          <div className="mb-6 flex items-center gap-4">
             <span
               data-hero-rule
               aria-hidden="true"
-              className="h-px w-10 bg-gold"
+              className="h-px w-10 shrink-0 bg-gold"
             />
             <p data-hero-item className="editorial-eyebrow text-gold">
               {HERO_CONTENT.eyebrow}
             </p>
           </div>
 
-          <h1
-            data-hero-item
-            className="font-display text-[clamp(3.75rem,10vw,8.6rem)] font-light leading-[0.94] tracking-[-0.025em] text-ivory"
-          >
+          <h1 data-hero-item className="type-hero text-ivory">
             <span className="block">{HERO_CONTENT.titleLineOne}</span>{' '}
-            <span className="block font-light italic text-ivory/95">
+            <span className="type-editorial-accent mt-1 block text-[1.12em] leading-[0.94] text-ivory/95">
               {HERO_CONTENT.titleLineTwo}
             </span>
           </h1>
 
           <p
             data-hero-item
-            className="mt-7 font-sans text-[0.74rem] font-medium tracking-[0.24em] uppercase text-beige sm:text-[0.8rem]"
+            className="mt-7 font-display text-[0.8125rem] font-semibold tracking-[0.14em] uppercase text-beige"
           >
             {HERO_CONTENT.subtitle}
           </p>
 
           <p
             data-hero-item
-            className="mt-5 max-w-[42ch] text-[1rem] leading-[1.72] text-ivory/82 sm:text-[1.1rem]"
+            className="type-body-lg mt-4 max-w-[44ch] text-ivory/84"
           >
             {HERO_CONTENT.supportingLine}
           </p>
 
           <div
             data-hero-item
-            className="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-10"
+            className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-9"
           >
             <HairlineLink to={HERO_CONTENT.primaryCta.to} tone="light">
               {HERO_CONTENT.primaryCta.label}
@@ -103,19 +99,19 @@ export function HeroSection() {
         <a
           data-hero-item
           href="#introduction"
-          className="group inline-flex items-center gap-3 font-sans text-[0.68rem] tracking-[0.22em] uppercase text-ivory/72 transition-colors hover:text-gold"
+          className="group inline-flex min-h-[40px] items-center gap-2.5 font-display text-[0.75rem] font-semibold tracking-[0.12em] uppercase text-ivory/82 transition-colors hover:text-gold"
         >
           <span>Scroll</span>
           <ArrowDown
             className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-1"
-            strokeWidth={1.3}
+            strokeWidth={1.6}
             aria-hidden="true"
           />
         </a>
 
         <p
           data-hero-item
-          className="text-right font-sans text-[0.64rem] tracking-[0.18em] uppercase text-ivory/52 sm:text-[0.66rem]"
+          className="type-caption text-right text-ivory/74"
         >
           Illustrative Concept Visual
         </p>

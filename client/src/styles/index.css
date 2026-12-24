@@ -8,8 +8,9 @@
   --color-gold: #c5a46d;
   --color-beige: #d9c8b5;
 
-  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-editorial: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
 }
 
 @layer base {
@@ -28,8 +29,10 @@
     background-color: var(--surface-ivory);
     color: var(--ink-primary);
     font-family: var(--font-sans);
-    font-size: 16px;
-    line-height: 1.65;
+    font-size: var(--text-body);
+    font-weight: 400;
+    line-height: var(--leading-body);
+    letter-spacing: var(--tracking-body);
     overflow-x: clip;
   }
 
@@ -38,9 +41,17 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    font-weight: 400;
-    letter-spacing: -0.02em;
-    line-height: 1.06;
+    font-weight: 600;
+    letter-spacing: var(--tracking-heading);
+    line-height: var(--leading-section);
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  blockquote,
+  dd {
+    text-wrap: pretty;
   }
 
   ::selection {
@@ -49,8 +60,8 @@
   }
 
   :focus-visible {
-    outline: 1.5px solid var(--color-gold);
-    outline-offset: 4px;
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -71,18 +82,159 @@
 @layer components {
   .editorial-container {
     width: 100%;
-    max-width: var(--container-max);
+    max-width: var(--container-wide);
     margin-inline: auto;
-    padding-inline: clamp(1.25rem, 4vw, 4rem);
+    padding-inline: var(--gutter-page);
+  }
+
+  .editorial-container-standard {
+    width: 100%;
+    max-width: var(--container-standard);
+    margin-inline: auto;
+    padding-inline: var(--gutter-page);
+  }
+
+  .editorial-reading {
+    max-width: var(--container-reading);
+  }
+
+  /* Modern Luxury Typography Utilities */
+  .type-hero {
+    font-family: var(--font-display);
+    font-size: var(--text-hero);
+    font-weight: 700;
+    line-height: var(--leading-hero);
+    letter-spacing: var(--tracking-hero);
+    text-wrap: balance;
+  }
+
+  .type-page {
+    font-family: var(--font-display);
+    font-size: var(--text-page);
+    font-weight: 700;
+    line-height: var(--leading-page);
+    letter-spacing: var(--tracking-page);
+    text-wrap: balance;
+  }
+
+  .type-section {
+    font-family: var(--font-display);
+    font-size: var(--text-section);
+    font-weight: 600;
+    line-height: var(--leading-section);
+    letter-spacing: var(--tracking-heading);
+    text-wrap: balance;
+  }
+
+  .type-subheading {
+    font-family: var(--font-display);
+    font-size: var(--text-subheading);
+    font-weight: 600;
+    line-height: var(--leading-subheading);
+    letter-spacing: var(--tracking-subheading);
+    text-wrap: balance;
+  }
+
+  .type-editorial-accent {
+    font-family: var(--font-editorial);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .type-body-lg {
+    font-family: var(--font-sans);
+    font-size: var(--text-body-lg);
+    font-weight: 400;
+    line-height: var(--leading-body-lg);
+    letter-spacing: -0.004em;
+  }
+
+  .type-body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    font-weight: 400;
+    line-height: var(--leading-body);
+  }
+
+  .type-ui {
+    font-family: var(--font-display);
+    font-size: var(--text-ui);
+    font-weight: 600;
+    line-height: var(--leading-ui);
+    letter-spacing: var(--tracking-ui);
+    text-transform: uppercase;
   }
 
   .editorial-eyebrow {
-    font-family: var(--font-sans);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.22em;
+    font-family: var(--font-display);
+    font-size: var(--text-eyebrow);
+    font-weight: 600;
+    letter-spacing: var(--tracking-eyebrow);
     text-transform: uppercase;
-    line-height: 1.4;
+    line-height: var(--leading-ui);
+  }
+
+  .type-caption {
+    font-family: var(--font-sans);
+    font-size: var(--text-caption);
+    font-weight: 500;
+    line-height: var(--leading-caption);
+    letter-spacing: 0.01em;
+  }
+
+  /* Consistent Editorial Buttons (Space Grotesk 600) */
+  .btn-editorial-primary {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.875rem;
+    border: 1px solid var(--color-charcoal);
+    background-color: var(--color-charcoal);
+    color: var(--color-ivory);
+    padding: 0.75rem 1.75rem;
+    font-family: var(--font-display);
+    font-size: var(--text-eyebrow);
+    font-weight: 600;
+    letter-spacing: var(--tracking-ui);
+    text-transform: uppercase;
+    transition:
+      background-color var(--duration-fast) var(--ease-editorial),
+      border-color var(--duration-fast) var(--ease-editorial),
+      color var(--duration-fast) var(--ease-editorial);
+  }
+
+  .btn-editorial-primary:hover {
+    background-color: var(--color-burgundy);
+    border-color: var(--color-burgundy);
+  }
+
+  .btn-editorial-secondary {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.875rem;
+    border: 1px solid rgba(33, 30, 27, 0.28);
+    background-color: transparent;
+    color: var(--color-charcoal);
+    padding: 0.75rem 1.5rem;
+    font-family: var(--font-display);
+    font-size: var(--text-eyebrow);
+    font-weight: 600;
+    letter-spacing: var(--tracking-ui);
+    text-transform: uppercase;
+    transition:
+      background-color var(--duration-fast) var(--ease-editorial),
+      border-color var(--duration-fast) var(--ease-editorial),
+      color var(--duration-fast) var(--ease-editorial);
+  }
+
+  .btn-editorial-secondary:hover {
+    border-color: var(--color-charcoal);
+    background-color: var(--color-charcoal);
+    color: var(--color-ivory);
   }
 
   .editorial-section {
@@ -96,9 +248,10 @@
   .hairline-underline {
     position: relative;
     display: inline-flex;
+    min-height: 40px;
     align-items: center;
     gap: 0.65rem;
-    padding-bottom: 0.35rem;
+    padding-block: 0.35rem;
     transition: color var(--duration-fast) var(--ease-editorial);
   }
 
@@ -107,12 +260,12 @@
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 0;
+    bottom: 0.15rem;
     height: 1px;
     background-color: currentColor;
     transform: scaleX(0.32);
     transform-origin: left center;
-    opacity: 0.55;
+    opacity: 0.6;
     transition:
       transform var(--duration-base) var(--ease-editorial),
       opacity var(--duration-fast) var(--ease-editorial);
@@ -132,8 +285,10 @@
     background-color: var(--color-charcoal);
     color: var(--color-ivory);
     padding: 0.75rem 1.25rem;
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
+    font-family: var(--font-display);
+    font-size: var(--text-ui);
+    font-weight: 600;
+    letter-spacing: var(--tracking-ui);
     text-transform: uppercase;
     transition: top 0.2s ease;
   }

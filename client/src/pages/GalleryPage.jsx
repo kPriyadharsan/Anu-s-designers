@@ -103,17 +103,17 @@ export function GalleryPage() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleCategoryChange(category.id)}
-                  className={`relative py-2 font-sans text-[0.72rem] font-medium tracking-[0.18em] uppercase transition-colors ${
+                  className={`relative min-h-[42px] py-2 font-display text-[0.8125rem] font-semibold tracking-[0.08em] uppercase transition-colors ${
                     isSelected
                       ? 'text-burgundy'
                       : category.published
-                        ? 'text-charcoal/64 hover:text-charcoal'
-                        : 'text-charcoal/44 hover:text-charcoal/70'
+                        ? 'text-charcoal/76 hover:text-charcoal'
+                        : 'text-charcoal/66 hover:text-charcoal'
                   }`}
                 >
                   <span>{category.label}</span>
                   {!category.published && (
-                    <span className="ml-1.5 font-display text-[0.78rem] italic normal-case tracking-normal text-burgundy/75">
+                    <span className="type-editorial-accent ml-1.5 text-[1rem] normal-case tracking-normal text-burgundy">
                       (soon)
                     </span>
                   )}
@@ -157,13 +157,13 @@ export function GalleryPage() {
                   <button
                     type="button"
                     onClick={() => handleCategoryChange('all')}
-                    className="border border-charcoal px-6 py-3 font-sans text-[0.72rem] font-medium tracking-[0.18em] uppercase text-charcoal transition-colors hover:bg-charcoal hover:text-ivory"
+                    className="btn-editorial-secondary"
                   >
-                    View Available Plates
+                    View Available Studies
                   </button>
                   <Link
                     to="/enquire?service=general"
-                    className="inline-flex items-center gap-1.5 font-sans text-[0.72rem] font-medium tracking-[0.18em] uppercase text-burgundy hover:text-charcoal"
+                    className="inline-flex min-h-[42px] items-center gap-1.5 font-sans text-[0.75rem] font-medium tracking-[0.12em] uppercase text-burgundy hover:text-charcoal"
                   >
                     <span>General Enquiry</span>
                     <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
@@ -225,22 +225,22 @@ export function GalleryPage() {
                             <button
                               type="button"
                               onClick={() => setLightboxState({ index: idx, direction: 1 })}
-                              className="text-left font-display text-[1.6rem] leading-[1.16] text-charcoal transition-colors hover:text-burgundy"
+                              className="text-left font-display text-[1.45rem] font-semibold leading-[1.22] tracking-[-0.015em] text-charcoal transition-colors hover:text-burgundy"
                             >
                               {item.title}
                             </button>
-                            <span className="shrink-0 font-sans text-[0.68rem] font-medium tracking-[0.18em] uppercase text-burgundy">
+                            <span className="shrink-0 font-display text-[0.75rem] font-semibold tracking-[0.08em] uppercase text-burgundy">
                               {item.id}
                             </span>
                           </div>
 
                           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3">
-                            <span className="font-sans text-[0.66rem] tracking-[0.16em] uppercase text-charcoal/54">
+                            <span className="type-caption text-charcoal/68">
                               {item.categoryLabel} · Concept Study
                             </span>
                             <Link
                               to={`/enquire?ref=${encodeURIComponent(item.id)}&service=${encodeURIComponent(item.serviceKey)}`}
-                              className="inline-flex items-center gap-1 font-sans text-[0.68rem] font-medium tracking-[0.16em] uppercase text-charcoal/80 transition-colors hover:text-burgundy"
+                              className="inline-flex min-h-[34px] items-center gap-1 font-display text-[0.75rem] font-semibold tracking-[0.08em] uppercase text-charcoal/84 transition-colors hover:text-burgundy"
                             >
                               <span>Enquire · {item.id}</span>
                               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />

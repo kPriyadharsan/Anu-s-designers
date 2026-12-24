@@ -31,10 +31,10 @@ function EmbroideryChapter({ chapter }) {
         <div className="flex flex-col justify-between gap-10 lg:col-span-6 lg:pl-8">
           <div>
             <div data-reveal className="flex items-center gap-4">
-              <span className="font-sans text-[0.72rem] tracking-[0.22em] text-gold">
+              <span className="font-display text-[0.75rem] font-semibold tracking-[0.12em] text-burgundy">
                 {chapter.number}
               </span>
-              <span className="h-px w-8 bg-burgundy/55" aria-hidden="true" />
+              <span className="h-px w-8 shrink-0 bg-gold" aria-hidden="true" />
               <span className="editorial-eyebrow text-burgundy">
                 {chapter.eyebrow}
               </span>
@@ -42,23 +42,23 @@ function EmbroideryChapter({ chapter }) {
 
             <h2
               data-reveal
-              className="mt-5 max-w-[14ch] font-display text-[clamp(2.3rem,4.6vw,4.1rem)] font-normal leading-[1.04] text-charcoal"
+              className="type-section mt-5 max-w-[14ch] text-charcoal"
             >
               {chapter.title}
             </h2>
             <p
               data-reveal
-              className="mt-6 max-w-[46ch] text-[1.02rem] leading-[1.78] text-charcoal/78"
+              className="type-body-lg mt-[var(--gap-heading-body)] max-w-[48ch] text-charcoal/80"
             >
               {chapter.body}
             </p>
             <p
               data-reveal
-              className="mt-6 border-l border-gold pl-4 font-display text-[1.02rem] italic leading-[1.55] text-charcoal/60"
+              className="type-editorial-accent mt-5 border-l border-gold pl-4 text-[1.18rem] leading-[1.52] text-charcoal/70"
             >
               {chapter.note}
             </p>
-            <div data-reveal className="mt-9">
+            <div data-reveal className="mt-[var(--gap-body-cta)]">
               <HairlineLink to={chapter.cta.to} tone="dark">
                 {chapter.cta.label}
               </HairlineLink>
@@ -92,10 +92,10 @@ function TailoringChapter({ chapter }) {
         <div className="order-2 flex flex-col gap-10 lg:order-1 lg:col-span-5 lg:pr-6">
           <div>
             <div data-reveal className="flex items-center gap-4">
-              <span className="font-sans text-[0.72rem] tracking-[0.22em] text-gold">
+              <span className="font-display text-[0.75rem] font-semibold tracking-[0.12em] text-burgundy">
                 {chapter.number}
               </span>
-              <span className="h-px w-8 bg-burgundy/55" aria-hidden="true" />
+              <span className="h-px w-8 shrink-0 bg-gold" aria-hidden="true" />
               <span className="editorial-eyebrow text-burgundy">
                 {chapter.eyebrow}
               </span>
@@ -103,23 +103,23 @@ function TailoringChapter({ chapter }) {
 
             <h2
               data-reveal
-              className="mt-5 max-w-[14ch] font-display text-[clamp(2.3rem,4.6vw,4rem)] font-normal leading-[1.04] text-charcoal"
+              className="type-section mt-5 max-w-[14ch] text-charcoal"
             >
               {chapter.title}
             </h2>
             <p
               data-reveal
-              className="mt-6 max-w-[44ch] text-[1.02rem] leading-[1.78] text-charcoal/78"
+              className="type-body-lg mt-[var(--gap-heading-body)] max-w-[46ch] text-charcoal/80"
             >
               {chapter.body}
             </p>
             <p
               data-reveal
-              className="mt-6 border-l border-gold pl-4 font-display text-[1.02rem] italic leading-[1.55] text-charcoal/60"
+              className="type-editorial-accent mt-5 border-l border-gold pl-4 text-[1.18rem] leading-[1.52] text-charcoal/70"
             >
               {chapter.note}
             </p>
-            <div data-reveal className="mt-9">
+            <div data-reveal className="mt-[var(--gap-body-cta)]">
               <HairlineLink to={chapter.cta.to} tone="dark">
                 {chapter.cta.label}
               </HairlineLink>
@@ -182,13 +182,13 @@ export function CraftPage() {
           <div className="flex flex-col justify-end lg:col-span-6">
             <p
               data-reveal
-              className="max-w-[50ch] text-[1.06rem] leading-[1.78] text-charcoal/80"
+              className="type-body-lg max-w-[50ch] text-charcoal/82"
             >
               {CRAFT_PAGE_CONTENT.intro.body}
             </p>
             <p
               data-reveal
-              className="mt-7 border-l border-gold pl-5 font-display text-[1.06rem] italic leading-[1.6] text-charcoal/60"
+              className="type-editorial-accent mt-6 border-l border-gold pl-5 text-[1.22rem] leading-[1.52] text-charcoal/72"
             >
               {CRAFT_PAGE_CONTENT.intro.note}
             </p>
@@ -220,7 +220,7 @@ export function CraftPage() {
                 <p className="editorial-eyebrow text-burgundy">
                   {CRAFT_PAGE_CONTENT.detailsStrip.plates[0].label}
                 </p>
-                <p className="text-[0.84rem] text-charcoal/62">
+                <p className="type-caption text-charcoal/70">
                   {CRAFT_PAGE_CONTENT.detailsStrip.plates[0].caption}
                 </p>
               </div>
@@ -236,7 +236,7 @@ export function CraftPage() {
                 <p className="editorial-eyebrow text-burgundy">
                   {CRAFT_PAGE_CONTENT.detailsStrip.plates[1].label}
                 </p>
-                <p className="text-[0.84rem] text-charcoal/62">
+                <p className="type-caption text-charcoal/70">
                   {CRAFT_PAGE_CONTENT.detailsStrip.plates[1].caption}
                 </p>
               </div>
@@ -253,27 +253,27 @@ export function CraftPage() {
           </p>
           <blockquote
             data-reveal
-            className="mt-6 max-w-[18ch] font-display text-[clamp(2.4rem,5vw,4.5rem)] font-light italic leading-[1.06] text-ivory"
+            className="type-editorial-accent mt-5 max-w-[18ch] text-[clamp(2.4rem,4.8vw,4.2rem)] font-light leading-[1.06] text-ivory"
           >
             &ldquo;{CRAFT_PAGE_CONTENT.storyBand.quote}&rdquo;
           </blockquote>
           <p
             data-reveal
-            className="mt-4 max-w-[54ch] font-sans text-[0.7rem] tracking-[0.16em] uppercase text-ivory/52"
+            className="type-caption mt-4 max-w-[54ch] text-ivory/72"
           >
             {CRAFT_PAGE_CONTENT.storyBand.caption}
           </p>
 
-          <div className="mt-14 grid gap-10 border-t border-ivory/15 pt-12 md:grid-cols-3">
+          <div className="mt-14 grid gap-10 border-t border-ivory/16 pt-12 md:grid-cols-3">
             {CRAFT_PAGE_CONTENT.storyBand.sequence.map((item) => (
               <div key={item.step} data-reveal>
-                <span className="font-display text-2xl italic text-gold">
+                <span className="type-editorial-accent text-[1.9rem] leading-none text-gold">
                   {item.step}
                 </span>
-                <h3 className="mt-3 font-display text-[1.8rem] font-normal text-ivory">
+                <h3 className="type-subheading mt-3 text-ivory">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-[0.95rem] leading-[1.7] text-ivory/72">
+                <p className="type-body mt-3 text-ivory/80">
                   {item.description}
                 </p>
               </div>

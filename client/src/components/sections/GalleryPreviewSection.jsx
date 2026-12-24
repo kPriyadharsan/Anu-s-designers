@@ -134,26 +134,26 @@ function FeaturedGalleryPlate({ item, aspectClass, onOpen }) {
           <button
             type="button"
             onClick={onOpen}
-            className="text-left font-display text-[1.45rem] leading-[1.2] text-charcoal transition-colors hover:text-burgundy"
+            className="text-left font-display text-[1.3rem] font-semibold leading-[1.25] tracking-[-0.015em] text-charcoal transition-colors hover:text-burgundy"
           >
             {item.title}
           </button>
-          <span className="shrink-0 font-sans text-[0.65rem] tracking-[0.18em] uppercase text-burgundy">
+          <span className="shrink-0 font-display text-[0.75rem] font-semibold tracking-[0.08em] uppercase text-burgundy">
             {item.id}
           </span>
         </div>
 
         <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-          <span className="font-sans text-[0.68rem] tracking-[0.16em] uppercase text-charcoal/54">
+          <span className="type-caption text-charcoal/68">
             {item.categoryLabel}
           </span>
 
           <Link
             to={`/enquire?ref=${encodeURIComponent(item.id)}&service=${encodeURIComponent(item.serviceKey)}`}
-            className="inline-flex items-center gap-1 font-sans text-[0.68rem] font-medium tracking-[0.16em] uppercase text-charcoal/76 transition-colors hover:text-burgundy"
+            className="inline-flex min-h-[32px] items-center gap-1 font-display text-[0.75rem] font-semibold tracking-[0.08em] uppercase text-charcoal/84 transition-colors hover:text-burgundy"
           >
             <span>Enquire</span>
-            <ArrowUpRight className="h-3 w-3" strokeWidth={1.5} aria-hidden="true" />
+            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
           </Link>
         </div>
       </div>

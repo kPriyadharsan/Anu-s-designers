@@ -87,14 +87,14 @@ export function Navbar() {
                   key={item.to}
                   to={item.to}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative py-2 font-sans text-[0.74rem] font-medium tracking-[0.18em] uppercase transition-colors duration-200 ${
+                  className={`relative py-2 font-display text-[0.8125rem] font-semibold tracking-[0.08em] uppercase transition-colors duration-200 ${
                     useLightText
                       ? isActive
                         ? 'text-gold'
-                        : 'text-ivory/82 hover:text-gold'
+                        : 'text-ivory/88 hover:text-gold'
                       : isActive
                         ? 'text-burgundy'
-                        : 'text-charcoal/74 hover:text-burgundy'
+                        : 'text-charcoal/80 hover:text-burgundy'
                   }`}
                 >
                   {item.label}
@@ -115,12 +115,12 @@ export function Navbar() {
             <Link
               to="/enquire"
               aria-current={location.pathname === '/enquire' ? 'page' : undefined}
-              className={`border px-5 py-2.5 font-sans text-[0.72rem] font-medium tracking-[0.2em] uppercase transition-colors duration-250 ${
+              className={`inline-flex min-h-[42px] items-center border px-5 py-2 font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase transition-colors duration-250 ${
                 location.pathname === '/enquire'
                   ? 'border-burgundy bg-burgundy text-ivory'
                   : useLightText
-                    ? 'border-gold/65 text-ivory hover:bg-gold hover:text-charcoal'
-                    : 'border-charcoal/85 text-charcoal hover:bg-charcoal hover:text-ivory'
+                    ? 'border-gold/75 text-ivory hover:bg-gold hover:text-charcoal'
+                    : 'border-charcoal text-charcoal hover:bg-charcoal hover:text-ivory'
               }`}
             >
               Enquire
@@ -192,10 +192,10 @@ export function Navbar() {
                           isActive ? 'text-gold' : 'text-ivory'
                         }`}
                       >
-                        <span className="font-display text-[2.2rem] font-light">
+                        <span className="font-display text-[2rem] font-semibold tracking-[-0.02em]">
                           {item.label}
                         </span>
-                        <span className="font-sans text-[0.72rem] tracking-[0.2em] text-gold/80">
+                        <span className="font-display text-[0.75rem] font-semibold tracking-[0.1em] text-gold">
                           0{idx + 1}
                         </span>
                       </Link>
@@ -209,18 +209,20 @@ export function Navbar() {
                     aria-current={location.pathname === '/enquire' ? 'page' : undefined}
                     className="flex items-baseline justify-between py-5 text-gold transition-colors hover:text-ivory"
                   >
-                    <span className="font-display text-[2.2rem] font-light">
+                    <span className="font-display text-[2rem] font-semibold tracking-[-0.02em]">
                       Enquire
                     </span>
-                    <span className="font-sans text-[0.72rem] tracking-[0.2em] uppercase">
+                    <span className="font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase">
                       05
                     </span>
                   </Link>
                 </li>
               </ul>
 
-              <div className="mt-10 border-t border-ivory/15 pt-6 text-[0.84rem] text-ivory/65">
-                <p className="font-display text-lg text-ivory">Anu&apos;s Designers</p>
+              <div className="mt-10 border-t border-ivory/15 pt-6 text-[0.875rem] text-ivory/74">
+                <p className="font-display text-lg font-semibold tracking-[-0.015em] text-ivory">
+                  Anu&apos;s Designers
+                </p>
                 <p className="mt-1">Ladies Tailoring &amp; Hand Embroidery Works</p>
                 <p className="mt-0.5">Salem, Tamil Nadu, India</p>
               </div>

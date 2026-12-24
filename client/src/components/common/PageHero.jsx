@@ -3,7 +3,6 @@ import { useHeroEntrance } from '../../hooks/useHeroEntrance.js';
 
 /**
  * Reusable editorial hero for secondary pages (/craft, /services, /gallery, /enquire).
- * Supports both full-bleed dark media backdrops and calm warm-ivory typographic planes.
  */
 export function PageHero({
   eyebrow,
@@ -24,8 +23,8 @@ export function PageHero({
       ref={heroRef}
       className={`relative overflow-hidden ${
         isDark
-          ? 'flex min-h-[68svh] flex-col justify-end bg-charcoal text-ivory'
-          : 'border-b border-beige bg-ivory pt-32 pb-16 text-charcoal sm:pt-40 sm:pb-24'
+          ? 'flex min-h-[64svh] flex-col justify-end bg-charcoal text-ivory'
+          : 'border-b border-beige bg-ivory pt-28 pb-14 text-charcoal sm:pt-36 sm:pb-20'
       }`}
     >
       {isDark && media?.src && (
@@ -40,22 +39,22 @@ export function PageHero({
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-charcoal/92 via-charcoal/62 to-charcoal/42"
+            className="absolute inset-0 bg-gradient-to-t from-charcoal/92 via-charcoal/66 to-charcoal/44"
           />
         </div>
       )}
 
       <div
         className={`editorial-container relative z-10 ${
-          isDark ? 'pt-36 pb-16 sm:pb-24' : ''
+          isDark ? 'pt-32 pb-14 sm:pt-40 sm:pb-20' : ''
         }`}
       >
-        <div className="max-w-[52rem]">
-          <div className="mb-6 flex items-center gap-4">
+        <div className="max-w-[50rem]">
+          <div className="mb-5 flex items-center gap-4">
             <span
               data-hero-rule
               aria-hidden="true"
-              className={`h-px w-10 ${isDark ? 'bg-gold' : 'bg-burgundy'}`}
+              className={`h-px w-10 shrink-0 ${isDark ? 'bg-gold' : 'bg-burgundy'}`}
             />
             <p
               data-hero-item
@@ -67,9 +66,7 @@ export function PageHero({
 
           <h1
             data-hero-item
-            className={`font-display text-[clamp(2.8rem,6.8vw,5.8rem)] font-light leading-[1.01] tracking-[-0.025em] ${
-              isDark ? 'text-ivory' : 'text-charcoal'
-            }`}
+            className={`type-page ${isDark ? 'text-ivory' : 'text-charcoal'}`}
           >
             {title}
           </h1>
@@ -77,8 +74,8 @@ export function PageHero({
           {subtitle && (
             <p
               data-hero-item
-              className={`mt-6 max-w-[52ch] text-[1.04rem] leading-[1.75] sm:text-[1.12rem] ${
-                isDark ? 'text-ivory/80' : 'text-charcoal/74'
+              className={`type-body-lg mt-[var(--gap-heading-body)] max-w-[56ch] ${
+                isDark ? 'text-ivory/84' : 'text-charcoal/78'
               }`}
             >
               {subtitle}
@@ -88,10 +85,10 @@ export function PageHero({
           {note && (
             <p
               data-hero-item
-              className={`mt-6 max-w-[56ch] border-l pl-4 text-[0.84rem] leading-[1.6] ${
+              className={`type-caption mt-6 max-w-[60ch] border-l pl-4 ${
                 isDark
-                  ? 'border-gold/65 text-ivory/68'
-                  : 'border-gold text-charcoal/60'
+                  ? 'border-gold/70 text-ivory/74'
+                  : 'border-gold text-charcoal/70'
               }`}
             >
               {note}
@@ -99,7 +96,7 @@ export function PageHero({
           )}
 
           {children && (
-            <div data-hero-item className="mt-9">
+            <div data-hero-item className="mt-[var(--gap-body-cta)]">
               {children}
             </div>
           )}

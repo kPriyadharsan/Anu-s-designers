@@ -161,10 +161,10 @@ export function EditorialMedia({
       </div>
 
       {showCaption && asset?.caption && (
-        <figcaption className="mt-3 flex items-center justify-between gap-4 text-[0.75rem] leading-[1.5] text-charcoal/56">
+        <figcaption className="type-caption mt-[var(--gap-media-caption)] flex items-baseline justify-between gap-4 text-charcoal/70">
           <span>{asset.caption}</span>
           {showPlaceholderBadge && asset.isPlaceholder && (
-            <span className="shrink-0 font-sans text-[0.62rem] tracking-[0.18em] uppercase text-burgundy/76">
+            <span className="shrink-0 font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase text-burgundy">
               Concept
             </span>
           )}

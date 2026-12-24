@@ -7,14 +7,15 @@ export function SectionHeader({
   className = '',
 }) {
   const isLight = tone === 'light';
-  const alignClasses = align === 'center' ? 'text-center mx-auto items-center' : 'text-left items-start';
+  const alignClasses =
+    align === 'center' ? 'text-center mx-auto items-center' : 'text-left items-start';
 
   return (
     <div className={`flex flex-col ${alignClasses} ${className}`}>
       {eyebrow && (
         <p
           data-reveal
-          className={`editorial-eyebrow mb-5 ${
+          className={`editorial-eyebrow mb-4 ${
             isLight ? 'text-gold' : 'text-burgundy'
           }`}
         >
@@ -23,7 +24,7 @@ export function SectionHeader({
       )}
       <h2
         data-reveal
-        className={`max-w-[18ch] font-display text-[clamp(2.4rem,5.2vw,4.6rem)] font-normal leading-[1.04] tracking-[-0.02em] ${
+        className={`type-section max-w-[18ch] ${
           isLight ? 'text-ivory' : 'text-charcoal'
         }`}
       >
@@ -32,8 +33,8 @@ export function SectionHeader({
       {summary && (
         <p
           data-reveal
-          className={`mt-6 max-w-[54ch] text-[1rem] leading-[1.7] sm:text-[1.06rem] ${
-            isLight ? 'text-ivory/74' : 'text-charcoal/72'
+          className={`type-body-lg mt-[var(--gap-heading-body)] max-w-[58ch] ${
+            isLight ? 'text-ivory/80' : 'text-charcoal/76'
           }`}
         >
           {summary}

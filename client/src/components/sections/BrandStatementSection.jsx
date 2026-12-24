@@ -12,27 +12,27 @@ export function BrandStatementSection() {
       aria-label="Editorial statement"
       className="editorial-section border-t border-beige bg-ivory text-charcoal"
     >
-      <div className="editorial-container flex flex-col items-center text-center">
+      <div className="editorial-container-standard flex flex-col items-center text-center">
         <p data-reveal className="editorial-eyebrow text-burgundy">
           {BRAND_STATEMENT_CONTENT.eyebrow}
         </p>
 
         <blockquote
           data-reveal
-          className="mt-7 max-w-[14ch] font-display text-[clamp(3rem,8vw,6.8rem)] font-light italic leading-[1.01] tracking-[-0.025em] text-charcoal"
+          className="type-editorial-accent mt-7 max-w-[14ch] text-[clamp(2.9rem,6.8vw,5.75rem)] font-light leading-[1.03] text-charcoal"
         >
           &ldquo;{BRAND_STATEMENT_CONTENT.quote}&rdquo;
         </blockquote>
 
-        <div data-reveal className="mt-10 flex items-center gap-4" aria-hidden="true">
-          <span className="h-px w-12 bg-gold/75" />
-          <span className="h-1.5 w-1.5 rotate-45 border border-burgundy/70" />
-          <span className="h-px w-12 bg-gold/75" />
+        <div data-reveal className="mt-9 flex items-center gap-4" aria-hidden="true">
+          <span className="h-px w-12 bg-gold/80" />
+          <span className="h-1.5 w-1.5 rotate-45 border border-burgundy/75" />
+          <span className="h-px w-12 bg-gold/80" />
         </div>
 
         <p
           data-reveal
-          className="mt-6 max-w-[44ch] font-sans text-[0.7rem] tracking-[0.18em] uppercase text-charcoal/50"
+          className="type-caption mt-5 max-w-[46ch] text-charcoal/70"
         >
           {BRAND_STATEMENT_CONTENT.attribution}
         </p>

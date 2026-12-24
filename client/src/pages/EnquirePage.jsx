@@ -21,10 +21,10 @@ import { ENQUIRY_SERVICE_VALUES, enquirySchema } from '../lib/schemas.js';
 import { EASE_EDITORIAL } from '../lib/motion.js';
 
 const inputBaseClasses =
-  'w-full border-b border-charcoal/24 bg-transparent py-3 text-[1rem] text-charcoal placeholder:text-charcoal/38 transition-colors focus:border-burgundy focus:outline-none';
+  'w-full min-h-[46px] border-b border-charcoal/28 bg-transparent py-2.5 text-[1rem] leading-[1.5] text-charcoal placeholder:text-charcoal/50 transition-colors focus:border-burgundy focus:outline-none';
 
 const labelBaseClasses =
-  'block font-sans text-[0.68rem] font-medium tracking-[0.2em] uppercase text-charcoal/64';
+  'block font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase text-charcoal/80';
 
 export function EnquirePage() {
   useDocumentTitle("Enquire — Anu's Designers | Salem");
@@ -144,11 +144,11 @@ export function EnquirePage() {
         <div className="editorial-container grid gap-14 lg:grid-cols-12 lg:gap-16">
           {/* Form Column */}
           <div className="lg:col-span-7">
-            <div className="mb-10 border-t border-gold/70 bg-beige/20 px-6 py-4">
-              <p className="font-sans text-[0.66rem] font-medium tracking-[0.22em] uppercase text-burgundy">
+            <div className="mb-10 border-t border-gold/75 bg-beige/22 px-6 py-4">
+              <p className="editorial-eyebrow text-burgundy">
                 {ENQUIRY_PAGE_CONTENT.demoBanner.title}
               </p>
-              <p className="mt-1.5 text-[0.88rem] leading-[1.65] text-charcoal/72">
+              <p className="type-body mt-1.5 text-[0.94rem] text-charcoal/78">
                 {ENQUIRY_PAGE_CONTENT.demoBanner.body}
               </p>
             </div>
@@ -175,7 +175,7 @@ export function EnquirePage() {
                       <p className="editorial-eyebrow text-burgundy">
                         Preview Receipt · Not Transmitted to Studio
                       </p>
-                      <h2 className="mt-3 font-display text-[2.2rem] font-normal leading-[1.1] text-charcoal">
+                      <h2 className="type-subheading mt-3 text-[clamp(1.75rem,3vw,2.35rem)] text-charcoal">
                         Thank you, {submitState.submission.fullName}.
                       </h2>
                       <p className="mt-3 text-[0.95rem] leading-[1.7] text-charcoal/76">
@@ -236,13 +236,13 @@ export function EnquirePage() {
                     <button
                       type="button"
                       onClick={handleResetDemo}
-                      className="border border-charcoal bg-charcoal px-6 py-3.5 font-sans text-[0.72rem] font-medium tracking-[0.2em] uppercase text-ivory transition-colors hover:border-burgundy hover:bg-burgundy"
+                      className="btn-editorial-primary"
                     >
                       Submit Another Preview
                     </button>
                     <Link
                       to="/gallery"
-                      className="font-sans text-[0.72rem] font-medium tracking-[0.18em] uppercase text-charcoal/76 hover:text-burgundy"
+                      className="inline-flex min-h-[44px] items-center font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase text-charcoal/82 hover:text-burgundy"
                     >
                       Back to Gallery
                     </Link>
@@ -272,7 +272,7 @@ export function EnquirePage() {
                   {currentReference && (
                     <div className="flex items-center justify-between gap-4 border border-gold/65 bg-beige/28 px-5 py-3.5">
                       <div>
-                        <p className="font-sans text-[0.65rem] font-medium tracking-[0.2em] uppercase text-burgundy">
+                        <p className="editorial-eyebrow text-burgundy">
                           Linked Gallery Reference
                         </p>
                         <p className="mt-0.5 text-[0.94rem] text-charcoal">
@@ -420,10 +420,10 @@ export function EnquirePage() {
                             key={tag}
                             type="button"
                             onClick={() => setValue('occasion', tag, { shouldValidate: true })}
-                            className={`border px-2.5 py-1 font-sans text-[0.65rem] tracking-[0.1em] transition-colors ${
+                            className={`min-h-[34px] border px-3 py-1 font-sans text-[0.75rem] font-medium tracking-[0.03em] transition-colors ${
                               currentOccasion === tag
                                 ? 'border-burgundy bg-burgundy text-ivory'
-                                : 'border-charcoal/18 text-charcoal/64 hover:border-charcoal'
+                                : 'border-charcoal/24 text-charcoal/76 hover:border-charcoal'
                             }`}
                           >
                             {tag}
@@ -481,7 +481,7 @@ export function EnquirePage() {
                     <button
                       type="submit"
                       disabled={submitState.status === 'submitting'}
-                      className="inline-flex items-center justify-center gap-3 border border-charcoal bg-charcoal px-8 py-4 font-sans text-[0.74rem] font-medium tracking-[0.2em] uppercase text-ivory transition-colors hover:border-burgundy hover:bg-burgundy disabled:cursor-not-allowed disabled:opacity-65"
+                      className="btn-editorial-primary px-8 disabled:cursor-not-allowed disabled:opacity-65"
                     >
                       {submitState.status === 'submitting' ? (
                         <>
@@ -497,7 +497,7 @@ export function EnquirePage() {
                       )}
                     </button>
 
-                    <p className="text-[0.78rem] text-charcoal/54">
+                    <p className="type-caption text-charcoal/70">
                       Fields marked * are required.
                     </p>
                   </div>
@@ -513,10 +513,10 @@ export function EnquirePage() {
               <dl className="mt-6 flex flex-col gap-5">
                 {ENQUIRY_CTA_CONTENT.contactPlaceholders.map((item) => (
                   <div key={item.label} className="border-b border-beige pb-4">
-                    <dt className="font-sans text-[0.66rem] font-medium tracking-[0.2em] uppercase text-charcoal/52">
+                    <dt className="editorial-eyebrow text-charcoal/68">
                       {item.label}
                     </dt>
-                    <dd className="mt-1.5 text-[0.96rem] leading-[1.6] text-charcoal/80">
+                    <dd className="type-body mt-1.5 text-charcoal/82">
                       {item.value}
                     </dd>
                   </div>
@@ -534,13 +534,13 @@ export function EnquirePage() {
                 references will activate once Anu&apos;s Designers confirms the
                 verified studio phone number.
               </p>
-              <p className="mt-4 font-sans text-[0.66rem] font-medium tracking-[0.2em] uppercase text-charcoal/52">
+              <p className="editorial-eyebrow mt-4 text-charcoal/68">
                 Status · Studio Number Pending Verification
               </p>
             </div>
 
-            <div className="text-[0.86rem] leading-[1.68] text-charcoal/62">
-              <p className="font-sans text-[0.68rem] font-medium tracking-[0.2em] uppercase text-charcoal/78">
+            <div className="type-body text-[0.94rem] text-charcoal/72">
+              <p className="editorial-eyebrow text-charcoal">
                 Want to reference a design?
               </p>
               <p className="mt-2">

@@ -25,35 +25,35 @@ function HandEmbroideryBand({ item }) {
 
       <div className="flex flex-col lg:col-span-5 lg:pl-6">
         <div data-reveal className="flex items-center gap-4">
-          <span className="font-display text-[1.7rem] italic leading-none text-burgundy">
+          <span className="type-editorial-accent text-[1.85rem] leading-none text-burgundy">
             {item.roman}
           </span>
-          <span className="h-px w-8 bg-gold" aria-hidden="true" />
-          <span className="editorial-eyebrow text-charcoal/60">{item.label}</span>
+          <span className="h-px w-8 shrink-0 bg-gold" aria-hidden="true" />
+          <span className="editorial-eyebrow text-charcoal/70">{item.label}</span>
         </div>
 
         <h3
           data-reveal
-          className="mt-6 max-w-[13ch] font-display text-[clamp(2.2rem,4vw,3.6rem)] font-normal leading-[1.05] text-charcoal"
+          className="type-section mt-5 max-w-[14ch] text-charcoal"
         >
           {item.title}
         </h3>
 
         <p
           data-reveal
-          className="mt-6 max-w-[42ch] text-[1rem] leading-[1.76] text-charcoal/76 sm:text-[1.04rem]"
+          className="type-body-lg mt-[var(--gap-heading-body)] max-w-[44ch] text-charcoal/78"
         >
           {item.description}
         </p>
 
         <p
           data-reveal
-          className="mt-6 border-l border-gold pl-4 font-display text-[1.02rem] italic leading-[1.55] text-charcoal/58"
+          className="type-editorial-accent mt-5 border-l border-gold pl-4 text-[1.18rem] leading-[1.5] text-charcoal/70"
         >
           {item.note}
         </p>
 
-        <div data-reveal className="mt-9">
+        <div data-reveal className="mt-[var(--gap-body-cta)]">
           <HairlineLink to={item.cta.to} tone="dark">
             {item.cta.label}
           </HairlineLink>
@@ -74,35 +74,35 @@ function LadiesTailoringBand({ item }) {
     >
       <div className="order-2 flex flex-col lg:order-1 lg:col-span-5 lg:pr-6">
         <div data-reveal className="flex items-center gap-4">
-          <span className="font-display text-[1.7rem] italic leading-none text-burgundy">
+          <span className="type-editorial-accent text-[1.85rem] leading-none text-burgundy">
             {item.roman}
           </span>
-          <span className="h-px w-8 bg-gold" aria-hidden="true" />
-          <span className="editorial-eyebrow text-charcoal/60">{item.label}</span>
+          <span className="h-px w-8 shrink-0 bg-gold" aria-hidden="true" />
+          <span className="editorial-eyebrow text-charcoal/70">{item.label}</span>
         </div>
 
         <h3
           data-reveal
-          className="mt-6 max-w-[13ch] font-display text-[clamp(2.2rem,4vw,3.5rem)] font-normal leading-[1.05] text-charcoal"
+          className="type-section mt-5 max-w-[14ch] text-charcoal"
         >
           {item.title}
         </h3>
 
         <p
           data-reveal
-          className="mt-6 max-w-[42ch] text-[1rem] leading-[1.76] text-charcoal/76 sm:text-[1.04rem]"
+          className="type-body-lg mt-[var(--gap-heading-body)] max-w-[44ch] text-charcoal/78"
         >
           {item.description}
         </p>
 
         <p
           data-reveal
-          className="mt-6 border-l border-gold pl-4 font-display text-[1.02rem] italic leading-[1.55] text-charcoal/58"
+          className="type-editorial-accent mt-5 border-l border-gold pl-4 text-[1.18rem] leading-[1.5] text-charcoal/70"
         >
           {item.note}
         </p>
 
-        <div data-reveal className="mt-9">
+        <div data-reveal className="mt-[var(--gap-body-cta)]">
           <HairlineLink to={item.cta.to} tone="dark">
             {item.cta.label}
           </HairlineLink>

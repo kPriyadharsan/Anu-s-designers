@@ -37,7 +37,7 @@ export function ServicesPreviewSection() {
         </div>
 
         {/* Two confirmed discipline visual bands */}
-        <div className="mt-16 grid gap-12 border-t border-ivory/15 pt-14 md:grid-cols-2 lg:mt-20 lg:gap-14">
+        <div className="mt-14 grid gap-12 border-t border-ivory/16 pt-12 md:grid-cols-2 lg:mt-16 lg:gap-14">
           {SERVICES_DATA.map((service) => (
             <article key={service.id} className="group flex flex-col">
               <EditorialMedia
@@ -47,24 +47,24 @@ export function ServicesPreviewSection() {
                 showCaption={false}
               />
 
-              <div className="mt-7 flex items-baseline justify-between gap-4">
-                <span className="font-sans text-[0.72rem] font-medium tracking-[0.22em] text-gold">
+              <div className="mt-6 flex items-baseline justify-between gap-4">
+                <span className="font-display text-[0.75rem] font-semibold tracking-[0.12em] text-gold">
                   {service.number}
                 </span>
-                <span className="font-sans text-[0.66rem] tracking-[0.2em] uppercase text-gold/80">
+                <span className="editorial-eyebrow text-gold">
                   {service.status}
                 </span>
               </div>
 
-              <h3 className="mt-3 font-display text-[clamp(2rem,3.4vw,2.9rem)] font-normal leading-[1.08] text-ivory">
+              <h3 className="type-subheading mt-3 text-[clamp(1.7rem,2.8vw,2.45rem)] text-ivory">
                 {service.title}
               </h3>
 
-              <p className="mt-4 mb-6 max-w-[46ch] text-[0.98rem] leading-[1.72] text-ivory/74">
+              <p className="type-body mt-4 mb-6 max-w-[48ch] text-ivory/80">
                 {service.shortDescription}
               </p>
 
-              <div className="mt-4 border-t border-ivory/12 pt-5">
+              <div className="mt-auto border-t border-ivory/14 pt-4">
                 <HairlineLink to={`/services#${service.id}`} tone="light">
                   Explore {service.title}
                 </HairlineLink>
@@ -74,17 +74,17 @@ export function ServicesPreviewSection() {
         </div>
 
         {/* Pending owner confirmation strip */}
-        <div data-reveal className="mt-16 border-t border-ivory/15 pt-10">
-          <p className="editorial-eyebrow text-ivory/52">
+        <div data-reveal className="mt-16 border-t border-ivory/16 pt-10">
+          <p className="editorial-eyebrow text-ivory/70">
             Pending Owner Confirmation — No Unverified Services Claimed
           </p>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {UNCONFIRMED_SERVICE_SLOTS.map((slot) => (
-              <div key={slot.id} className="border-t border-ivory/12 pt-4">
-                <p className="font-display text-[1.35rem] italic text-ivory/68">
+              <div key={slot.id} className="border-t border-ivory/14 pt-4">
+                <p className="type-editorial-accent text-[1.45rem] leading-[1.2] text-ivory/86">
                   {slot.title}
                 </p>
-                <p className="mt-1.5 font-sans text-[0.66rem] tracking-[0.16em] uppercase text-ivory/45">
+                <p className="type-caption mt-1.5 text-ivory/68">
                   {slot.status}
                 </p>
               </div>

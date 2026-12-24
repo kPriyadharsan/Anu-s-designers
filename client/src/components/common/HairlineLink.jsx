@@ -16,32 +16,20 @@ export function HairlineLink({
         ? 'text-burgundy hover:text-charcoal'
         : 'text-charcoal hover:text-burgundy';
 
-  const content = (
-    <>
+  return (
+    <Link
+      to={to || '/'}
+      onClick={onClick}
+      className={`group hairline-underline type-ui text-[0.75rem] ${colorClasses} ${className}`}
+    >
       <span>{children}</span>
       {showArrow && (
         <ArrowRight
           className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
-          strokeWidth={1.4}
+          strokeWidth={1.5}
           aria-hidden="true"
         />
       )}
-    </>
-  );
-
-  const classes = `group hairline-underline font-sans text-[0.75rem] font-medium tracking-[0.18em] uppercase ${colorClasses} ${className}`;
-
-  if (to?.startsWith('/#')) {
-    return (
-      <Link to={to} className={classes} onClick={onClick}>
-        {content}
-      </Link>
-    );
-  }
-
-  return (
-    <Link to={to || '/'} className={classes} onClick={onClick}>
-      {content}
     </Link>
   );
 }

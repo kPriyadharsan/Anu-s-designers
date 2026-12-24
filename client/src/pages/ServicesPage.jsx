@@ -42,30 +42,30 @@ function ServiceFeatureSection({ service, reverse = false }) {
             }`}
           >
             <div data-reveal className="flex items-center gap-4">
-              <span className="font-sans text-[0.74rem] font-medium tracking-[0.22em] text-burgundy">
+              <span className="font-display text-[0.75rem] font-semibold tracking-[0.12em] text-burgundy">
                 {service.number}
               </span>
-              <span className="h-px w-8 bg-gold" aria-hidden="true" />
-              <span className="editorial-eyebrow text-charcoal/58">
+              <span className="h-px w-8 shrink-0 bg-gold" aria-hidden="true" />
+              <span className="editorial-eyebrow text-charcoal/70">
                 {service.status}
               </span>
             </div>
 
             <h2
               data-reveal
-              className="mt-5 font-display text-[clamp(2.4rem,4.8vw,4.2rem)] font-normal leading-[1.04] text-charcoal"
+              className="type-section mt-5 text-charcoal"
             >
               {service.title}
             </h2>
 
             <p
               data-reveal
-              className="mt-6 max-w-[48ch] text-[1.04rem] leading-[1.78] text-charcoal/78"
+              className="type-body-lg mt-[var(--gap-heading-body)] max-w-[50ch] text-charcoal/80"
             >
               {service.fullDescription}
             </p>
 
-            <div data-reveal className="mt-10 border-t border-charcoal/14 pt-7">
+            <div data-reveal className="mt-9 border-t border-charcoal/14 pt-7">
               <h3 className="editorial-eyebrow text-burgundy">
                 What You Can Enquire About
               </h3>
@@ -73,11 +73,11 @@ function ServiceFeatureSection({ service, reverse = false }) {
                 {service.enquireTopics.map((topic) => (
                   <li
                     key={topic}
-                    className="flex items-start gap-3 text-[0.96rem] leading-[1.6] text-charcoal/78"
+                    className="type-body flex items-start gap-3 text-charcoal/80"
                   >
                     <span
                       aria-hidden="true"
-                      className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-gold"
+                      className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gold"
                     />
                     <span>{topic}</span>
                   </li>
@@ -87,15 +87,15 @@ function ServiceFeatureSection({ service, reverse = false }) {
 
             <p
               data-reveal
-              className="mt-8 border-l border-gold pl-4 font-display text-[1rem] italic leading-[1.6] text-charcoal/62"
+              className="type-editorial-accent mt-7 border-l border-gold pl-4 text-[1.18rem] leading-[1.52] text-charcoal/70"
             >
               {service.note}
             </p>
 
-            <div data-reveal className="mt-10">
+            <div data-reveal className="mt-[var(--gap-body-cta)]">
               <Link
                 to={`/enquire?service=${encodeURIComponent(service.id)}`}
-                className="group inline-flex items-center gap-4 border border-charcoal bg-charcoal px-7 py-4 font-sans text-[0.72rem] font-medium tracking-[0.2em] uppercase text-ivory transition-colors duration-300 hover:border-burgundy hover:bg-burgundy"
+                className="group btn-editorial-primary"
               >
                 <span>{service.ctaLabel}</span>
                 <ArrowRight
@@ -137,13 +137,13 @@ export function ServicesPage() {
             </p>
             <h2
               data-reveal
-              className="mt-4 max-w-[20ch] font-display text-[clamp(2rem,3.6vw,3.1rem)] font-normal leading-[1.1] text-charcoal"
+              className="type-subheading mt-4 max-w-[20ch] text-[clamp(1.85rem,3.2vw,2.6rem)] text-charcoal"
             >
               {SERVICES_PAGE_CONTENT.intro.heading}
             </h2>
             <p
               data-reveal
-              className="mt-4 max-w-[54ch] text-[0.98rem] leading-[1.72] text-charcoal/74"
+              className="type-body mt-4 max-w-[56ch] text-charcoal/78"
             >
               {SERVICES_PAGE_CONTENT.intro.body}
             </p>
@@ -151,13 +151,13 @@ export function ServicesPage() {
 
           <div
             data-reveal
-            className="flex flex-wrap gap-4 lg:col-span-5 lg:justify-end"
+            className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end"
           >
             {SERVICES_DATA.map((service) => (
               <a
                 key={service.id}
                 href={`#${service.id}`}
-                className="border border-charcoal/20 px-5 py-3 font-sans text-[0.7rem] font-medium tracking-[0.18em] uppercase text-charcoal transition-colors hover:border-burgundy hover:text-burgundy"
+                className="btn-editorial-secondary"
               >
                 {service.number} · {service.title}
               </a>
@@ -192,18 +192,18 @@ export function ServicesPage() {
                 data-reveal
                 className="grid gap-4 border-b border-ivory/15 py-8 md:grid-cols-12 md:items-baseline md:gap-8"
               >
-                <span className="font-sans text-[0.72rem] tracking-[0.22em] text-gold/80 md:col-span-1">
+                <span className="font-display text-[0.75rem] font-semibold tracking-[0.12em] text-gold md:col-span-1">
                   0{idx + 3}
                 </span>
                 <div className="md:col-span-4">
-                  <h3 className="font-display text-[1.9rem] font-normal italic text-ivory/82">
+                  <h3 className="type-editorial-accent text-[1.9rem] leading-[1.15] text-ivory/90">
                     {slot.title}
                   </h3>
-                  <p className="mt-1.5 font-sans text-[0.66rem] tracking-[0.18em] uppercase text-gold/75">
+                  <p className="editorial-eyebrow mt-1.5 text-gold">
                     {slot.status}
                   </p>
                 </div>
-                <p className="max-w-[50ch] text-[0.95rem] leading-[1.7] text-ivory/68 md:col-span-7">
+                <p className="type-body max-w-[52ch] text-ivory/78 md:col-span-7">
                   {slot.note}
                 </p>
               </li>
