@@ -1,0 +1,50 @@
+/* ==========================================================================
+   Anu's Designers — Design System Tokens (M01)
+   Palette restricted strictly to the five core boutique hues + tonal alphas.
+   ========================================================================== */
+
+:root {
+  /* Brand Palette */
+  --color-ivory: #f5f0e8;
+  --color-charcoal: #211e1b;
+  --color-burgundy: #6e2436;
+  --color-gold: #c5a46d;
+  --color-beige: #d9c8b5;
+
+  /* Semantic Ink & Surface Steps (derived strictly from core hues via alpha) */
+  --ink-primary: var(--color-charcoal);
+  --ink-secondary: rgba(33, 30, 27, 0.72);
+  --ink-muted: rgba(33, 30, 27, 0.56);
+  --ink-on-dark: var(--color-ivory);
+  --ink-on-dark-secondary: rgba(245, 240, 232, 0.76);
+  --ink-on-dark-muted: rgba(245, 240, 232, 0.56);
+
+  /* Hairlines & Dividers */
+  --rule-light: rgba(33, 30, 27, 0.14);
+  --rule-beige: rgba(217, 200, 181, 0.9);
+  --rule-dark: rgba(245, 240, 232, 0.16);
+  --rule-gold: rgba(197, 164, 109, 0.45);
+
+  /* Subtle Tonal Planes */
+  --surface-ivory: var(--color-ivory);
+  --surface-ivory-tint: rgba(217, 200, 181, 0.28);
+  --surface-charcoal: var(--color-charcoal);
+  --surface-burgundy: var(--color-burgundy);
+  --surface-placeholder: rgba(217, 200, 181, 0.42);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Layout Rhythm */
+  --container-max: 1440px;
+  --nav-height: 76px;
+  --section-space: clamp(5rem, 10vw, 9.5rem);
+  --section-space-tight: clamp(3.5rem, 7vw, 6.5rem);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 240ms;
+  --duration-base: 520ms;
+  --duration-slow: 820ms;
+}

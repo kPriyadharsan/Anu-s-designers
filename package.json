@@ -1,0 +1,17 @@
+{
+  "name": "anus-designers",
+  "version": "0.1.0",
+  "private": true,
+  "description": "M01 foundation for Anu's Designers — Ladies Tailoring & Hand Embroidery Works, Salem, Tamil Nadu.",
+  "scripts": {
+    "install:all": "npm --prefix client install && npm --prefix server install",
+    "dev:client": "npm --prefix client run dev",
+    "dev:server": "npm --prefix server run dev",
+    "build": "npm --prefix client run build",
+    "preview": "npm --prefix client run preview",
+    "start": "npm --prefix server run start"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

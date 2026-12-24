@@ -1,0 +1,186 @@
+import { useEffect, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
+import { Menu, X } from 'lucide-react';
+import { BrandMark } from '../common/BrandMark.jsx';
+import { PRIMARY_NAV_ITEMS } from '../../data/navigation.js';
+import { drawerBackdropVariants, drawerPanelVariants } from '../../lib/motion.js';
+
+export function Navbar() {
+  const location = useLocation();
+  const isHome = location.pathname === '/';
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 48);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    if (!menuOpen) {
+      return undefined;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [menuOpen]);
+
+  const useLightText = isHome && !scrolled && !menuOpen;
+
+  return (
+    <>
+      <header
+        className={`fixed inset-x-0 top-0 z-50 h-[var(--nav-height)] transition-colors duration-300 ease-out ${
+          useLightText
+            ? 'bg-transparent border-b border-ivory/12'
+            : 'bg-ivory/96 border-b border-beige'
+        }`}
+      >
+        <div className="editorial-container flex h-full items-center justify-between gap-6">
+          <Link
+            to="/"
+            className="shrink-0"
+            aria-label="Anu's Designers — Home"
+          >
+            <BrandMark tone={useLightText ? 'light' : 'dark'} />
+          </Link>
+
+          <nav
+            aria-label="Primary navigation"
+            className="hidden items-center gap-9 md:flex"
+          >
+            {PRIMARY_NAV_ITEMS.map((item) => (
+              <Link
+                key={item.label}
+                to={item.to}
+                className={`font-sans text-[0.74rem] font-medium tracking-[0.18em] uppercase transition-colors duration-200 ${
+                  useLightText
+                    ? 'text-ivory/82 hover:text-gold'
+                    : 'text-charcoal/76 hover:text-burgundy'
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+
+            <Link
+              to="/enquire"
+              className={`border px-5 py-2.5 font-sans text-[0.72rem] font-medium tracking-[0.2em] uppercase transition-colors duration-250 ${
+                useLightText
+                  ? 'border-gold/65 text-ivory hover:bg-gold hover:text-charcoal'
+                  : 'border-charcoal/85 text-charcoal hover:bg-charcoal hover:text-ivory'
+              }`}
+            >
+              Enquire
+            </Link>
+          </nav>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation-drawer"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className={`inline-flex h-11 w-11 items-center justify-center border transition-colors md:hidden ${
+              useLightText
+                ? 'border-ivory/25 text-ivory hover:border-gold'
+                : 'border-charcoal/20 text-charcoal hover:border-charcoal'
+            }`}
+          >
+            {menuOpen ? (
+              <X className="h-5 w-5" strokeWidth={1.4} aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" strokeWidth={1.4} aria-hidden="true" />
+            )}
+          </button>
+        </div>
+      </header>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            key="mobile-nav-overlay"
+            variants={drawerBackdropVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            className="fixed inset-0 z-40 bg-charcoal/40 md:hidden"
+            onClick={() => setMenuOpen(false)}
+          >
+            <motion.nav
+              id="mobile-navigation-drawer"
+              aria-label="Mobile navigation"
+              variants={drawerPanelVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              onClick={(event) => event.stopPropagation()}
+              className="flex min-h-[100dvh] w-full flex-col justify-between bg-charcoal px-6 pt-28 pb-12 text-ivory"
+            >
+              <ul className="flex flex-col border-t border-ivory/15">
+                {PRIMARY_NAV_ITEMS.map((item, idx) => (
+                  <li key={item.label} className="border-b border-ivory/15">
+                    <Link
+                      to={item.to}
+                      onClick={() => setMenuOpen(false)}
+                      className="flex items-baseline justify-between py-5 transition-colors hover:text-gold"
+                    >
+                      <span className="font-display text-[2.2rem] font-light">
+                        {item.label}
+                      </span>
+                      <span className="font-sans text-[0.72rem] tracking-[0.2em] text-gold/80">
+                        0{idx + 1}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+                <li className="border-b border-ivory/15">
+                  <Link
+                    to="/enquire"
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-baseline justify-between py-5 text-gold transition-colors hover:text-ivory"
+                  >
+                    <span className="font-display text-[2.2rem] font-light">
+                      Enquire
+                    </span>
+                    <span className="font-sans text-[0.72rem] tracking-[0.2em] uppercase">
+                      Preview
+                    </span>
+                  </Link>
+                </li>
+              </ul>
+
+              <div className="mt-10 border-t border-ivory/15 pt-6 text-[0.84rem] text-ivory/65">
+                <p className="font-display text-lg text-ivory">Anu&apos;s Designers</p>
+                <p className="mt-1">Ladies Tailoring &amp; Hand Embroidery Works</p>
+                <p className="mt-0.5">Salem, Tamil Nadu, India</p>
+              </div>
+            </motion.nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}

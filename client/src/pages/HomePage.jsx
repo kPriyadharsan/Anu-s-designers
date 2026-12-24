@@ -1,0 +1,22 @@
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
+import { HeroSection } from '../components/sections/HeroSection.jsx';
+import { BrandIntroSection } from '../components/sections/BrandIntroSection.jsx';
+import { CraftsmanshipSection } from '../components/sections/CraftsmanshipSection.jsx';
+import { ServicesPreviewSection } from '../components/sections/ServicesPreviewSection.jsx';
+import { GalleryPreviewSection } from '../components/sections/GalleryPreviewSection.jsx';
+import { EnquiryCtaSection } from '../components/sections/EnquiryCtaSection.jsx';
+
+export function HomePage() {
+  useDocumentTitle("Anu's Designers — Ladies Tailoring & Hand Embroidery | Salem");
+
+  return (
+    <>
+      <HeroSection />
+      <BrandIntroSection />
+      <CraftsmanshipSection />
+      <ServicesPreviewSection />
+      <GalleryPreviewSection />
+      <EnquiryCtaSection />
+    </>
+  );
+}
