@@ -149,7 +149,10 @@ function TailoringChapter({ chapter }) {
 }
 
 export function CraftPage() {
-  useDocumentTitle("Our Craft — Anu's Designers | Salem");
+  useDocumentTitle(
+    "Our Craft — Anu's Designers | Salem",
+    "See how Anu's Designers approaches hand embroidery works and ladies tailoring in Salem, Tamil Nadu."
+  );
   const introRef = useRef(null);
   const detailsRef = useRef(null);
   const storyRef = useRef(null);

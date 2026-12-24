@@ -289,28 +289,9 @@ export const GALLERY_ITEMS = [
     note: 'Back view of a red silk blouse and saree with full gold and stone handwork across the back and sleeves.',
     layoutSpan: 'tall',
   },
-  {
-    id: 'AD-LT-03',
-    title: 'Dark Plum Scalloped Back',
-    category: 'ladies-tailoring',
-    categoryLabel: 'Ladies Tailoring',
-    serviceKey: 'ladies-tailoring',
-    isConceptPlaceholder: false,
-    media: MEDIA_ASSETS.plumScallopedBack,
-    note: 'Dark plum scalloped-back blouse with silver beaded neckline and small hanging beads along the sleeves.',
-    layoutSpan: 'tall',
-  },
-  {
-    id: 'AD-LT-04',
-    title: 'Wine Beaded Gown',
-    category: 'ladies-tailoring',
-    categoryLabel: 'Ladies Tailoring',
-    serviceKey: 'ladies-tailoring',
-    isConceptPlaceholder: false,
-    media: MEDIA_ASSETS.wineBeadedGown,
-    note: 'Deep wine floor-length gown with white beaded patterns and a wide rounded train.',
-    layoutSpan: 'tall',
-  },
+  // Note: `plum-scalloped-back.jpg` (AD-LT-03) and `wine-beaded-gown.jpg` (AD-LT-04)
+  // contain identifiable people and are excluded from the public gallery pending
+  // owner/model permission. Original files remain safely on disk.
 ];
 
 export const GALLERY_HOME_CONTENT = {
@@ -318,7 +299,7 @@ export const GALLERY_HOME_CONTENT = {
   heading: 'Some of our recent work.',
   summary:
     'Look through a few examples of our embroidery and tailoring. Tap any photo to view it closely or ask about a similar design.',
-  featuredIds: ['AD-HE-04', 'AD-HE-05', 'AD-HE-06'],
+  featuredIds: ['AD-HE-04', 'AD-LT-01', 'AD-HE-05'],
   cta: { label: 'See All Photos', to: '/gallery' },
 };
 
@@ -380,7 +361,7 @@ export const CRAFT_PAGE_CONTENT = {
       body: 'Small beads, floral knots, and neat border stitches bring life to silk blouses and festive wear. Every pattern is placed to match the neckline and sleeve shape.',
       note: 'Send us a photo of your fabric or a gallery reference to ask about embroidery options.',
       media: MEDIA_ASSETS.mauveFloralSleeve,
-      secondaryMedia: MEDIA_ASSETS.pinkBackVine,
+      secondaryMedia: MEDIA_ASSETS.tealYellowFloral,
       cta: { label: 'Ask About Embroidery', to: '/enquire?service=hand-embroidery' },
     },
     {
@@ -388,10 +369,10 @@ export const CRAFT_PAGE_CONTENT = {
       number: '02',
       eyebrow: 'Ladies Tailoring',
       title: 'Neat fit and clean finishing.',
-      body: 'From pleated sheer sleeves and high collars to scalloped backs, careful stitching helps every piece sit cleanly and feel easy to wear.',
-      note: 'Tell us what outfit you want stitched and we will reply once the enquiry system is live.',
+      body: 'From pleated sheer sleeves and high collars to tidy neckline trim, careful stitching helps every piece sit cleanly and feel easy to wear.',
+      note: 'Tell us what outfit you want stitched and we will reply once your enquiry is received.',
       media: MEDIA_ASSETS.bluePleatedSleeve,
-      secondaryMedia: MEDIA_ASSETS.plumScallopedBack,
+      secondaryMedia: MEDIA_ASSETS.greenCollarBlouse,
       cta: { label: 'Ask About Tailoring', to: '/enquire?service=ladies-tailoring' },
     },
   ],
@@ -469,7 +450,7 @@ export const GALLERY_PAGE_CONTENT = {
       'Filter between Hand Embroidery and Ladies Tailoring. Tap any photo to view it bigger, or ask about a similar design using its photo code.',
   },
   disclosure:
-    'All 11 photos shown here are real garment images supplied for this website project.',
+    'All 9 public photos shown here are real garment images supplied for this website project. Additional photos showing identifiable people are withheld pending permission.',
 };
 
 export const ENQUIRY_PAGE_CONTENT = {
@@ -479,10 +460,8 @@ export const ENQUIRY_PAGE_CONTENT = {
     subtitle:
       'Share your tailoring or embroidery request, an optional event date, or a photo code from our gallery.',
   },
-  demoBanner: {
-    title: 'Preview Form Only — Not Sent Yet',
-    body: 'You can fill and test this form right now. Messages are not sent to Anu’s Designers yet because the live backend is not connected.',
-  },
+  privacyNote:
+    'Details entered here are used only to respond to your enquiry. Submitting this form saves your request with our studio — it does not send an automatic WhatsApp or email message.',
   serviceOptions: [
     { value: 'hand-embroidery', label: 'Hand Embroidery Works' },
     { value: 'ladies-tailoring', label: 'Ladies Tailoring' },

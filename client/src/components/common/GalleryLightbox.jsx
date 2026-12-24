@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
@@ -20,28 +20,73 @@ export function GalleryLightbox({
   const activeItem = isOpen ? items[activeIndex] : null;
   const canNavigate = items.length > 1;
 
+  const dialogRef = useRef(null);
+  const closeButtonRef = useRef(null);
+  const previousFocusRef = useRef(null);
+
   useEffect(() => {
     if (!isOpen) {
       return undefined;
     }
 
+    previousFocusRef.current = document.activeElement;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
+    const focusTimer = window.setTimeout(() => {
+      closeButtonRef.current?.focus();
+    }, 40);
+
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
         onClose();
-      } else if (canNavigate && event.key === 'ArrowRight') {
+        return;
+      }
+
+      if (canNavigate && event.key === 'ArrowRight') {
         onNavigate(1);
-      } else if (canNavigate && event.key === 'ArrowLeft') {
+        return;
+      }
+
+      if (canNavigate && event.key === 'ArrowLeft') {
         onNavigate(-1);
+        return;
+      }
+
+      if (event.key === 'Tab' && dialogRef.current) {
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll(
+            'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter((el) => el.offsetParent !== null);
+
+        if (focusable.length === 0) {
+          event.preventDefault();
+          return;
+        }
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && (document.activeElement === first || !dialogRef.current.contains(document.activeElement))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !dialogRef.current.contains(document.activeElement))) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => {
+      window.clearTimeout(focusTimer);
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
+      if (previousFocusRef.current && typeof previousFocusRef.current.focus === 'function') {
+        previousFocusRef.current.focus();
+      }
     };
   }, [isOpen, canNavigate, onClose, onNavigate]);
 
@@ -50,9 +95,6 @@ export function GalleryLightbox({
       {activeItem && (
         <motion.div
           key="gallery-lightbox-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="gallery-lightbox-title"
           variants={modalBackdropVariants}
           initial="hidden"
           animate="visible"
@@ -61,6 +103,11 @@ export function GalleryLightbox({
           className="fixed inset-0 z-50 flex items-center justify-center bg-peacock-deep/92 p-4 sm:p-8"
         >
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="gallery-lightbox-title"
+            aria-describedby="gallery-lightbox-description"
             variants={modalContentVariants}
             initial="hidden"
             animate="visible"
@@ -84,6 +131,7 @@ export function GalleryLightbox({
               </div>
 
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={onClose}
                 aria-label="Close lightbox"
@@ -134,7 +182,10 @@ export function GalleryLightbox({
                       {activeItem.isConceptPlaceholder ? ' · Sample Visual' : ' · Real Work'}
                     </p>
 
-                    <p className="type-body mt-6 border-t border-border pt-6 text-ink-secondary">
+                    <p
+                      id="gallery-lightbox-description"
+                      className="type-body mt-6 border-t border-border pt-6 text-ink-secondary"
+                    >
                       {activeItem.note}
                     </p>
 
@@ -163,20 +214,20 @@ export function GalleryLightbox({
                 <button
                   type="button"
                   onClick={() => onNavigate(-1)}
-                  className="inline-flex min-h-[40px] items-center gap-2 py-1 font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase text-peacock transition-colors hover:text-peacock-deep"
+                  className="inline-flex min-h-[44px] items-center gap-2 py-1 font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase text-peacock transition-colors hover:text-peacock-deep"
                 >
                   <ChevronLeft className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />
                   <span>Previous</span>
                 </button>
 
                 <span className="type-caption hidden text-ink-secondary sm:inline">
-                  Use arrow keys or Esc
+                  Use arrow keys, Tab, or Esc
                 </span>
 
                 <button
                   type="button"
                   onClick={() => onNavigate(1)}
-                  className="inline-flex min-h-[40px] items-center gap-2 py-1 font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase text-peacock transition-colors hover:text-peacock-deep"
+                  className="inline-flex min-h-[44px] items-center gap-2 py-1 font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase text-peacock transition-colors hover:text-peacock-deep"
                 >
                   <span>Next</span>
                   <ChevronRight className="h-4 w-4" strokeWidth={1.6} aria-hidden="true" />

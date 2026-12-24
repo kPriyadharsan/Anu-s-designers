@@ -8,7 +8,10 @@ import { BrandStatementSection } from '../components/sections/BrandStatementSect
 import { EnquiryCtaSection } from '../components/sections/EnquiryCtaSection.jsx';
 
 export function HomePage() {
-  useDocumentTitle("Anu's Designers — Ladies Tailoring & Hand Embroidery | Salem");
+  useDocumentTitle(
+    "Anu's Designers — Ladies Tailoring & Hand Embroidery | Salem",
+    "Anu's Designers offers ladies tailoring and hand embroidery works in Salem, Tamil Nadu. Browse real studio photos and send an enquiry."
+  );
 
   return (
     <>

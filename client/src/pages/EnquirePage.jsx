@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -18,7 +18,13 @@ import {
   ENQUIRY_PAGE_CONTENT,
   GALLERY_ITEMS,
 } from '../data/siteContent.js';
-import { ENQUIRY_SERVICE_VALUES, enquirySchema } from '../lib/schemas.js';
+import { submitEnquiry } from '../lib/api.js';
+import {
+  ENQUIRY_SERVICE_VALUES,
+  SERVICE_LABEL_MAP,
+  enquirySchema,
+  getTodayInKolkata,
+} from '../lib/schemas.js';
 import { EASE_EDITORIAL } from '../lib/motion.js';
 
 const inputBaseClasses =
@@ -28,11 +34,15 @@ const labelBaseClasses =
   'mb-2 block font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase text-ink';
 
 export function EnquirePage() {
-  useDocumentTitle("Enquire — Anu's Designers | Salem");
+  useDocumentTitle(
+    "Enquire — Anu's Designers | Salem",
+    "Send a tailoring or hand embroidery enquiry to Anu's Designers in Salem, Tamil Nadu."
+  );
   const [searchParams, setSearchParams] = useSearchParams();
+  const submittingRef = useRef(false);
   const [submitState, setSubmitState] = useState({
-    status: 'idle',
-    submission: null,
+    status: 'idle', // idle | submitting | success | error
+    receipt: null,
     errorMessage: '',
   });
 
@@ -50,6 +60,7 @@ export function EnquirePage() {
     register,
     handleSubmit,
     setValue,
+    setError,
     watch,
     reset,
     formState: { errors },
@@ -65,11 +76,13 @@ export function EnquirePage() {
       requiredDate: '',
       designReference: urlRef,
       message: '',
+      website: '',
     },
   });
 
   const currentReference = watch('designReference');
   const currentOccasion = watch('occasion');
+  const minDate = getTodayInKolkata();
 
   useEffect(() => {
     if (urlRef) {
@@ -88,56 +101,132 @@ export function EnquirePage() {
   };
 
   const onSubmit = async (data) => {
-    setSubmitState({ status: 'submitting', submission: null, errorMessage: '' });
+    if (submittingRef.current) {
+      return;
+    }
+
+    submittingRef.current = true;
+    setSubmitState({ status: 'submitting', receipt: null, errorMessage: '' });
 
     try {
-      await new Promise((resolve) => window.setTimeout(resolve, 650));
+      const { httpStatus, data: responseBody } = await submitEnquiry({
+        fullName: data.fullName,
+        phone: data.phone,
+        email: data.email || '',
+        serviceCategory: data.serviceCategory,
+        occasion: data.occasion || '',
+        requiredDate: data.requiredDate || '',
+        designReference: data.designReference || '',
+        message: data.message,
+        website: data.website || '',
+      });
 
-      const demoReceiptId = `DEMO-${Date.now().toString().slice(-6)}`;
+      // Only show confirmed receipt when the backend explicitly persisted (201 Created)
+      if (
+        httpStatus !== 201 ||
+        responseBody?.status !== 'created' ||
+        !responseBody?.enquiry?.enquiryNumber
+      ) {
+        setSubmitState({
+          status: 'error',
+          receipt: null,
+          errorMessage:
+            'Your enquiry could not be confirmed as saved. Your details are still in the form — please try again.',
+        });
+        return;
+      }
+
+      const saved = responseBody.enquiry;
+      const exactLabel =
+        saved.serviceLabel ||
+        SERVICE_LABEL_MAP[saved.serviceCategory] ||
+        SERVICE_LABEL_MAP[data.serviceCategory] ||
+        data.serviceCategory;
+
       setSubmitState({
         status: 'success',
-        submission: {
-          ...data,
-          receiptId: demoReceiptId,
-          submittedAt: new Date().toLocaleString('en-IN', {
+        receipt: {
+          enquiryNumber: saved.enquiryNumber,
+          fullName: data.fullName,
+          serviceLabel: exactLabel,
+          designReference: saved.designReference || '',
+          occasion: saved.occasion || '',
+          requiredDate: saved.requiredDate || '',
+          submittedAt: new Date(saved.submittedAt).toLocaleString('en-IN', {
             dateStyle: 'medium',
             timeStyle: 'short',
+            timeZone: 'Asia/Kolkata',
           }),
         },
         errorMessage: '',
       });
+
+      reset({
+        fullName: '',
+        phone: '',
+        email: '',
+        serviceCategory: 'hand-embroidery',
+        occasion: '',
+        requiredDate: '',
+        designReference: '',
+        message: '',
+        website: '',
+      });
+
       window.scrollTo({ top: 180, behavior: 'smooth' });
-    } catch {
+    } catch (error) {
+      // Map server field validation errors straight back onto the form inputs
+      if (error?.status === 400 && error?.data?.errors) {
+        Object.entries(error.data.errors).forEach(([field, msg]) => {
+          if (typeof msg === 'string' && field !== 'body' && field !== 'website') {
+            setError(field, { type: 'server', message: msg });
+          }
+        });
+      }
+
+      let message =
+        'Unable to reach the server right now. Your details are still in the form — please check your connection and try again.';
+      if (error?.status === 503) {
+        message =
+          'Enquiry submission is temporarily unavailable right now. Your details are still in the form — please try again shortly.';
+      } else if (error?.status === 429) {
+        message =
+          error.message ||
+          'Too many attempts from this connection. Please wait a few minutes and try again.';
+      } else if (error?.status && error?.message) {
+        message = error.message;
+      }
+
       setSubmitState({
         status: 'error',
-        submission: null,
-        errorMessage:
-          'Unable to complete the preview submission. Please review your details and try again.',
+        receipt: null,
+        errorMessage: message,
       });
+    } finally {
+      submittingRef.current = false;
     }
   };
 
-  const handleResetDemo = () => {
-    setSubmitState({ status: 'idle', submission: null, errorMessage: '' });
-    reset({
-      fullName: '',
-      phone: '',
-      email: '',
-      serviceCategory: 'hand-embroidery',
-      occasion: '',
-      requiredDate: '',
-      designReference: '',
-      message: '',
-    });
+  const handleStartNewEnquiry = () => {
+    setSubmitState({ status: 'idle', receipt: null, errorMessage: '' });
   };
 
   const renderError = (error) =>
     error ? (
-      <p role="alert" className="mt-2 flex items-start gap-1.5 text-[0.82rem] font-medium text-wine">
-        <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" strokeWidth={1.8} aria-hidden="true" />
+      <p
+        role="alert"
+        className="mt-2 flex items-start gap-1.5 text-[0.82rem] font-medium text-wine"
+      >
+        <AlertCircle
+          className="mt-0.5 h-3.5 w-3.5 shrink-0"
+          strokeWidth={1.8}
+          aria-hidden="true"
+        />
         <span>{error.message}</span>
       </p>
     ) : null;
+
+  const isSubmitting = submitState.status === 'submitting';
 
   return (
     <>
@@ -151,17 +240,8 @@ export function EnquirePage() {
         <div className="editorial-container grid gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Form Column */}
           <div className="lg:col-span-7">
-            <div className="mb-8 border-t-2 border-gold bg-sage px-6 py-4">
-              <p className="editorial-eyebrow text-peacock">
-                {ENQUIRY_PAGE_CONTENT.demoBanner.title}
-              </p>
-              <p className="type-body mt-1.5 text-[0.94rem] text-ink-secondary">
-                {ENQUIRY_PAGE_CONTENT.demoBanner.body}
-              </p>
-            </div>
-
             <AnimatePresence mode="wait">
-              {submitState.status === 'success' && submitState.submission ? (
+              {submitState.status === 'success' && submitState.receipt ? (
                 <motion.div
                   key="enquiry-success"
                   role="status"
@@ -180,59 +260,60 @@ export function EnquirePage() {
                     />
                     <div>
                       <p className="editorial-eyebrow text-peacock">
-                        Preview Only — Not Sent Yet
+                        Enquiry Saved
                       </p>
                       <h2 className="type-subheading mt-3 text-[clamp(1.75rem,3vw,2.35rem)] text-ink">
-                        Thank you, {submitState.submission.fullName}.
+                        Thank you, {submitState.receipt.fullName}.
                       </h2>
                       <p className="mt-3 text-[0.95rem] leading-[1.7] text-ink-secondary">
-                        Your details look good. This is a preview form, so your
-                        message has not been sent to Anu&apos;s Designers yet.
+                        Your enquiry has been saved with Anu&apos;s Designers.
+                        Keep your enquiry number handy if you follow up later.
+                        No automatic WhatsApp or email message has been sent.
                       </p>
                     </div>
                   </div>
 
                   <dl className="mt-8 grid gap-4 border-t border-border pt-6 text-[0.9rem] sm:grid-cols-2">
                     <div>
-                      <dt className={labelBaseClasses}>Preview Number</dt>
+                      <dt className={labelBaseClasses}>Enquiry Number</dt>
                       <dd className="mt-1 font-semibold text-wine">
-                        {submitState.submission.receiptId}
+                        {submitState.receipt.enquiryNumber}
                       </dd>
                     </div>
                     <div>
-                      <dt className={labelBaseClasses}>Category</dt>
-                      <dd className="mt-1 capitalize text-ink">
-                        {submitState.submission.serviceCategory.replace('-', ' ')}
+                      <dt className={labelBaseClasses}>Service</dt>
+                      <dd className="mt-1 text-ink">
+                        {submitState.receipt.serviceLabel}
                       </dd>
                     </div>
-                    {submitState.submission.designReference && (
+                    {submitState.receipt.designReference && (
                       <div>
                         <dt className={labelBaseClasses}>Photo Code</dt>
                         <dd className="mt-1 text-ink">
-                          {submitState.submission.designReference}
+                          {submitState.receipt.designReference}
                         </dd>
                       </div>
                     )}
-                    {submitState.submission.occasion && (
+                    {submitState.receipt.occasion && (
                       <div>
                         <dt className={labelBaseClasses}>Occasion</dt>
                         <dd className="mt-1 text-ink">
-                          {submitState.submission.occasion}
+                          {submitState.receipt.occasion}
                         </dd>
                       </div>
                     )}
-                    {submitState.submission.requiredDate && (
+                    {submitState.receipt.requiredDate && (
                       <div>
-                        <dt className={labelBaseClasses}>Required Date</dt>
+                        <dt className={labelBaseClasses}>Requested Date</dt>
                         <dd className="mt-1 text-ink">
-                          {submitState.submission.requiredDate}
+                          {submitState.receipt.requiredDate}
                         </dd>
                       </div>
                     )}
                     <div>
-                      <dt className={labelBaseClasses}>Preview Timestamp</dt>
+                      <dt className={labelBaseClasses}>Submitted (IST)</dt>
                       <dd className="mt-1 text-ink">
-                        {submitState.submission.submittedAt}
+                        {submitState.receipt.submittedAt}
                       </dd>
                     </div>
                   </dl>
@@ -240,10 +321,10 @@ export function EnquirePage() {
                   <div className="mt-9 flex flex-wrap items-center gap-5">
                     <button
                       type="button"
-                      onClick={handleResetDemo}
+                      onClick={handleStartNewEnquiry}
                       className="btn-editorial-primary"
                     >
-                      Submit Another Preview
+                      Send Another Enquiry
                     </button>
                     <Link
                       to="/gallery"
@@ -266,9 +347,14 @@ export function EnquirePage() {
                   {submitState.status === 'error' && (
                     <div
                       role="alert"
+                      aria-live="assertive"
                       className="flex items-start gap-3 border border-wine bg-wine/8 px-5 py-4 text-[0.9rem] font-medium text-wine"
                     >
-                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                      <AlertCircle
+                        className="mt-0.5 h-4 w-4 shrink-0"
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                      />
                       <span>{submitState.errorMessage}</span>
                     </div>
                   )}
@@ -295,6 +381,27 @@ export function EnquirePage() {
                       </button>
                     </div>
                   )}
+
+                  {/* Honeypot field — hidden from real users & screen readers */}
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      position: 'absolute',
+                      left: '-9999px',
+                      width: '1px',
+                      height: '1px',
+                      overflow: 'hidden',
+                    }}
+                  >
+                    <label htmlFor="website">Leave this field blank</label>
+                    <input
+                      id="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      {...register('website')}
+                    />
+                  </div>
 
                   {/* Service Selection */}
                   <div>
@@ -342,7 +449,7 @@ export function EnquirePage() {
                         id="phone"
                         type="tel"
                         autoComplete="tel"
-                        placeholder="Your contact number"
+                        placeholder="e.g. +91 98765 43210"
                         {...register('phone')}
                         aria-invalid={Boolean(errors.phone)}
                         className={inputBaseClasses}
@@ -414,7 +521,13 @@ export function EnquirePage() {
                                   : 'border-border bg-ivory text-ink-secondary hover:border-peacock hover:text-peacock'
                               }`}
                             >
-                              {selected && <Check className="h-3 w-3 shrink-0" strokeWidth={2.2} aria-hidden="true" />}
+                              {selected && (
+                                <Check
+                                  className="h-3 w-3 shrink-0"
+                                  strokeWidth={2.2}
+                                  aria-hidden="true"
+                                />
+                              )}
                               <span>{tag}</span>
                             </button>
                           );
@@ -430,6 +543,7 @@ export function EnquirePage() {
                       <input
                         id="requiredDate"
                         type="date"
+                        min={minDate}
                         {...register('requiredDate')}
                         aria-invalid={Boolean(errors.requiredDate)}
                         className={inputBaseClasses}
@@ -454,24 +568,33 @@ export function EnquirePage() {
                     {renderError(errors.message)}
                   </div>
 
+                  {/* Brief privacy / channel clarification */}
+                  <p className="type-caption border-t border-border pt-5 text-ink-secondary">
+                    {ENQUIRY_PAGE_CONTENT.privacyNote}
+                  </p>
+
                   {/* Submit row */}
-                  <div className="flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <button
                       type="submit"
-                      disabled={submitState.status === 'submitting'}
+                      disabled={isSubmitting}
                       className="btn-editorial-primary px-8"
                     >
-                      {submitState.status === 'submitting' ? (
+                      {isSubmitting ? (
                         <>
                           <Loader2
                             className="h-4 w-4 animate-spin"
                             strokeWidth={1.6}
                             aria-hidden="true"
                           />
-                          <span>Validating Preview...</span>
+                          <span>Sending Enquiry...</span>
                         </>
                       ) : (
-                        <span>Preview My Enquiry</span>
+                        <span>
+                          {submitState.status === 'error'
+                            ? 'Retry Sending Enquiry'
+                            : 'Send Enquiry'}
+                        </span>
                       )}
                     </button>
 

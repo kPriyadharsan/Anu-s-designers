@@ -34,7 +34,10 @@ const COL_SPAN_CLASSES = [
 ];
 
 export function GalleryPage() {
-  useDocumentTitle("Design Gallery — Anu's Designers | Salem");
+  useDocumentTitle(
+    "Design Gallery — Anu's Designers | Salem",
+    "Browse real hand embroidery and ladies tailoring photos from Anu's Designers in Salem, Tamil Nadu."
+  );
   const [activeCategoryId, setActiveCategoryId] = useState('all');
   const [lightboxState, setLightboxState] = useState({ index: null, direction: 1 });
 

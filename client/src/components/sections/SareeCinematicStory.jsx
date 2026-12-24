@@ -24,6 +24,7 @@ export function SareeCinematicStory() {
 
     let cancelled = false;
     let instance = null;
+    let observer = null;
 
     const handleResize = () => {
       if (!instance || !canvas.parentElement) return;
@@ -54,6 +55,20 @@ export function SareeCinematicStory() {
         if (canHover) {
           window.addEventListener('pointermove', handlePointerMove, { passive: true });
         }
+
+        // Pause WebGL render loop when hero story scrolls outside viewport
+        if (!prefersReduced && typeof IntersectionObserver !== 'undefined' && sectionRef.current) {
+          observer = new IntersectionObserver(
+            (entries) => {
+              const entry = entries[0];
+              if (entry) {
+                instance.setPaused(!entry.isIntersecting);
+              }
+            },
+            { rootMargin: '120px 0px', threshold: 0 }
+          );
+          observer.observe(sectionRef.current);
+        }
       })
       .catch(() => {
         if (!cancelled) {
@@ -63,6 +78,10 @@ export function SareeCinematicStory() {
 
     return () => {
       cancelled = true;
+      if (observer) {
+        observer.disconnect();
+        observer = null;
+      }
       window.removeEventListener('resize', handleResize);
       if (canHover) {
         window.removeEventListener('pointermove', handlePointerMove);

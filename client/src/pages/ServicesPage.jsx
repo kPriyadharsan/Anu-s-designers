@@ -115,7 +115,10 @@ function ServiceFeatureSection({ service, reverse = false }) {
 }
 
 export function ServicesPage() {
-  useDocumentTitle("Services — Anu's Designers | Salem");
+  useDocumentTitle(
+    "Services — Anu's Designers | Salem",
+    "Explore the two confirmed services at Anu's Designers in Salem: Hand Embroidery Works and Ladies Tailoring."
+  );
   const introRef = useRef(null);
   const pendingRef = useRef(null);
   useScrollReveal(introRef);

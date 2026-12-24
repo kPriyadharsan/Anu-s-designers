@@ -2,7 +2,10 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import { HairlineLink } from '../components/common/HairlineLink.jsx';
 
 export function NotFoundPage() {
-  useDocumentTitle("Page Not Found — Anu's Designers");
+  useDocumentTitle(
+    "Page Not Found — Anu's Designers",
+    "The page you requested could not be found on Anu's Designers."
+  );
 
   return (
     <section className="editorial-section min-h-[72vh] bg-ivory pt-36 text-ink sm:pt-44">

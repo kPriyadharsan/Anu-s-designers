@@ -253,6 +253,7 @@ export function createSareeScene(canvas, { reducedMotion = false } = {}) {
   let smoothPointerY = 0;
   let rafId = null;
   let disposed = false;
+  let paused = false;
   let lastFrameMs = performance.now();
   const clockStart = performance.now();
 
@@ -461,7 +462,8 @@ export function createSareeScene(canvas, { reducedMotion = false } = {}) {
   };
 
   const tick = () => {
-    if (disposed || reducedMotion) return;
+    rafId = null;
+    if (disposed || reducedMotion || paused) return;
     render();
     rafId = window.requestAnimationFrame(tick);
   };
@@ -474,6 +476,23 @@ export function createSareeScene(canvas, { reducedMotion = false } = {}) {
   }
 
   return {
+    setPaused(nextPaused) {
+      if (disposed || reducedMotion) return;
+      const shouldPause = Boolean(nextPaused);
+      if (shouldPause === paused) return;
+      paused = shouldPause;
+      if (paused) {
+        if (rafId !== null) {
+          window.cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      } else {
+        lastFrameMs = performance.now();
+        if (rafId === null) {
+          rafId = window.requestAnimationFrame(tick);
+        }
+      }
+    },
     setProgress(nextP, { immediate = false } = {}) {
       targetProgress = clamp01(nextP);
       if (immediate || reducedMotion) {

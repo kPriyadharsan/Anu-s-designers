@@ -1,10 +1,10 @@
-# Anu's Designers — Boutique Website (M02 Frontend Complete)
+# Anu's Designers — Website & Enquiry API (M04)
 
-Editorial boutique website for **Anu's Designers** (*Ladies Tailoring & Hand Embroidery Works*, Salem, Tamil Nadu, India).
+Mobile-first website for **Anu's Designers** (*Ladies Tailoring & Hand Embroidery Works*, Salem, Tamil Nadu, India).
 
-**Current Milestone:** **M02 — Complete Premium Frontend Experience** built directly on top of the M01 foundation. All five customer-facing routes are implemented with reusable editorial components, GSAP + ScrollTrigger storytelling, Motion for React UI transitions, route-level lazy loading, and vendor code splitting.
+**Current Milestone:** **M04 — Public Website Launch Readiness + Live Enquiry Integration** (Peacock Green × Warm Ivory × Antique Gold design system, Three.js 3D silk saree hero, 9 publicly displayed garment photos with 2 identifiable-person photos withheld pending permission, M03 product specs in `docs/product/`, and live `POST /api/enquiries` backend endpoint).
 
-> **Milestone Scope:** Backend enquiry persistence, MongoDB models, authentication, admin dashboard, and booking management are intentionally deferred beyond M02. Unverified owner details and temporary concept visuals are explicitly identified as placeholders.
+> **Scope Note:** Admin dashboard, login/authentication, customers, measurements, orders, payments, tracking links, and gallery upload management are deferred to M05–M08 (see `docs/product/IMPLEMENTATION_ROADMAP.md`).
 
 ---
 
@@ -12,78 +12,40 @@ Editorial boutique website for **Anu's Designers** (*Ladies Tailoring & Hand Emb
 
 | Route | Page | Highlights |
 | --- | --- | --- |
-| `/` | Home | Full-screen hero, brand introduction, alternating craftsmanship showcase, featured services bands, asymmetric featured gallery with lightbox & design enquiry links, brand statement (`"Beauty lives in the details."` — proposed copy), burgundy enquiry CTA, footer |
-| `/craft` | Craft | Dark editorial hero, traditional craft preface, dedicated Hand Embroidery and Ladies Tailoring chapters, detail studies strip, image-led storytelling sequence |
-| `/services` | Services | Confirmed disciplines with imagery, enquiry topic lists, and deep links to `/enquire?service=...`, plus clearly labeled unconfirmed sub-service placeholders (zero fabricated pricing) |
-| `/gallery` | Gallery | Asymmetric portfolio grid, smooth category filtering (`All Plates`, `Hand Embroidery`, `Ladies Tailoring`, plus unpublished pending states for `Bridal Designs` and `Custom Designs`), full-screen lightbox with keyboard navigation (`ArrowLeft` / `ArrowRight` / `Escape`), direct design reference enquiry links |
-| `/enquire` | Enquire | React Hook Form + Zod v4 validation, service selection, optional occasion & required date, auto-linked gallery reference ID (`?ref=...`), loading/success/error states, honest **M02 Demo Preview** receipt (does not claim real submission), WhatsApp number placeholder |
+| `/` | Home | Real-time Three.js 3D silk saree hero (scroll-driven voxel spread & exact re-merge, pauses off-screen via `IntersectionObserver`), brand intro, Craftsmanship showcase, Services preview, balanced Gallery preview (Hand Embroidery + Ladies Tailoring), `"Good work is in the details."`, peacock-green CTA, footer |
+| `/craft` | Craft | Neutral-scrim hero preserving original silk colour, Embroidery & Tailoring chapters, close-up detail strip, 3-step process |
+| `/services` | Services | Two confirmed services (`Hand Embroidery Works`, `Ladies Tailoring`) with zero fabricated prices, plus clearly separated pending-confirmation slots |
+| `/gallery` | Gallery | Category filters (`All Work`, `Hand Embroidery`, `Ladies Tailoring`, pending `Bridal`/`Custom`), 9 public garment photos (`plum-scalloped-back.jpg` & `wine-beaded-gown.jpg` withheld pending permission), accessible lightbox (focus entry, Tab trap, Escape, focus restore, arrows) |
+| `/enquire` | Enquire | React Hook Form + Zod v4 + server validation (`7–15` digit phone check, optional date `>= today` in `Asia/Kolkata`), honeypot, live `POST /api/enquiries` submission, honest `503` / network retry preserving form inputs, exact service label confirmation receipt |
 
 ---
 
 ## Technology Stack
 
-**Frontend (`client/`)**
-- React 19 (JavaScript / JSX) & Vite 8 (Rolldown bundler)
-- Tailwind CSS v4 (`@tailwindcss/vite`)
-- React Router v7
-- GSAP 3 + ScrollTrigger (scroll-driven storytelling & parallax)
-- Motion for React (`motion/react` for drawer, filter underlines, lightbox & page transitions)
-- Lucide React icons
-- React Hook Form & Zod v4 (`@hookform/resolvers`)
+- **Frontend (`client/`):** React 19, Vite 8 (Rolldown), Tailwind CSS v4, React Router v7, GSAP 3 + ScrollTrigger, Motion, Three.js, React Hook Form + Zod v4, Lucide React (JS/JSX only)
+- **Backend (`server/`):** Node.js (>=20, ES Modules), Express 5, Mongoose 9, dotenv, Helmet, CORS
+- **Endpoints:** `GET /api/health` (`200` connected / `503` degraded), `POST /api/enquiries` (`201` saved / `202` honeypot dropped / `400` validation / `429` rate limit / `503` DB offline)
 
-**Backend (`server/` — preserved unchanged from M01)**
-- Node.js (ES Modules, >= 20), Express 5, MongoDB / Mongoose 9, dotenv, Helmet, CORS
-- `GET /api/health` (`200` connected / `503` degraded)
-
----
-
-## Folder Structure
-
-```text
-anus-designers/                 (workspace root)
-├── client/
-│   ├── index.html
-│   ├── package.json
-│   ├── vite.config.js          # Includes Rolldown vendor codeSplitting
-│   ├── public/
-│   │   ├── favicon.svg
-│   │   └── images/
-│   │       ├── hero-atelier.jpg       # Temporary concept visual
-│   │       ├── craft-zari-macro.jpg   # Temporary concept visual
-│   │       └── craft-tailoring.jpg    # Temporary concept visual
-│   └── src/
-│       ├── components/
-│       │   ├── common/         # BrandMark, EditorialMedia, GalleryLightbox, HairlineLink, PageHero, RouteFallback, SectionHeader
-│       │   ├── layout/         # Layout, Navbar, Footer
-│       │   └── sections/       # Hero, BrandIntro, Craftsmanship, ServicesPreview, GalleryPreview, BrandStatement, EnquiryCta
-│       ├── data/               # media.js, navigation.js, siteContent.js
-│       ├── hooks/              # useDocumentTitle, useHeroEntrance, useParallax, usePrefersReducedMotion, useScrollReveal, useScrollScale
-│       ├── lib/                # api.js, gsap.js, motion.js, schemas.js
-│       ├── pages/              # HomePage, CraftPage, ServicesPage, GalleryPage, EnquirePage, NotFoundPage
-│       ├── styles/             # tokens.css, index.css
-│       ├── App.jsx             # React.lazy + Suspense route definitions
-│       └── main.jsx
-├── server/                     # Preserved M01 backend foundation
-├── .gitignore
-├── package.json
-└── README.md
-```
+See [`docs/product/ENQUIRY_API.md`](docs/product/ENQUIRY_API.md) for the complete API contract and limitations.
 
 ---
 
 ## Commands
 
 ```bash
-# Install dependencies (both workspaces)
+# Install dependencies
 npm run install:all
 
-# Start frontend dev server (http://localhost:5173)
-npm run dev:client
-
-# Start backend dev server (http://localhost:5000)
+# Start backend API (http://localhost:5000)
 npm run dev:server
 
-# Production frontend build (outputs to client/dist)
+# Start frontend dev server (http://localhost:5173 — proxies /api to :5000)
+npm run dev:client
+
+# Run backend automated tests (Node built-in runner)
+node --test server/tests/enquiry.test.js
+
+# Build frontend production bundle (outputs to client/dist)
 npm run build
 
 # Preview production build
@@ -92,12 +54,13 @@ npm run preview
 
 ---
 
-## Replacing Placeholder Content & Photography
-
-- **Images:** Drop verified studio photographs into `client/public/images/` and update the matching `src` entries in [`client/src/data/media.js`](client/src/data/media.js) (setting `isPlaceholder: false`).
-- **Editorial copy, services, gallery items & contact info:** Update [`client/src/data/siteContent.js`](client/src/data/siteContent.js).
-- **WhatsApp link:** Once the verified business phone number is supplied, wire it into the WhatsApp controls on `EnquiryCtaSection.jsx` and `EnquirePage.jsx`.
-
 ## Environment Variables (`server/.env`)
 
-Copy `server/.env.example` to `server/.env` (never commit secrets). See `server/.env.example` for `PORT`, `NODE_ENV`, `CLIENT_ORIGIN`, `MONGODB_URI`, and `MONGO_CONNECT_TIMEOUT_MS`.
+Copy `server/.env.example` to `server/.env` (never commit secrets). Key variables:
+- `PORT` (default `5000`)
+- `NODE_ENV` (`development` / `production`)
+- `CLIENT_ORIGIN` (comma-separated allowed origins, default `http://localhost:5173`)
+- `MONGODB_URI` (MongoDB connection string — required for live enquiry persistence; without it `POST /api/enquiries` returns `503 Service Unavailable`)
+- `MONGO_CONNECT_TIMEOUT_MS` (default `3000`)
+
+Optional frontend env var: `VITE_API_BASE_URL` (defaults to `/api`). Never put secrets in `VITE_*` variables.
