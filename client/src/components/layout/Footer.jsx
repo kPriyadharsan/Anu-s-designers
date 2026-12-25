@@ -32,7 +32,7 @@ export function Footer() {
                 <li key={item.to}>
                   <Link
                     to={item.to}
-                    className="inline-flex min-h-[36px] items-center text-[0.95rem] text-ivory/88 transition-colors hover:text-gold-on-dark"
+                    className="inline-flex min-h-[44px] items-center text-[0.95rem] text-ivory/88 transition-colors hover:text-gold-on-dark"
                   >
                     {item.label}
                   </Link>

@@ -1,31 +1,37 @@
 import * as THREE from 'three';
-import { createStudioEnvironment, createSareePBRTextures } from './sareeTextures.js';
 import {
-  createSareeMeshGeometry,
-  createZariEdgePiping,
-  createKuchuTassels,
+  createStudioEnvironment,
+  createPalluPBRTextures,
+  createSkirtPBRTextures,
+} from './sareeTextures.js';
+import {
+  createDrapedSareeParts,
+  createPalluTassels,
+  createBorderSelvedge,
 } from './sareeGeometry.js';
 import {
   patchSareeDissolveMaterial,
-  createSareeVoxelCloud,
+  createMultiPartSareeVoxelCloud,
   createGoldDustMotes,
   createSpotlightBeam,
+  createOrbitRingHalo,
 } from './sareeParticles.js';
 
 /**
  * Optional drop-in hook for a future owner-supplied GLB saree scan.
  * Kept null so zero failed network requests occur while the procedural
- * Kanjeevaram silk & zari 3D sculpture powers the homepage experience.
+ * crimson-and-gold Banarasi/Kanchipuram silk 3D sculpture powers the hero.
  */
 export const CUSTOM_GLB_PATH = null;
 
-// Preserved real flat-lay / no-face studio work photos orbiting the 3D saree in Scene 04
+// 6 real flat-lay / no-face studio work photos evenly orbiting the spinning 3D saree (60° spacing)
 const ORBIT_PANEL_PHOTOS = [
-  '/images/portfolio/pink-scalloped-sleeve.jpg',
   '/images/portfolio/mauve-floral-sleeve.jpg',
+  '/images/portfolio/green-collar-blouse.jpg',
+  '/images/portfolio/turquoise-gold-cuff.jpg',
   '/images/portfolio/magenta-neckline-detail.jpg',
   '/images/portfolio/blue-pleated-sleeve.jpg',
-  '/images/portfolio/turquoise-gold-cuff.jpg',
+  '/images/portfolio/teal-yellow-floral.jpg',
 ];
 
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -38,37 +44,24 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const FOV_DEG = 36;
 const TAN_HALF_FOV = Math.tan((FOV_DEG * Math.PI) / 360);
 
-// Non-colliding fixed portrait corner-halo slots for mobile (360/390/430) & portrait tablet (768x1024)
-// Strictly outside the central rotating 3D saree vertical band; card 4 swaps cleanly in-place with card 1.
-const PORTRAIT_CORNER_SLOTS = [
-  { x: -0.84, ySign: 1, z: 0.18, ry: 0.12, rx: 0.03 },
-  { x: 0.84, ySign: 1, z: 0.24, ry: -0.12, rx: 0.03 },
-  { x: -0.84, ySign: -1, z: 0.22, ry: 0.12, rx: -0.03 },
-  { x: 0.84, ySign: -1, z: 0.16, ry: -0.12, rx: -0.03 },
-];
-
-// Wide non-colliding desktop gallery wing slots (strictly outside central saree radius)
-const DESKTOP_SLOTS = [
-  { x: -3.28, y: 0.9, z: -0.25, ry: 0.22, rx: 0.03 },
-  { x: -2.55, y: -0.84, z: 0.65, ry: 0.16, rx: -0.03 },
-  { x: 2.68, y: 0.86, z: 0.58, ry: -0.18, rx: 0.03 },
-  { x: 3.35, y: -0.86, z: -0.22, ry: -0.24, rx: -0.03 },
-  { x: 0.0, y: 1.62, z: -2.5, ry: 0.0, rx: 0.05 },
-];
-
 function computeCameraZ(aspect, isPortrait) {
   if (isPortrait) {
-    // Guarantee consistent horizontal world half-width (~1.62 units) across 360px, 390px, 430px & 768px portrait
-    return Math.max(9.8, 1.62 / (TAN_HALF_FOV * Math.max(0.38, aspect)));
+    // Guarantee consistent horizontal world half-width (~1.90 units) across 360px, 390px, 430px & 768px portrait
+    return Math.max(10.8, 1.90 / (TAN_HALF_FOV * Math.max(0.38, aspect)));
   }
-  // Guarantee spacious wing clearance for all 5 desktop gallery cards across 1280px & 1440px
-  return Math.max(8.4, 4.18 / (TAN_HALF_FOV * Math.max(1.05, aspect)));
+  // Guarantee generous clearance for the wide 3D spinning orbital photo carousel on desktop
+  return Math.max(8.4, 4.35 / (TAN_HALF_FOV * Math.max(1.05, aspect)));
 }
 
 /**
- * Creates the scroll-driven Three.js 3D silk saree scene.
- * Preserves the exact 6-scene storytelling sequence while refining fabric softness,
- * collision-free gallery orbit, mobile card visibility, lighting, and scroll damping.
+ * Creates the scroll-driven Three.js 3D crimson-and-gold silk saree scene:
+ * - Scene 01: Exact iconic diagonal-draped folded saree silhouette (7 fanning pleats,
+ *             wide ornate zari diagonal border, 4 stepped fringed pallu folds)
+ * - Scene 02: Smooth glide to center showing sculpted 3D silk volume
+ * - Scene 03: Cell-synchronized GPU dissolve into tumbling 3D crimson & gold voxel tiles
+ * - Scene 04: Exact voxel re-merge + TRUE 3D spinning orbital ring of 6 real studio photos
+ *             revolving around the spinning saree like a luxury turntable showcase
+ * - Scene 05: Oversized macro close-up revealing the woven zari border & floral silk detail
  */
 export function createSareeScene(canvas, { reducedMotion = false } = {}) {
   let renderer;
@@ -94,41 +87,44 @@ export function createSareeScene(canvas, { reducedMotion = false } = {}) {
   renderer.setSize(viewWidth, viewHeight, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.98;
+  renderer.toneMappingExposure = 0.96;
   renderer.setClearColor(0x000000, 0);
 
   const scene = new THREE.Scene();
-
-  const camera = new THREE.PerspectiveCamera(FOV_DEG, aspect, 0.1, 40);
+  const camera = new THREE.PerspectiveCamera(FOV_DEG, aspect, 0.1, 45);
   let baseCamZ = computeCameraZ(aspect, isPortrait);
   camera.position.set(0, 0, baseCamZ);
 
-  // Soft diffused studio softbox environment (no harsh plastic streaks)
+  // Soft warm luxury softbox studio environment
   const envRT = createStudioEnvironment(renderer);
   scene.environment = envRT.texture;
 
-  // Soft sculpting couture 3-point lighting
-  const ambient = new THREE.AmbientLight('#f2e6d8', 0.58);
+  // Sculpting 3-point couture lighting tuned for deep velvety crimson silk & sparkling antique gold
+  const ambient = new THREE.AmbientLight('#f2ded0', 0.44);
   scene.add(ambient);
 
-  const keyLight = new THREE.DirectionalLight('#f6e5c8', 1.45);
-  keyLight.position.set(5.2, 5.8, 6.4);
+  const keyLight = new THREE.DirectionalLight('#fff0d2', 1.62);
+  keyLight.position.set(5.4, 5.2, 6.8);
   scene.add(keyLight);
 
-  const fillLight = new THREE.DirectionalLight('#8a3148', 0.85);
-  fillLight.position.set(-5.8, 0.8, 4.2);
+  const fillLight = new THREE.DirectionalLight('#962226', 0.56);
+  fillLight.position.set(-5.8, 0.8, 4.4);
   scene.add(fillLight);
 
-  const rimLight = new THREE.DirectionalLight('#ebe3d6', 1.05);
-  rimLight.position.set(-2.6, 4.2, -5.8);
+  const rimLight = new THREE.DirectionalLight('#f4ead9', 1.18);
+  rimLight.position.set(-2.4, 4.2, -6.2);
   scene.add(rimLight);
 
-  // Fine handloom Kanjeevaram silk & muted antique-gold zari PBR textures
-  const texSet = createSareePBRTextures({
-    width: isCompactMobile ? 768 : 1024,
-    height: isCompactMobile ? 1152 : 1536,
-    maxAnisotropy: Math.min(renderer.capabilities.getMaxAnisotropy(), 8),
-  });
+  const backFill = new THREE.DirectionalLight('#e2b86e', 0.68);
+  backFill.position.set(3.2, -1.8, -5.8);
+  scene.add(backFill);
+
+  // High-resolution dedicated PBR textures for Pallu & Pleated Skirt
+  const texSize = isCompactMobile ? 768 : 1024;
+  const maxAniso = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
+  const palluTex = createPalluPBRTextures({ size: texSize, maxAnisotropy: maxAniso });
+  const skirtTex = createSkirtPBRTextures({ size: texSize, maxAnisotropy: maxAniso });
+  const texturesByKind = { pallu: palluTex, skirt: skirtTex };
 
   const dissolveUniforms = {
     uDissolve: { value: 0.0 },
@@ -139,60 +135,70 @@ export function createSareeScene(canvas, { reducedMotion = false } = {}) {
   const sareeGroup = new THREE.Group();
   scene.add(sareeGroup);
 
-  const gridU = isCompactMobile ? 42 : 56;
-  const gridV = isCompactMobile ? 60 : 80;
+  // 1. Complete multi-layer sculpted 3D silk saree (pleat skirt, back drape, pallu + 3 stepped folds)
+  const parts = createDrapedSareeParts({ compact: isCompactMobile });
+  const partMaterials = [];
 
-  // 1. High-density smooth sculpted silk cloth (no clearcoat / no plastic glare)
-  const sareeGeo = createSareeMeshGeometry(isCompactMobile ? 88 : 128, isCompactMobile ? 120 : 168);
-  const sareeMat = new THREE.MeshPhysicalMaterial({
-    map: texSet.colorMap,
-    metalnessMap: texSet.metalnessMap,
-    roughnessMap: texSet.roughnessMap,
-    bumpMap: texSet.bumpMap,
-    bumpScale: 0.018,
-    metalness: 1.0, // Controlled per-pixel by metalnessMap (~0.02 silk, ~0.68 woven zari)
-    roughness: 1.0, // Controlled per-pixel by roughnessMap (~0.66 silk, ~0.42 woven zari)
-    sheen: 0.65,
-    sheenColor: new THREE.Color('#a84b62'),
-    sheenRoughness: 0.72,
-    clearcoat: 0.0,
-    side: THREE.DoubleSide,
+  parts.forEach((part) => {
+    const tex = texturesByKind[part.texKind];
+    // Compute exact UV domain offset/span so fragment dissolve matches parametric voxel cloud 1:1
+    const [u0, v0] = part.uvMapper(0, 0);
+    const [u1, v1] = part.uvMapper(1, 1);
+
+    const mat = new THREE.MeshPhysicalMaterial({
+      map: tex.colorMap,
+      metalnessMap: tex.metalnessMap,
+      roughnessMap: tex.roughnessMap,
+      bumpMap: tex.bumpMap,
+      bumpScale: 0.02,
+      metalness: 1.0, // Per-pixel: ~0.04 silk, ~0.82 woven zari
+      roughness: 1.0, // Per-pixel: ~0.49 silk, ~0.30 woven zari
+      sheen: 0.42,
+      sheenColor: new THREE.Color('#c81c22'),
+      sheenRoughness: 0.62,
+      clearcoat: 0.0,
+      side: THREE.DoubleSide,
+    });
+
+    patchSareeDissolveMaterial(
+      mat,
+      {
+        gridU: part.gridU,
+        gridV: part.gridV,
+        regionSeed: part.regionSeed,
+        uvOrigin: [u0, v0],
+        uvSpan: [u1 - u0, v1 - v0],
+      },
+      dissolveUniforms
+    );
+
+    const mesh = new THREE.Mesh(part.geometry, mat);
+    sareeGroup.add(mesh);
+    partMaterials.push(mat);
   });
-  patchSareeDissolveMaterial(sareeMat, gridU, gridV, dissolveUniforms);
 
-  const sareeMesh = new THREE.Mesh(sareeGeo, sareeMat);
-  sareeGroup.add(sareeMesh);
-
-  // 2. Ultra-slim soft rolled woven selvedge hem
-  const pipingGeos = createZariEdgePiping(isCompactMobile ? 80 : 112);
-  const pipingMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#b69254'),
-    metalness: 0.52,
-    roughness: 0.54,
+  // 2. Slim braided gold selvedge edges along outer pallu diagonal & skirt right edge
+  const selvedgeGeos = createBorderSelvedge(parts, isCompactMobile ? 54 : 76);
+  const selvedgeMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color('#d8b058'),
+    metalness: 0.72,
+    roughness: 0.36,
     transparent: true,
     opacity: 1,
   });
-  const pipeLeft = new THREE.Mesh(pipingGeos.left, pipingMat);
-  const pipeRight = new THREE.Mesh(pipingGeos.right, pipingMat);
-  sareeGroup.add(pipeLeft, pipeRight);
+  const selvedgePallu = new THREE.Mesh(selvedgeGeos.palluRight, selvedgeMat);
+  const selvedgeSkirt = new THREE.Mesh(selvedgeGeos.skirtRight, selvedgeMat);
+  sareeGroup.add(selvedgePallu, selvedgeSkirt);
 
-  // 3. Delicate hanging 3D woven silk & antique-gold thread tassels (kuchus)
-  const tassels = createKuchuTassels(isCompactMobile ? 18 : 24);
+  // 3. Delicate golden-ivory silk tassels (kuchus) along ALL 4 stepped pallu hems
+  const tassels = createPalluTassels(parts);
   sareeGroup.add(tassels.group);
 
-  // 4. Exact cell-synchronized GPU 3D voxel tile cloud (spread & perfect re-merge)
-  const voxelCloud = createSareeVoxelCloud({
-    gridU,
-    gridV,
-    colorPixels: texSet.colorPixels,
-    metalPixels: texSet.metalPixels,
-    texWidth: texSet.texWidth,
-    texHeight: texSet.texHeight,
-    uniforms: dissolveUniforms,
-  });
+  // 4. Single GPU-instanced voxel cloud synchronized across ALL 6 saree layers
+  const voxelCloud = createMultiPartSareeVoxelCloud(parts, texturesByKind, dissolveUniforms);
   sareeGroup.add(voxelCloud.mesh);
 
-  // 5. Subtle champagne-gold dust motes inside Scene 03 cloud
+  // 5. Champagne-gold zari dust motes swirling inside Scene 03 cloud
   const dust = createGoldDustMotes(isCompactMobile ? 140 : 220, dissolveUniforms);
   sareeGroup.add(dust.points);
 
@@ -200,13 +206,17 @@ export function createSareeScene(canvas, { reducedMotion = false } = {}) {
   const spotlight = createSpotlightBeam();
   scene.add(spotlight.mesh);
 
-  // 7. Preserved real studio-work framed panels (collision-free + large on mobile)
+  // 7. Whisper-thin antique-gold orbital ring halo reinforcing the spinning carousel in Scene 04
+  const orbitRing = createOrbitRingHalo(128);
+  scene.add(orbitRing.group);
+
+  // 8. 6 real studio-work framed cards orbiting smoothly around the spinning 3D saree
   const panelsGroup = new THREE.Group();
   scene.add(panelsGroup);
   const textureLoader = new THREE.TextureLoader();
   const panelTextures = [];
-  const panelFrameGeo = new THREE.BoxGeometry(1.06, 1.32, 0.022);
-  const panelFaceGeo = new THREE.PlaneGeometry(0.99, 1.25);
+  const panelFrameGeo = new THREE.BoxGeometry(1.01, 1.27, 0.02);
+  const panelFaceGeo = new THREE.PlaneGeometry(0.96, 1.22);
 
   const panelEntries = ORBIT_PANEL_PHOTOS.map((url) => {
     const tex = textureLoader.load(url, () => {
@@ -216,13 +226,14 @@ export function createSareeScene(canvas, { reducedMotion = false } = {}) {
     tex.anisotropy = 4;
     panelTextures.push(tex);
 
-    const fMat = new THREE.MeshStandardMaterial({
-      color: new THREE.Color('#c5a46d'),
-      metalness: 0.62,
-      roughness: 0.44,
+    const frameMat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color('#d2ad62'),
+      metalness: 0.72,
+      roughness: 0.36,
       transparent: true,
       opacity: 0,
     });
+    // Zero color tint or filters on real studio work photos
     const faceMat = new THREE.MeshBasicMaterial({
       map: tex,
       transparent: true,
@@ -231,17 +242,17 @@ export function createSareeScene(canvas, { reducedMotion = false } = {}) {
     });
 
     const card = new THREE.Group();
-    const frame = new THREE.Mesh(panelFrameGeo, fMat);
+    const frame = new THREE.Mesh(panelFrameGeo, frameMat);
     const frontFace = new THREE.Mesh(panelFaceGeo, faceMat);
-    frontFace.position.z = 0.013;
+    frontFace.position.z = 0.014;
     const backFace = new THREE.Mesh(panelFaceGeo, faceMat);
-    backFace.position.z = -0.013;
+    backFace.position.z = -0.014;
     backFace.rotation.y = Math.PI;
     card.add(frame, frontFace, backFace);
     card.visible = false;
     panelsGroup.add(card);
 
-    return { card, frameMat: fMat, faceMat };
+    return { card, frameMat, faceMat };
   });
 
   // Smooth damped interpolation state
@@ -254,188 +265,174 @@ export function createSareeScene(canvas, { reducedMotion = false } = {}) {
   let rafId = null;
   let disposed = false;
   let paused = false;
+  let carouselPaused = false;
+  let orbitClockSec = 0;
   let lastFrameMs = performance.now();
   const clockStart = performance.now();
 
   const applyChoreography = (p, tSec) => {
-    // --- EXACT DISSOLVE & RE-MERGE ENVELOPE ---
-    const spreadIn = smoothstep(0.22, 0.4, p);
-    const remergeOut = 1.0 - smoothstep(0.48, 0.62, p);
+    // --- EXACT DISSOLVE & RE-MERGE ENVELOPE (Scene 03) ---
+    const spreadIn = smoothstep(0.22, 0.39, p);
+    const remergeOut = 1.0 - smoothstep(0.45, 0.56, p);
     const dissolve = spreadIn * remergeOut;
-    const cloudSpread = smoothstep(0.26, 0.42, p) * (1.0 - smoothstep(0.47, 0.6, p));
+    const cloudSpread = smoothstep(0.26, 0.40, p) * (1.0 - smoothstep(0.44, 0.55, p));
 
     dissolveUniforms.uDissolve.value = dissolve;
     dissolveUniforms.uCloudSpread.value = cloudSpread;
     dissolveUniforms.uTime.value = tSec;
 
-    const pipingAlpha = 1.0 - smoothstep(0.02, 0.24, dissolve);
-    pipingMat.opacity = pipingAlpha;
-    pipeLeft.visible = pipingAlpha > 0.02;
-    pipeRight.visible = pipingAlpha > 0.02;
+    const selvedgeAlpha = 1.0 - smoothstep(0.02, 0.22, dissolve);
+    selvedgeMat.opacity = selvedgeAlpha;
+    selvedgePallu.visible = selvedgeAlpha > 0.02;
+    selvedgeSkirt.visible = selvedgeAlpha > 0.02;
 
     tassels.update(dissolve, cloudSpread, tSec);
 
-    // --- SAREE TRANSFORM ACROSS PRESERVED SCENES 01 -> 05 ---
-    const tCenter = smoothstep(0.04, 0.22, p);
+    // --- SCENE TRANSITIONS (01 Hero -> 02 Center -> 03 Dissolve -> 04 Spin Carousel -> 05 Macro) ---
+    const tCenter = smoothstep(0.04, 0.21, p);
     const tCloud = smoothstep(0.22, 0.42, p);
-    const tHeroReturn = smoothstep(0.56, 0.7, p);
-    const tCloseUp = smoothstep(0.78, 0.98, p);
+    const tCarouselIn = smoothstep(0.54, 0.63, p);
+    const tCarouselOut = 1.0 - smoothstep(0.79, 0.87, p);
+    const carouselAlpha = reducedMotion ? 0 : tCarouselIn * tCarouselOut;
+    const tCloseUp = smoothstep(0.84, 0.99, p);
 
-    const idleFloatY = reducedMotion ? 0 : Math.sin(tSec * 1.05) * 0.045 * (1 - tCloseUp * 0.5);
-    const idleTiltY = reducedMotion ? 0 : Math.sin(tSec * 0.65) * 0.035;
+    // Continuous smooth orbital turntable angle (scroll-driven full 360°+ spin + pausable idle turntable!)
+    const orbitProgress = clamp01((p - 0.54) / (0.87 - 0.54));
+    const idleSpin = reducedMotion ? 0 : orbitClockSec * 0.26;
+    const orbitAngle = orbitProgress * Math.PI * 2.25 + idleSpin * carouselAlpha;
+
+    // Gentle living float on the saree
+    const idleFloatY = reducedMotion ? 0 : Math.sin(tSec * 1.1) * 0.04 * (1 - tCloseUp * 0.6);
+    const idleSwayY = reducedMotion ? 0 : Math.sin(tSec * 0.65) * 0.04 * (1 - carouselAlpha);
+
+    // Saree spins gracefully in exact sync with the orbiting photo carousel!
+    // Front view (0°) at Scene 01 -> gentle depth turn in Scene 02 -> full synchronized 360°+ spin in Scene 04 -> macro front-angled pallu in Scene 05
+    const preSpinY = lerp(-0.07, 0.42, tCenter);
+    const carouselSpinY = orbitProgress * Math.PI * 2.0 + idleSpin * 0.92;
+    const spinBlend = tCarouselIn * (1.0 - tCloseUp);
+    const rotYBase = lerp(preSpinY, carouselSpinY * 1.0, spinBlend) + idleSwayY;
+    // Smoothly return toward a rich front-3/4 angle showcasing the diagonal zari border & stepped pallu in Scene 05
+    const macroAngleY = Math.PI * 2.0 - 0.14;
+    const rotY = lerp(rotYBase, macroAngleY, tCloseUp);
 
     let gx;
     let gy;
     let gz;
     let gScale;
-    let rotY;
     let rotX;
     let rotZ;
 
+    const orbitCenterY = isPortrait ? 0.14 : 0.04;
+
     if (isPortrait) {
-      // Scene 01: Brand name sits in the UPPER viewport; saree owns the main space BELOW it!
-      // Exact sizing keeps 360px, 390px, 430px & 768px portrait free of CTA overlap
-      const heroScale = viewWidth < 380 ? 0.54 : viewWidth < 410 ? 0.6 : 0.66;
-      const heroY = viewWidth < 380 ? -1.46 : viewWidth < 410 ? -1.34 : -1.04;
+      // Scene 01: Brand headline owns upper viewport; iconic red-and-gold saree owns lower stage!
+      const heroScale = viewWidth < 380 ? 0.72 : viewWidth < 410 ? 0.84 : 0.90;
+      const heroY = viewWidth < 380 ? -1.44 : viewWidth < 410 ? -1.26 : -1.04;
 
-      gx = lerp(0.04, 0.0, tCenter);
-      gy = lerp(heroY, 0.04, tCenter);
+      gx = lerp(0.03, 0.0, tCenter);
+      gy = lerp(heroY, orbitCenterY, tCenter);
       gz = 0.0;
-      gScale = lerp(heroScale, 0.62, tCenter);
+      gScale = lerp(heroScale, 0.66, tCenter);
 
-      gScale = lerp(gScale, 0.52, cloudSpread);
-      gy = lerp(gy, 0.02, tHeroReturn);
-      gScale = lerp(gScale, 0.52, tHeroReturn); // Guaranteed clearance from top & bottom card rows
+      gScale = lerp(gScale, 0.56, cloudSpread);
+      gScale = lerp(gScale, 0.52, carouselAlpha); // Guaranteed clearance from orbiting photo ring
 
-      // Scene 05: oversized macro silk & antique-gold zari pallu reveal
-      gx = lerp(gx, 0.08, tCloseUp);
-      gy = lerp(gy, 1.32, tCloseUp);
-      gz = lerp(gz, 2.75, tCloseUp);
-      gScale = lerp(gScale, 1.36, tCloseUp);
+      // Scene 05: balanced oversized macro diagonal gold border & stepped pallu close-up
+      gx = lerp(gx, 0.06, tCloseUp);
+      gy = lerp(gy, 0.28, tCloseUp);
+      gz = lerp(gz, 2.02, tCloseUp);
+      gScale = lerp(gScale, 1.24, tCloseUp);
 
-      rotY = -0.26 + p * Math.PI * 2.05 + idleTiltY;
-      rotX = lerp(0.08, 0.04, tCenter) + lerp(0, -0.14, tCloseUp);
-      rotZ = lerp(-0.06, 0.03, tCenter) + lerp(0, -0.04, tCloseUp);
+      rotX = lerp(0.03, 0.04, tCenter) + lerp(0, -0.06, tCloseUp);
+      rotZ = lerp(0.0, 0.02, tCenter) + lerp(0, -0.04, tCloseUp);
     } else {
-      // Desktop: Brand name sits upper-left; saree owns center-right & lower stage
-      gx = lerp(1.62, 0.0, tCenter);
-      gy = lerp(-0.34, 0.02, tCenter);
+      // Desktop: Upper-left headline; iconic reference saree commands the center-right stage
+      gx = lerp(1.38, 0.0, tCenter);
+      gy = lerp(-0.08, orbitCenterY, tCenter);
       gz = 0.0;
-      gScale = lerp(0.92, 0.8, tCenter);
+      gScale = lerp(1.08, 0.84, tCenter);
 
-      gScale = lerp(gScale, 0.66, cloudSpread);
-      gScale = lerp(gScale, 0.8, tHeroReturn); // Guaranteed wing clearance from all 5 gallery cards
+      gScale = lerp(gScale, 0.72, cloudSpread);
+      gScale = lerp(gScale, 0.78, carouselAlpha); // Spacious clearance inside desktop orbital ring
 
-      // Scene 05: dramatic oversized macro silk & zari pallu close-up
-      gx = lerp(gx, 0.2, tCloseUp);
-      gy = lerp(gy, 1.38, tCloseUp);
-      gz = lerp(gz, 3.0, tCloseUp);
-      gScale = lerp(gScale, 1.28, tCloseUp);
+      // Scene 05: dramatic macro zoom onto the diagonal gold zari border & crimson pleats
+      gx = lerp(gx, 0.32, tCloseUp);
+      gy = lerp(gy, 0.34, tCloseUp);
+      gz = lerp(gz, 2.25, tCloseUp);
+      gScale = lerp(gScale, 1.18, tCloseUp);
 
-      rotY = -0.34 + p * Math.PI * 2.1 + idleTiltY;
-      rotX = lerp(0.08, 0.03, tCenter) + lerp(0, -0.16, tCloseUp);
-      rotZ = lerp(-0.1, 0.03, tCenter) + lerp(0, -0.06, tCloseUp);
+      rotX = lerp(0.02, 0.03, tCenter) + lerp(0, -0.08, tCloseUp);
+      rotZ = lerp(0.0, 0.015, tCenter) + lerp(0, -0.03, tCloseUp);
     }
 
     sareeGroup.position.set(gx, gy + idleFloatY, gz);
     sareeGroup.scale.setScalar(gScale);
     sareeGroup.rotation.set(
-      rotX + smoothPointerY * 0.06,
+      rotX + smoothPointerY * 0.05,
       rotY + smoothPointerX * 0.12,
       rotZ
     );
 
-    camera.position.z = lerp(baseCamZ, isPortrait ? baseCamZ * 0.68 : 6.2, tCloseUp);
-    camera.position.x = smoothPointerX * 0.14 * (1 - tCloseUp * 0.6);
-    camera.position.y = lerp(0, -0.06, tCloud) + smoothPointerY * 0.1;
+    camera.position.z = lerp(baseCamZ, isPortrait ? baseCamZ * 0.66 : 6.1, tCloseUp);
+    camera.position.x = smoothPointerX * 0.14 * (1 - tCloseUp * 0.55);
+    camera.position.y = lerp(0, -0.04, tCloud) + smoothPointerY * 0.1;
     camera.lookAt(0, 0, 0);
 
-    // Subtle volumetric diagonal spotlight
+    // Subtle volumetric diagonal spotlight highlighting crimson silk & gold zari
     const spotVal =
-      0.035 +
+      0.032 +
       smoothstep(0.18, 0.4, p) * 0.095 +
-      smoothstep(0.68, 0.94, p) * 0.04;
-    spotlight.setIntensity(reducedMotion ? 0.05 : spotVal);
+      carouselAlpha * 0.04 +
+      smoothstep(0.84, 0.96, p) * 0.038;
+    spotlight.setIntensity(reducedMotion ? 0.045 : spotVal);
     spotlight.setTime(tSec);
 
-    // --- COLLISION-FREE SURROUNDING REAL STUDIO PANELS (Scene 04: 0.56 -> 0.85) ---
-    const panelIn = smoothstep(0.56, 0.64, p);
-    const panelOut = 1.0 - smoothstep(0.77, 0.85, p);
-    const panelAlpha = reducedMotion ? 0 : panelIn * panelOut;
-    const cyclePhase = (p - 0.56) * 5.8;
+    // --- TRUE 3D SPINNING ORBITAL CAROUSEL OF 6 REAL STUDIO PHOTOS (Scene 04) ---
+    const rx = isPortrait ? 1.38 : 3.45;
+    const rz = isPortrait ? 1.98 : 2.30;
+    const ryTilt = isPortrait ? 1.18 : 0.56;
+    const baseCardScale = isPortrait ? (viewWidth >= 600 ? 0.88 : 0.78) : 1.04;
 
-    for (let i = 0; i < panelEntries.length; i++) {
+    orbitRing.update(rx, ryTilt, rz, orbitCenterY, carouselAlpha);
+
+    const spreadInOut = lerp(1.22, 1.0, tCarouselIn) * lerp(1.0, 1.32, 1.0 - tCarouselOut);
+    const totalCards = panelEntries.length;
+
+    for (let i = 0; i < totalCards; i++) {
       const e = panelEntries[i];
-      if (panelAlpha <= 0.01) {
+      if (carouselAlpha <= 0.01) {
         e.card.visible = false;
         continue;
       }
 
       e.card.visible = true;
-      const spreadExit = (1.0 - panelOut) * 1.15;
+      const theta = orbitAngle + (i / totalCards) * Math.PI * 2;
+      const sinT = Math.sin(theta);
+      const cosT = Math.cos(theta);
+      const depthNorm = (cosT + 1.0) * 0.5; // 0 = back, 1 = front
 
-      if (isPortrait) {
-        // Fixed non-colliding corner slots dynamically tuned to portrait viewport height:
-        // Cards NEVER cross behind/through the rotating 3D saree or overlap each other!
-        // Card 4 swaps cleanly in-place inside Top-Right slot halfway through Scene 04.
-        const halfH = baseCamZ * TAN_HALF_FOV;
-        const yBandTop = Math.min(2.06, halfH * 0.61);
-        const yBandBot = Math.min(1.98, halfH * 0.6);
-        const swapT = smoothstep(0.67, 0.72, p);
+      // True 3D tilted elliptical turntable orbit around the spinning saree
+      const px = sinT * rx * spreadInOut;
+      const pz = cosT * rz * spreadInOut;
+      const bob = Math.sin(tSec * 1.15 + i * 1.2) * 0.035;
+      const py = orbitCenterY - cosT * ryTilt + bob;
 
-        const slotIdx = i === 4 ? 1 : i;
-        const s = PORTRAIT_CORNER_SLOTS[slotIdx];
-        const baseY = s.ySign > 0 ? yBandTop : -yBandBot;
-        const bob = Math.sin(tSec * 1.0 + slotIdx * 1.35) * 0.035;
-        const driftX = Math.sin(cyclePhase * 0.5 + slotIdx) * 0.04;
-        const exitY = s.ySign * spreadExit * 1.35;
+      e.card.position.set(px, py, pz);
 
-        let localFade = 1.0;
-        let depthBump = 0.0;
-        if (i === 1) {
-          localFade = 1.0 - swapT;
-          depthBump = -swapT * 0.4;
-        } else if (i === 4) {
-          localFade = swapT;
-          depthBump = -(1.0 - swapT) * 0.4;
-        }
+      // Gentle camera-facing billboard with subtle radial bank so embroidery stays crisp at every angle
+      e.card.rotation.set(
+        lerp(0.06, -0.05, depthNorm),
+        -sinT * (isPortrait ? 0.16 : 0.24),
+        0
+      );
 
-        if (localFade <= 0.01) {
-          e.card.visible = false;
-          continue;
-        }
+      const scaleDepth = lerp(0.84, 1.06, depthNorm);
+      e.card.scale.setScalar(baseCardScale * scaleDepth * (0.86 + tCarouselIn * 0.14));
 
-        e.card.position.set(
-          s.x + driftX + Math.sign(s.x) * spreadExit * 0.35,
-          baseY + bob + exitY,
-          s.z + depthBump
-        );
-        e.card.rotation.set(s.rx, s.ry + driftX * 0.6, 0);
-        // Large crisp readable cards (~0.91 x 1.14 world units => ~110-137px on 390px screens)
-        const cardScale = (viewWidth >= 600 ? 0.96 : 0.86) * (0.88 + panelIn * 0.12);
-        e.card.scale.setScalar(cardScale * (0.94 + localFade * 0.06));
-
-        e.faceMat.opacity = panelAlpha * localFade * 0.98;
-        e.frameMat.opacity = panelAlpha * localFade * 0.8;
-      } else {
-        // Wide non-colliding desktop gallery wings with subtle gentle 3D drift
-        const s = DESKTOP_SLOTS[i];
-        const drift = Math.sin(cyclePhase * 0.5 + i * 1.25) * 0.14;
-        const bob = Math.sin(tSec * 0.95 + i * 1.3) * 0.06;
-        const exitX = Math.sign(s.x || 0) * spreadExit * 1.6;
-        const exitY = s.x === 0 ? spreadExit * 1.4 : 0;
-
-        e.card.position.set(
-          s.x + (s.x !== 0 ? Math.sign(s.x) * drift * 0.45 : drift * 1.5) + exitX,
-          s.y + bob + exitY,
-          s.z + Math.cos(cyclePhase * 0.4 + i) * 0.12
-        );
-        e.card.rotation.set(s.rx, s.ry + drift * 0.25, 0);
-        e.card.scale.setScalar((s.x === 0 ? 0.92 : 1.04) * (0.86 + panelIn * 0.14));
-
-        e.faceMat.opacity = panelAlpha * (s.z < -1.5 ? 0.72 : 0.98);
-        e.frameMat.opacity = panelAlpha * (s.z < -1.5 ? 0.55 : 0.78);
-      }
+      // Keep real studio photography true-color & clearly visible throughout the entire 360° orbit
+      const opacityDepth = lerp(0.76, 0.99, depthNorm);
+      e.faceMat.opacity = carouselAlpha * opacityDepth;
+      e.frameMat.opacity = carouselAlpha * lerp(0.62, 0.92, depthNorm);
     }
   };
 
@@ -457,6 +454,9 @@ export function createSareeScene(canvas, { reducedMotion = false } = {}) {
     smoothPointerY += (pointerY - smoothPointerY) * pDamp;
 
     const tSec = (now - clockStart) * 0.001;
+    if (!carouselPaused && !reducedMotion) {
+      orbitClockSec += dt;
+    }
     applyChoreography(smoothProgress, tSec);
     renderer.render(scene, camera);
   };
@@ -492,6 +492,9 @@ export function createSareeScene(canvas, { reducedMotion = false } = {}) {
           rafId = window.requestAnimationFrame(tick);
         }
       }
+    },
+    setCarouselPaused(nextPaused) {
+      carouselPaused = Boolean(nextPaused);
     },
     setProgress(nextP, { immediate = false } = {}) {
       targetProgress = clamp01(nextP);
@@ -535,15 +538,16 @@ export function createSareeScene(canvas, { reducedMotion = false } = {}) {
     dispose() {
       disposed = true;
       if (rafId !== null) window.cancelAnimationFrame(rafId);
-      sareeGeo.dispose();
-      sareeMat.dispose();
-      pipingGeos.left.dispose();
-      pipingGeos.right.dispose();
-      pipingMat.dispose();
+      parts.forEach((part) => part.geometry.dispose());
+      partMaterials.forEach((m) => m.dispose());
+      selvedgeGeos.palluRight.dispose();
+      selvedgeGeos.skirtRight.dispose();
+      selvedgeMat.dispose();
       tassels.dispose();
       voxelCloud.dispose();
       dust.dispose();
       spotlight.dispose();
+      orbitRing.dispose();
       panelFrameGeo.dispose();
       panelFaceGeo.dispose();
       panelEntries.forEach((e) => {
@@ -551,7 +555,8 @@ export function createSareeScene(canvas, { reducedMotion = false } = {}) {
         e.frameMat.dispose();
       });
       panelTextures.forEach((t) => t.dispose());
-      texSet.dispose();
+      palluTex.dispose();
+      skirtTex.dispose();
       envRT.dispose();
       renderer.dispose();
     },

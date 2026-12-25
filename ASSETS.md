@@ -30,10 +30,10 @@ The homepage scroll-driven hero uses a **procedural WebGL Three.js 3D silk saree
 
 | Module | Purpose | Status |
 | --- | --- | --- |
-| `sareeTextures.js` | Procedural PBR Kanjeevaram burgundy silk & antique-gold zari (`colorMap`, `metalnessMap`, `roughnessMap`, `bumpMap`) + warm softbox `PMREMGenerator` studio environment | **Illustrative 3D concept** — labeled on Scene 01 |
-| `sareeGeometry.js` | Sculptural pleated 3D drape mesh, braided gold edge piping, and hanging 3D silk/gold tassels (`kuchus`) | **Illustrative 3D concept** |
-| `sareeParticles.js` | Cell-synchronized solid dissolve shader + GPU-instanced 3D voxel tile cloud (`4,480` desktop / `2,520` mobile tiles) for exact spread and re-merge, gold dust motes, and volumetric spotlight cone | **Illustrative 3D concept** |
-| `createSareeScene.js` | Lifecycle controller (`setProgress`, `setPointer`, `setSize`, `dispose`), orbiting Scene 04 panels using 5 flat-lay/no-face real studio photos, and `CUSTOM_GLB_PATH` drop-in hook for a future owner-supplied `.glb` model | Active |
+| `sareeTextures.js` | Dedicated procedural PBR crimson silk & antique-gold zari textures for pallu (`createPalluPBRTextures`) and pleated skirt/back drape (`createSkirtPBRTextures`) + warm softbox `PMREMGenerator` studio environment | **Illustrative 3D concept** — labeled on Scene 01 |
+| `sareeGeometry.js` | Multi-layer diagonal-draped folded 3D saree (`pleatSkirt`, `backDrape`, `palluMain`, `palluStep1–3`), seamless rounded shoulder bridge, slim selvedge edges, and wispy 3-strand golden silk tassels (`kuchus`) | **Illustrative 3D concept** |
+| `sareeParticles.js` | Per-layer cell-synchronized dissolve shader + single GPU-instanced multi-part 3D voxel tile cloud for exact spread and re-merge, gold dust motes, volumetric spotlight cone, and antique-gold orbital turntable ring | **Illustrative 3D concept** |
+| `createSareeScene.js` | Lifecycle controller (`setProgress`, `setPointer`, `setSize`, `setPaused`, `dispose`), synchronized Scene 04 spinning 3D orbital carousel using 6 flat-lay real studio photos, and `CUSTOM_GLB_PATH` drop-in hook | Active |
 
 ## Fallback & Superseded M02.1 Concept Files (`client/public/images/`)
 

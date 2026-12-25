@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, Pause, Play } from 'lucide-react';
 import { gsap } from '../../lib/gsap.js';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion.js';
 import { HairlineLink } from '../common/HairlineLink.jsx';
@@ -13,7 +13,10 @@ export function SareeCinematicStory() {
   const canvasRef = useRef(null);
   const controllerRef = useRef(null);
   const latestProgressRef = useRef(0);
+  const inViewRef = useRef(true);
   const [webglFailed, setWebglFailed] = useState(false);
+  const [carouselPaused, setCarouselPaused] = useState(false);
+  const carouselPausedRef = useRef(false);
 
   // Lazy-load Three.js & boot the real 3D silk saree scene
   useEffect(() => {
@@ -41,6 +44,11 @@ export function SareeCinematicStory() {
       instance.setPointer(nx, ny);
     };
 
+    const syncPausedState = () => {
+      if (!instance) return;
+      instance.setPaused(!inViewRef.current || document.visibilityState === 'hidden');
+    };
+
     import('../../lib/saree3d/createSareeScene.js')
       .then(({ createSareeScene }) => {
         if (cancelled || !canvasRef.current) return;
@@ -51,18 +59,21 @@ export function SareeCinematicStory() {
         }
         controllerRef.current = instance;
         instance.setProgress(prefersReduced ? 0 : latestProgressRef.current);
+        instance.setCarouselPaused(carouselPausedRef.current);
         window.addEventListener('resize', handleResize, { passive: true });
+        document.addEventListener('visibilitychange', syncPausedState);
         if (canHover) {
           window.addEventListener('pointermove', handlePointerMove, { passive: true });
         }
 
-        // Pause WebGL render loop when hero story scrolls outside viewport
+        // Pause WebGL render loop when hero story scrolls outside viewport or tab is hidden
         if (!prefersReduced && typeof IntersectionObserver !== 'undefined' && sectionRef.current) {
           observer = new IntersectionObserver(
             (entries) => {
               const entry = entries[0];
               if (entry) {
-                instance.setPaused(!entry.isIntersecting);
+                inViewRef.current = entry.isIntersecting;
+                syncPausedState();
               }
             },
             { rootMargin: '120px 0px', threshold: 0 }
@@ -83,6 +94,7 @@ export function SareeCinematicStory() {
         observer = null;
       }
       window.removeEventListener('resize', handleResize);
+      document.removeEventListener('visibilitychange', syncPausedState);
       if (canHover) {
         window.removeEventListener('pointermove', handlePointerMove);
       }
@@ -94,6 +106,11 @@ export function SareeCinematicStory() {
       }
     };
   }, [prefersReduced]);
+
+  useEffect(() => {
+    carouselPausedRef.current = carouselPaused;
+    controllerRef.current?.setCarouselPaused(carouselPaused);
+  }, [carouselPaused]);
 
   // GSAP ScrollTrigger drives the continuous 3D spread -> hold -> exact re-merge -> close-up story
   useLayoutEffect(() => {
@@ -121,9 +138,14 @@ export function SareeCinematicStory() {
         }
       );
 
-      gsap.set('[data-caption-2], [data-caption-3], [data-caption-4], [data-caption-5]', {
+      gsap.set('[data-caption-2], [data-caption-3], [data-caption-5]', {
         opacity: 0,
         y: 16,
+      });
+      gsap.set('[data-caption-4]', {
+        autoAlpha: 0,
+        y: 16,
+        pointerEvents: 'none',
       });
       gsap.set('[data-stage-words]', { opacity: 0, scale: 0.96 });
 
@@ -157,9 +179,9 @@ export function SareeCinematicStory() {
         .to('[data-caption-3]', { opacity: 0, y: -10, duration: 0.06 }, 0.49)
 
         // Scene 04: Tiles re-merge seamlessly into the solid rotating 3D saree + orbiting real panels
-        .to('[data-stage-words]', { opacity: 0.2, scale: 1, duration: 0.1 }, 0.56)
-        .to('[data-caption-4]', { opacity: 1, y: 0, duration: 0.06 }, 0.60)
-        .to('[data-caption-4]', { opacity: 0, y: -10, duration: 0.06 }, 0.77)
+        .to('[data-stage-words]', { opacity: 0.10, scale: 1, duration: 0.1 }, 0.55)
+        .to('[data-caption-4]', { autoAlpha: 1, y: 0, pointerEvents: 'auto', duration: 0.05 }, 0.56)
+        .to('[data-caption-4]', { autoAlpha: 0, y: -10, pointerEvents: 'none', duration: 0.05 }, 0.78)
         .to('[data-stage-words]', { opacity: 0, scale: 1.05, duration: 0.1 }, 0.78)
 
         // Scene 05: Oversized 3D silk & gold zari pallu close-up climax
@@ -188,14 +210,14 @@ export function SareeCinematicStory() {
         {!webglFailed ? (
           <canvas
             ref={canvasRef}
-            aria-label="3D silk saree model with gold zari border (illustrative concept)"
+            aria-label="3D crimson silk saree model with gold zari border (illustrative concept)"
             className="pointer-events-none absolute inset-0 z-10 h-full w-full"
           />
         ) : (
           <div className="pointer-events-none absolute inset-y-0 right-0 z-10 flex w-full items-center justify-center lg:w-[54%]">
             <img
               src={FALLBACK_SAREE_SRC}
-              alt="Burgundy silk saree with antique gold zari border (illustrative concept visual)"
+              alt="Crimson silk saree with antique gold zari border (illustrative concept visual)"
               className="w-[82%] max-w-[34rem] object-contain"
             />
           </div>
@@ -283,14 +305,14 @@ export function SareeCinematicStory() {
         {!webglFailed ? (
           <canvas
             ref={canvasRef}
-            aria-label="Interactive 3D burgundy silk saree with antique gold zari border"
+            aria-label="Interactive 3D crimson silk saree with antique gold zari border"
             className="pointer-events-none absolute inset-0 z-20 h-full w-full"
           />
         ) : (
           <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
             <img
               src={FALLBACK_SAREE_SRC}
-              alt="Burgundy silk saree with antique gold zari border (illustrative concept visual)"
+              alt="Crimson silk saree with antique gold zari border (illustrative concept visual)"
               className="w-[82vw] max-w-[36rem] object-contain"
             />
           </div>
@@ -356,11 +378,12 @@ export function SareeCinematicStory() {
         {/* Scene 01 bottom chrome */}
         <div
           data-hero-chrome
-          className="editorial-container relative z-30 flex items-center justify-between gap-4 pb-6 md:pb-8"
+          style={{ paddingBottom: 'max(1.5rem, env(safe-area-inset-bottom, 0px))' }}
+          className="editorial-container relative z-30 flex items-center justify-between gap-4 md:pb-8"
         >
           <a
             href="#introduction"
-            className="group inline-flex min-h-[38px] shrink-0 items-center gap-2 whitespace-nowrap font-display text-[0.75rem] font-semibold tracking-[0.12em] uppercase text-ivory/86 transition-colors hover:text-gold-on-dark"
+            className="group inline-flex min-h-[44px] shrink-0 items-center gap-2 whitespace-nowrap font-display text-[0.75rem] font-semibold tracking-[0.12em] uppercase text-ivory/86 transition-colors hover:text-gold-on-dark"
           >
             <span className="sm:hidden">Scroll</span>
             <span className="hidden sm:inline">Scroll to Explore</span>
@@ -377,7 +400,10 @@ export function SareeCinematicStory() {
         </div>
 
         {/* Scenes 02–05 storytelling captions */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-8 z-30 flex justify-center px-6 text-center md:bottom-11">
+        <div
+          style={{ bottom: 'max(1.25rem, env(safe-area-inset-bottom, 0px))' }}
+          className="pointer-events-none absolute inset-x-0 z-30 flex justify-center px-6 text-center md:bottom-9"
+        >
           <p
             data-caption-2
             className="editorial-eyebrow absolute bottom-0 text-ivory/92 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]"
@@ -390,12 +416,32 @@ export function SareeCinematicStory() {
           >
             Every thread holds a detail.
           </p>
-          <p
+          <div
             data-caption-4
-            className="editorial-eyebrow absolute bottom-0 border border-gold/40 bg-peacock-deep/85 px-4 py-2 text-ivory"
+            className="invisible absolute bottom-0 flex max-w-[calc(100vw-2rem)] items-center gap-3 border border-gold/40 bg-peacock-deep/92 py-1.5 pl-4 pr-1.5 text-ivory"
           >
-            3D Saree Concept &amp; Real Studio Work
-          </p>
+            <p className="editorial-eyebrow whitespace-nowrap">
+              <span className="hidden sm:inline">3D Saree Concept &amp; </span>
+              <span>Real Studio Work</span>
+            </p>
+            <button
+              type="button"
+              onClick={() => setCarouselPaused((prev) => !prev)}
+              aria-pressed={carouselPaused}
+              aria-label={
+                carouselPaused
+                  ? 'Resume spinning carousel rotation'
+                  : 'Pause spinning carousel rotation'
+              }
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center border border-gold-on-dark/55 text-gold-on-dark transition-colors hover:border-ivory hover:bg-peacock hover:text-ivory"
+            >
+              {carouselPaused ? (
+                <Play className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
+              ) : (
+                <Pause className="h-4 w-4" strokeWidth={1.7} aria-hidden="true" />
+              )}
+            </button>
+          </div>
           <div
             data-caption-5
             className="absolute bottom-0 flex flex-col items-center gap-2 border border-gold/35 bg-peacock-deep/86 px-6 py-4"

@@ -3,11 +3,13 @@ import { useLocation } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { Navbar } from './Navbar.jsx';
 import { Footer } from './Footer.jsx';
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion.js';
 import { ScrollTrigger } from '../../lib/gsap.js';
 import { EASE_EDITORIAL } from '../../lib/motion.js';
 
 export function Layout({ children }) {
   const { pathname, hash } = useLocation();
+  const prefersReduced = usePrefersReducedMotion();
 
   useEffect(() => {
     if (hash) {
@@ -38,9 +40,9 @@ export function Layout({ children }) {
       <motion.main
         id="main-content"
         key={pathname}
-        initial={{ opacity: 0.01 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.36, ease: EASE_EDITORIAL }}
+        initial={prefersReduced ? false : { opacity: 0.92, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: prefersReduced ? 0 : 0.28, ease: EASE_EDITORIAL }}
         className="flex-1"
       >
         {children}

@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Expand, ImageOff } from 'lucide-react';
@@ -40,6 +40,7 @@ export function GalleryPage() {
   );
   const [activeCategoryId, setActiveCategoryId] = useState('all');
   const [lightboxState, setLightboxState] = useState({ index: null, direction: 1 });
+  const tabRefs = useRef([]);
 
   const activeCategory = useMemo(
     () =>
@@ -61,6 +62,30 @@ export function GalleryPage() {
   const handleCategoryChange = (categoryId) => {
     setActiveCategoryId(categoryId);
     setLightboxState({ index: null, direction: 1 });
+  };
+
+  const handleTabKeyDown = (event, currentIndex) => {
+    const lastIndex = GALLERY_CATEGORIES.length - 1;
+    let nextIndex = null;
+
+    if (event.key === 'ArrowRight') {
+      nextIndex = currentIndex === lastIndex ? 0 : currentIndex + 1;
+    } else if (event.key === 'ArrowLeft') {
+      nextIndex = currentIndex === 0 ? lastIndex : currentIndex - 1;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = lastIndex;
+    }
+
+    if (nextIndex === null) {
+      return;
+    }
+
+    event.preventDefault();
+    const nextCategory = GALLERY_CATEGORIES[nextIndex];
+    handleCategoryChange(nextCategory.id);
+    tabRefs.current[nextIndex]?.focus();
   };
 
   const handleCloseLightbox = useCallback(() => {
@@ -95,18 +120,25 @@ export function GalleryPage() {
           <div
             role="tablist"
             aria-label="Gallery categories"
-            className="flex flex-wrap items-center gap-x-7 gap-y-4 border-b border-border pb-5"
+            className="flex flex-wrap items-center gap-x-7 gap-y-2 border-b border-border pb-4"
           >
-            {GALLERY_CATEGORIES.map((category) => {
+            {GALLERY_CATEGORIES.map((category, idx) => {
               const isSelected = category.id === activeCategoryId;
               return (
                 <button
                   key={category.id}
+                  ref={(el) => {
+                    tabRefs.current[idx] = el;
+                  }}
+                  id={`gallery-tab-${category.id}`}
                   type="button"
                   role="tab"
                   aria-selected={isSelected}
+                  aria-controls="gallery-tabpanel"
+                  tabIndex={isSelected ? 0 : -1}
                   onClick={() => handleCategoryChange(category.id)}
-                  className={`relative inline-flex min-h-[42px] items-center gap-2 py-2 font-display text-[0.8125rem] font-semibold tracking-[0.08em] uppercase transition-colors ${
+                  onKeyDown={(event) => handleTabKeyDown(event, idx)}
+                  className={`relative inline-flex min-h-[44px] items-center gap-2 py-2 font-display text-[0.8125rem] font-semibold tracking-[0.08em] uppercase transition-colors ${
                     isSelected
                       ? 'text-peacock'
                       : 'text-ink-secondary hover:text-peacock'
@@ -138,6 +170,11 @@ export function GalleryPage() {
           </div>
 
           {/* Filtered Content */}
+          <div
+            id="gallery-tabpanel"
+            role="tabpanel"
+            aria-labelledby={`gallery-tab-${activeCategory.id}`}
+          >
           <AnimatePresence mode="wait">
             {!activeCategory.published ? (
               <motion.div
@@ -170,7 +207,7 @@ export function GalleryPage() {
                   </button>
                   <Link
                     to="/enquire?service=general"
-                    className="inline-flex min-h-[42px] items-center gap-1.5 font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase text-peacock hover:text-peacock-deep"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 font-display text-[0.75rem] font-semibold tracking-[0.1em] uppercase text-peacock hover:text-peacock-deep"
                   >
                     <span>Ask a Question</span>
                     <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
@@ -247,7 +284,7 @@ export function GalleryPage() {
                             </span>
                             <Link
                               to={`/enquire?ref=${encodeURIComponent(item.id)}&service=${encodeURIComponent(item.serviceKey)}`}
-                              className="inline-flex min-h-[34px] items-center gap-1 font-display text-[0.75rem] font-semibold tracking-[0.08em] uppercase text-peacock transition-colors hover:text-peacock-deep"
+                              className="inline-flex min-h-[44px] items-center gap-1 font-display text-[0.75rem] font-semibold tracking-[0.08em] uppercase text-peacock transition-colors hover:text-peacock-deep"
                             >
                               <span>Ask About This</span>
                               <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} aria-hidden="true" />
@@ -261,6 +298,7 @@ export function GalleryPage() {
               </motion.div>
             )}
           </AnimatePresence>
+          </div>
         </div>
       </section>
 
